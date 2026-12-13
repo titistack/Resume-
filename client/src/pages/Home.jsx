@@ -12,7 +12,10 @@ export default function Home() {
   useDocumentTitle('');
   const toast = useToast();
   const railRef = useRef(null);
+  const heroRef = useRef(null);
   const heroVideoRef = useRef(null);
+  const heroCopyRef = useRef(null);
+  const [cinematic, setCinematic] = useState(true);
   const [categories, setCategories] = useState([]);
   const [bestsellers, setBestsellers] = useState([]);
   const [posts, setPosts] = useState([]);
@@ -32,21 +35,77 @@ export default function Home() {
   }, [toast]);
 
   useEffect(() => {
+    const section = heroRef.current;
     const video = heroVideoRef.current;
-    if (!video) return undefined;
+    const copy = heroCopyRef.current;
+    if (!section || !video) return undefined;
+
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setCinematic(false);
       video.pause();
       return undefined;
     }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) video.play().catch(() => {});
-        else video.pause();
-      },
-      { threshold: 0.15 }
-    );
-    observer.observe(video);
-    return () => observer.disconnect();
+
+    let duration = 0;
+    let ready = false;
+    let target = 0;
+    let current = 0;
+    let raf = 0;
+
+    const seek = () => {
+      if (!ready || video.seeking) return;
+      if (Math.abs(video.currentTime - current) > 0.02) video.currentTime = current;
+    };
+
+    const step = () => {
+      raf = 0;
+      if (Math.abs(target - current) < 0.004) current = target;
+      else current += (target - current) * 0.24;
+      seek();
+      if (current !== target) raf = requestAnimationFrame(step);
+    };
+
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(step);
+    };
+
+    const measure = () => {
+      const travel = section.offsetHeight - window.innerHeight;
+      const top = section.getBoundingClientRect().top;
+      const progress = travel > 0 ? Math.min(1, Math.max(0, -top / travel)) : 0;
+      target = duration ? Math.min(duration, Math.min(1, progress / 0.82) * duration) : 0;
+      if (copy) {
+        const fade = Math.min(1, progress / 0.22);
+        copy.style.opacity = String(1 - fade);
+        copy.style.transform = `translate3d(0, ${(fade * -16).toFixed(2)}px, 0)`;
+        copy.style.pointerEvents = fade > 0.6 ? 'none' : '';
+      }
+      schedule();
+    };
+
+    const onMetadata = () => {
+      duration = Number.isFinite(video.duration) ? video.duration : 0;
+      if (!duration) return;
+      ready = true;
+      video.pause();
+      video.currentTime = 0;
+      current = 0;
+      measure();
+    };
+
+    if (video.readyState >= 1) onMetadata();
+    else video.addEventListener('loadedmetadata', onMetadata);
+
+    window.addEventListener('scroll', measure, { passive: true });
+    window.addEventListener('resize', measure);
+    measure();
+
+    return () => {
+      window.removeEventListener('scroll', measure);
+      window.removeEventListener('resize', measure);
+      video.removeEventListener('loadedmetadata', onMetadata);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   const scrollRail = (direction) => {
@@ -69,77 +128,58 @@ export default function Home() {
     }
   };
 
-  const heroProduct = bestsellers[0];
-
   return (
     <>
       {/* ---------------- hero ---------------- */}
-      <section className="hero">
-        <div className="container--wide hero__inner">
-          <div className="hero__copy">
-            <span className="eyebrow">Spring 2026 collection</span>
-            <h1 className="display">
-              Modern interiors
-              <br />
-              in soft forms
-            </h1>
-            <p className="lede">
-              Furniture and objects chosen for the way you actually live — deep seats, honest materials and
-              quiet lines that make a room feel finished.
-            </p>
-            <div className="hero__actions">
-              <Link to="/shop" className="btn btn--primary">
-                Shop the collection <Icon.ArrowRight />
-              </Link>
-              <Link to="/about" className="btn btn--ghost">
-                Explore the studio
-              </Link>
-            </div>
-            <div className="hero__stats">
-              <div className="hero__stat">
-                <strong>{categories.reduce((sum, item) => sum + item.productCount, 0) || 12}</strong>
-                <span>Curated pieces</span>
+      <section className={`hero hero--cinema${cinematic ? '' : ' hero--static'}`} ref={heroRef}>
+        <div className="hero__sticky">
+          <video
+            ref={heroVideoRef}
+            className="hero__film"
+            muted
+            playsInline
+            preload="auto"
+            poster="/images/showroom-poster.jpg"
+            aria-label="A camera journey from the street into the AURA furniture showroom"
+          >
+            <source src="/images/showroom.mp4" type="video/mp4" />
+          </video>
+          <div className="hero__scrim" aria-hidden="true" />
+          <div className="container--wide hero__inner hero__inner--cinema">
+            <div className="hero__copy" ref={heroCopyRef}>
+              <span className="eyebrow">Spring 2026 collection</span>
+              <h1 className="display">
+                Modern interiors
+                <br />
+                in soft forms
+              </h1>
+              <p className="lede">
+                Furniture and objects chosen for the way you actually live — deep seats, honest materials and
+                quiet lines that make a room feel finished.
+              </p>
+              <div className="hero__actions">
+                <Link to="/shop" className="btn btn--primary">
+                  Shop the collection <Icon.ArrowRight />
+                </Link>
+                <Link to="/about" className="btn btn--ghost">
+                  Explore the studio
+                </Link>
               </div>
-              <div className="hero__stat">
-                <strong>{categories.length || 4}</strong>
-                <span>Collections</span>
-              </div>
-              <div className="hero__stat">
-                <strong>2 yrs</strong>
-                <span>Frame warranty</span>
+              <div className="hero__stats">
+                <div className="hero__stat">
+                  <strong>{categories.reduce((sum, item) => sum + item.productCount, 0) || 12}</strong>
+                  <span>Curated pieces</span>
+                </div>
+                <div className="hero__stat">
+                  <strong>{categories.length || 4}</strong>
+                  <span>Collections</span>
+                </div>
+                <div className="hero__stat">
+                  <strong>2 yrs</strong>
+                  <span>Frame warranty</span>
+                </div>
               </div>
             </div>
-          </div>
-
-          <div className="hero__media">
-            <div className="hero__img">
-              <video
-                ref={heroVideoRef}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                poster="/images/hero-chair-poster.jpg"
-                aria-label="A cream bouclé lounge chair rotating slowly in studio light"
-              >
-                <source src="/images/hero-chair.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <span className="badge hero__pill">
-              <Icon.Sparkle /> New season
-            </span>
-            {heroProduct && (
-              <Link to={`/product/${heroProduct.slug}`} className="hero__float">
-                <img src={heroProduct.image} alt={heroProduct.name} />
-                <span>
-                  <strong>{heroProduct.name}</strong>
-                  <span>
-                    {money(heroProduct.price)} · {heroProduct.colors?.[0]?.name || 'Bouclé'}
-                  </span>
-                </span>
-              </Link>
-            )}
           </div>
         </div>
       </section>
