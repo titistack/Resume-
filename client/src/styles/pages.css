@@ -66,14 +66,23 @@
   border-radius: 24px;
   overflow: hidden;
   aspect-ratio: 1 / 0.92;
-  background: var(--wash);
+  background: var(--wash) url('/images/hero-chair-poster.jpg') center / cover no-repeat;
 }
 
-.hero__img img {
+.hero__img img,
+.hero__img video {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   animation: hero-in 1.2s var(--ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__img video {
+    display: none;
+  }
 }
 
 @keyframes hero-in {

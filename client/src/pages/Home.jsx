@@ -12,6 +12,7 @@ export default function Home() {
   useDocumentTitle('');
   const toast = useToast();
   const railRef = useRef(null);
+  const heroVideoRef = useRef(null);
   const [categories, setCategories] = useState([]);
   const [bestsellers, setBestsellers] = useState([]);
   const [posts, setPosts] = useState([]);
@@ -29,6 +30,24 @@ export default function Home() {
       .catch(() => toast('Could not load the collection right now.'))
       .finally(() => setLoading(false));
   }, [toast]);
+
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.pause();
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
 
   const scrollRail = (direction) => {
     const node = railRef.current;
@@ -94,7 +113,18 @@ export default function Home() {
 
           <div className="hero__media">
             <div className="hero__img">
-              <img src="/images/hero-interior.jpg" alt="A calm, sunlit living room furnished with AURA pieces" />
+              <video
+                ref={heroVideoRef}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster="/images/hero-chair-poster.jpg"
+                aria-label="A cream bouclé lounge chair rotating slowly in studio light"
+              >
+                <source src="/images/hero-chair.mp4" type="video/mp4" />
+              </video>
             </div>
             <span className="badge hero__pill">
               <Icon.Sparkle /> New season
