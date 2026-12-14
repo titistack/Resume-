@@ -1,79 +1,64 @@
-# Tayebzr.dev — Personal Portfolio
+# REDLINE
 
-A modern, bilingual personal portfolio website created to showcase my web design skills, frontend development projects, and professional background.
+A cinematic, scroll-driven automotive experience — built as a real, responsive
+website (React + Vite), not a mockup.
 
-The website features a dark interface, gradient accents, responsive layouts, animated elements, and Persian/English language support.
+**Beyond the limit.** One studio session with a red performance coupe, driven by
+the scroll position of the page.
 
-## Features
+## What is inside
 
-- **Bilingual Interface:** Persian (RTL) and English (LTR) language support.
-- **Responsive Design:** Layouts adapted for desktop, tablet, and mobile screens.
-- **Project Showcase:** Dedicated cards for presenting web development projects.
-- **Video Previews:** Modal windows for watching short project demonstrations.
-- **Live Project Links:** Direct links to deployed projects when available.
-- **Demo Project Management Panel:** Displays project data stored in browser localStorage.
-- **Interactive UI:** Animated elements, scroll reveals, and a mobile navigation menu.
-- **Contact Form:** Opens the user's default email application with a pre-filled message.
-- **SEO & Social Metadata:** Includes page descriptions and Open Graph metadata.
-- **Custom Branding:** A dark visual identity with blue, purple, and pink gradients.
+| Section | What it does |
+| --- | --- |
+| Hero | Full-screen footage of the car, headline, chapter progress, vertical chapter rail |
+| Experience | Pinned, scroll-controlled video: the frame follows the scroll, forward and back |
+| Specifications | Six verified visual characteristics — no invented numbers |
+| Gallery | Asymmetric grid of real frames from the footage, with a lightbox |
+| About | Editorial brand statement with a subtle parallax still |
+| Contact | Full-screen closing CTA |
+| Footer | Navigation, social entries, back to top |
 
-## Technologies Used
+## The scroll experience
 
-- HTML5
-- CSS3
-- JavaScript
-- Google Fonts
-- Browser localStorage
-- Intersection Observer API
+`ScrollExperience` pins a 100vh stage inside a tall section and maps the section's
+scroll progress to `video.currentTime`:
 
-## Project Structure
+- `src/lib/videoScrubber.js` owns the seek pipeline — one seek in flight at a time,
+  a watchdog release, and a dead zone so idle frames are never re-seeked.
+- `src/components/CarVideoController.jsx` owns the media element, waits for
+  `loadedmetadata`, and exposes `setProgress()` imperatively, so scrolling never
+  re-renders React. This is the seam where a Three.js / GLB renderer can replace
+  the footage later without touching the scroll logic.
+- The scroll loop runs on `requestAnimationFrame` only while the section is in
+  view, and only writes styles when the progress actually changed.
 
-```text
-tayebzr-personal-portfolio/
-├── index.html
-├── images/
-│   ├── favicon/
-│   ├── haddad-bearing.webp
-│   ├── one-percent.webp
-│   └── kahkeshan.webp
-├── videos/
-│   ├── haddad-bearing-clip.mp4
-│   ├── demo-clip.mp4
-│   └── kahkeshan-clip.mp4
-├── admin/
-│   └── index.html
-└── README.md
+The shipped video (`public/media/redline.mp4`) is encoded with every frame as a
+keyframe, which makes `currentTime` seeking cheap enough to scrub smoothly.
+Re-encode a replacement with:
+
+```sh
+ffmpeg -i in.mp4 -c:v libx264 -crf 24 -g 1 -keyint_min 1 -sc_threshold 0 \
+  -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart public/media/redline.mp4
 ```
 
-*Note: The structure above is illustrative. Adjust it to match the actual files and folders in the repository.*
+The audio track is used by the sound toggle in the header; the footage itself is
+always muted for scrubbing.
 
-## Project Management Panel
+## Accessibility & fallbacks
 
-The demo management panel supports displaying project information saved in the browser's localStorage.
+- `prefers-reduced-motion: reduce` replaces the pinned scrub with a static,
+  image-led story — no pinning, no video, no parallax.
+- The hero and experience keep a poster frame if the video cannot load.
+- Semantic landmarks, labelled controls, visible focus rings, a skip link, and a
+  keyboard-closable lightbox / menu (Escape).
 
-Project data is read from the `adm_projects` key. Visible projects can be rendered dynamically on the portfolio page.
+## Develop
 
-This is a frontend-only demonstration and does not provide server-side authentication, a database, or secure multi-user administration.
+```sh
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
+```
 
-## Contact Form
-
-The contact form uses a `mailto:` link to open the visitor's default email application with the message details pre-filled. It does not send messages through a backend service.
-
-## Getting Started
-
-1. Clone or download this repository.
-2. Open `index.html` in a browser, or run the project using a local development server.
-3. Make sure the referenced image and video assets are present in their expected directories.
-4. Update project details and contact links to match your own information.
-
-## Author
-
-**Tayebeh Zare**  
-Web Designer & Frontend Developer
-
-- Portfolio: `https://YOUR-LIVE-PORTFOLIO-URL`
-- GitHub: `https://github.com/tayebehzare`
-
-## License
-
-This project is available for viewing and learning purposes. Add a license file if you intend to grant specific reuse or redistribution permissions.
+Assets live in `public/media` (footage and stills) and `public/fonts` (Archivo,
+self-hosted). All stills are frames from the same footage — no stock imagery.

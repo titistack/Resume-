@@ -1,0 +1,51 @@
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #050505;
+  --bg-soft: #0b0b0d;
+  --card: #111113;
+  --card-hi: #16161a;
+
+  /* Accent */
+  --accent: #e50920;
+  --accent-2: #ff2438;
+  --accent-dim: rgba(229, 9, 32, 0.14);
+
+  /* Ink */
+  --text: #ffffff;
+  --muted: #a0a0a0;
+  --muted-dim: #6f6f74;
+
+  /* Lines */
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  /* Layout */
+  --shell: clamp(20px, 4.4vw, 88px);
+  --header-h: 84px;
+  --radius: 2px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Type */
+  --font: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --t-display: clamp(2.9rem, 8.6vw, 9rem);
+  --t-h2: clamp(2rem, 4.8vw, 4.25rem);
+  --t-h3: clamp(1.25rem, 2vw, 1.75rem);
+  --t-body: clamp(0.9375rem, 1.02vw, 1.0625rem);
+  --t-label: 0.6875rem;
+
+  --z-rail: 40;
+  --z-header: 60;
+  --z-menu: 70;
+  --z-lightbox: 80;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --header-h: 68px;
+  }
+}
