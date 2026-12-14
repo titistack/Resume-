@@ -60,22 +60,33 @@ export default function Home() {
     const step = () => {
       raf = 0;
       if (Math.abs(target - current) < 0.004) current = target;
-      else current += (target - current) * 0.24;
+      else current += (target - current) * 0.28;
       seek();
-      if (current !== target) raf = requestAnimationFrame(step);
+      if (Math.abs(target - current) > 0.002) raf = requestAnimationFrame(step);
     };
 
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(step);
     };
 
+    /* A seek still in flight when the easing settles would otherwise be dropped,
+       parking the film short of the scroll position. */
+    const onSeeked = () => {
+      if (Math.abs(video.currentTime - target) > 0.04) {
+        current = video.currentTime;
+        schedule();
+      }
+    };
+
     const measure = () => {
       const travel = section.offsetHeight - window.innerHeight;
       const top = section.getBoundingClientRect().top;
       const progress = travel > 0 ? Math.min(1, Math.max(0, -top / travel)) : 0;
-      target = duration ? Math.min(duration, Math.min(1, progress / 0.82) * duration) : 0;
+      /* The film runs the full length of the sticky section, so scrolling never
+         outruns it and leaves a stretch that does nothing. */
+      target = duration ? Math.min(duration, progress * duration) : 0;
       if (copy) {
-        const fade = Math.min(1, progress / 0.22);
+        const fade = Math.min(1, progress / 0.26);
         copy.style.opacity = String(1 - fade);
         copy.style.transform = `translate3d(0, ${(fade * -16).toFixed(2)}px, 0)`;
         copy.style.pointerEvents = fade > 0.6 ? 'none' : '';
@@ -96,6 +107,7 @@ export default function Home() {
     if (video.readyState >= 1) onMetadata();
     else video.addEventListener('loadedmetadata', onMetadata);
 
+    video.addEventListener('seeked', onSeeked);
     window.addEventListener('scroll', measure, { passive: true });
     window.addEventListener('resize', measure);
     measure();
@@ -104,6 +116,7 @@ export default function Home() {
       window.removeEventListener('scroll', measure);
       window.removeEventListener('resize', measure);
       video.removeEventListener('loadedmetadata', onMetadata);
+      video.removeEventListener('seeked', onSeeked);
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
