@@ -9,6 +9,11 @@
   gap: 10px;
 }
 
+html[dir='rtl'] .rail {
+  right: auto;
+  left: clamp(14px, 2vw, 30px);
+}
+
 .rail__track {
   width: 1px;
   height: 132px;

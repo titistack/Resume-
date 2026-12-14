@@ -13,27 +13,27 @@ export default function FinalCTA({ onNavigate }) {
 
       <div className="cta__inner shell">
         <Reveal>
-          <p className="kicker kicker--plain">05 — Contact</p>
+          <p className="kicker kicker--plain">۰۵ — تماس</p>
         </Reveal>
         <Reveal delay={90}>
           <h2 className="cta__title" id="cta-title">
-            Ready to
+            آماده‌ای از
             <br />
-            cross the line?
+            خط عبور کنی؟
           </h2>
         </Reveal>
         <Reveal delay={170}>
-          <p className="lede cta__lede">Experience the extraordinary.</p>
+          <p className="lede cta__lede">تجربهٔ چیزی فراتر از عادی.</p>
         </Reveal>
         <Reveal delay={240}>
           <button type="button" className="btn btn--primary" onClick={() => onNavigate('experience')}>
-            Explore redline
+            کشف REDLINE
             <ArrowRight />
           </button>
         </Reveal>
       </div>
 
-      <p className="cta__meta shell">Private viewings by invitation</p>
+      <p className="cta__meta shell">بازدید خصوصی با دعوت</p>
     </section>
   );
 }

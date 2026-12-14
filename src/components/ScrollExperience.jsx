@@ -32,7 +32,7 @@ function SceneBody({ scene, onNavigate }) {
 
       {scene.cta && (
         <button type="button" className="btn btn--light scene__cta" onClick={() => onNavigate('specs')}>
-          Explore redline
+          کشف REDLINE
           <ArrowRight />
         </button>
       )}
@@ -136,7 +136,7 @@ function PinnedStory({ onNavigate }) {
   }, []);
 
   return (
-    <section id="experience" className="experience" ref={sectionRef} aria-label="The REDLINE experience">
+    <section id="experience" className="experience" ref={sectionRef} aria-label="تجربهٔ REDLINE">
       <div className="experience__stage" ref={stageRef}>
         <div className="experience__media">
           <CarVideoController ref={controllerRef} poster="/media/poster.jpg" />
@@ -164,7 +164,7 @@ function PinnedStory({ onNavigate }) {
 
         <div className="experience__hud">
           <p className="experience__counter">
-            <span className="experience__counter-kicker">Scene</span>
+            <span className="experience__counter-kicker">صحنه</span>
             <span className="experience__counter-num" ref={counterRef} data-index="0">
               01
             </span>
@@ -175,7 +175,7 @@ function PinnedStory({ onNavigate }) {
             <i ref={barRef} />
           </span>
 
-          <p className="experience__hint">Scroll to move the camera</p>
+          <p className="experience__hint">برای حرکت دوربین اسکرول کنید</p>
         </div>
       </div>
     </section>
@@ -184,11 +184,11 @@ function PinnedStory({ onNavigate }) {
 
 function StaticStory({ onNavigate }) {
   return (
-    <section id="experience" className="story-static" aria-label="The REDLINE experience">
+    <section id="experience" className="story-static" aria-label="تجربهٔ REDLINE">
       <div className="shell">
         <Reveal className="story-static__head">
-          <p className="kicker">The experience</p>
-          <h2 className="h2">Five moments. One machine.</h2>
+          <p className="kicker">تجربه</p>
+          <h2 className="h2">پنج لحظه. یک ماشین.</h2>
         </Reveal>
 
         {SCENES.map((scene, index) => (
@@ -196,7 +196,7 @@ function StaticStory({ onNavigate }) {
             <img
               className="story-static__img"
               src={SCENE_STILLS[index]}
-              alt={`${scene.title} — REDLINE performance coupe`}
+              alt={`${scene.title} — کوپهٔ پرفورمنس REDLINE`}
               loading="lazy"
             />
             <div className="story-static__body">
@@ -212,7 +212,7 @@ function StaticStory({ onNavigate }) {
               )}
               {scene.cta && (
                 <button type="button" className="btn btn--primary" onClick={() => onNavigate('specs')}>
-                  Explore redline
+                  کشف REDLINE
                   <ArrowRight />
                 </button>
               )}

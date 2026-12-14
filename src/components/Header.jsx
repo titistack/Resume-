@@ -40,7 +40,7 @@ export default function Header({ soundOn, onToggleSound, menuOpen, onOpenMenu, o
         <a
           className="brand"
           href="#home"
-          aria-label="REDLINE — back to top"
+          aria-label="REDLINE — بازگشت به بالا"
           onClick={(event) => {
             event.preventDefault();
             onNavigate('home');
@@ -53,7 +53,7 @@ export default function Header({ soundOn, onToggleSound, menuOpen, onOpenMenu, o
           <span className="brand__name">REDLINE</span>
         </a>
 
-        <nav className="header__nav" aria-label="Primary">
+        <nav className="header__nav" aria-label="اصلی">
           {NAV_LINKS.map((link) => (
             <a
               key={link.target}
@@ -75,7 +75,7 @@ export default function Header({ soundOn, onToggleSound, menuOpen, onOpenMenu, o
             type="button"
             className={`sound${soundOn ? ' is-on' : ''}`}
             aria-pressed={soundOn}
-            aria-label={soundOn ? 'Mute sound' : 'Enable sound'}
+            aria-label={soundOn ? 'قطع صدا' : 'روشن کردن صدا'}
             onClick={onToggleSound}
           >
             <span className="sound__bars" aria-hidden="true">
@@ -84,13 +84,13 @@ export default function Header({ soundOn, onToggleSound, menuOpen, onOpenMenu, o
               <i />
               <i />
             </span>
-            <span className="sound__label">Sound {soundOn ? 'on' : 'off'}</span>
+            <span className="sound__label">صدا {soundOn ? 'روشن' : 'خاموش'}</span>
           </button>
 
           <button
             type="button"
             className={`burger${menuOpen ? ' is-open' : ''}`}
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={menuOpen ? 'بستن منو' : 'باز کردن منو'}
             aria-expanded={menuOpen}
             aria-controls="site-menu"
             onClick={onOpenMenu}

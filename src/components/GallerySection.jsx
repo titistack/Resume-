@@ -4,12 +4,12 @@ import { Close } from './icons';
 import './GallerySection.css';
 
 const SHOTS = [
-  { src: '/media/scene-02.jpg', caption: 'The Reveal' },
-  { src: '/media/scene-04.jpg', caption: 'The Details' },
-  { src: '/media/scene-06.jpg', caption: 'The Power' },
-  { src: '/media/scene-03.jpg', caption: 'The Design' },
-  { src: '/media/scene-07.jpg', caption: 'The Final Reveal' },
-  { src: '/media/poster.jpg', caption: 'Studio Light' },
+  { src: '/media/scene-02.jpg', caption: 'رونمایی' },
+  { src: '/media/scene-04.jpg', caption: 'جزئیات' },
+  { src: '/media/scene-06.jpg', caption: 'قدرت' },
+  { src: '/media/scene-03.jpg', caption: 'طراحی' },
+  { src: '/media/scene-07.jpg', caption: 'رونمایی نهایی' },
+  { src: '/media/poster.jpg', caption: 'نور استودیو' },
 ];
 
 export default function GallerySection() {
@@ -32,18 +32,17 @@ export default function GallerySection() {
       <div className="shell">
         <div className="section-head">
           <Reveal className="section-head__meta">
-            <p className="kicker">04 — Gallery</p>
+            <p className="kicker">۰۴ — گالری</p>
             <h2 className="h2" id="gallery-title">
-              In the
+              در
               <br />
-              light
+              نور
             </h2>
           </Reveal>
 
           <Reveal className="gallery__aside" delay={120}>
             <p className="lede">
-              Every frame is taken from the same session with the car — no stand-ins, no borrowed
-              angles.
+              هر فریم از همان سشن با خودرو گرفته شده است — بدون جایگزین، بدون زاویهٔ امانتی.
             </p>
           </Reveal>
         </div>
@@ -55,9 +54,9 @@ export default function GallerySection() {
                 type="button"
                 className="tile__button"
                 onClick={() => setOpenIndex(index)}
-                aria-label={`Enlarge image: ${shot.caption}`}
+                aria-label={`بزرگ کردن تصویر: ${shot.caption}`}
               >
-                <img src={shot.src} alt={`${shot.caption} — REDLINE performance coupe`} loading="lazy" decoding="async" />
+                <img src={shot.src} alt={`${shot.caption} — کوپهٔ پرفورمنس REDLINE`} loading="lazy" decoding="async" />
                 <span className="tile__caption">
                   <span className="tile__num">{String(index + 1).padStart(2, '0')}</span>
                   {shot.caption}
@@ -82,13 +81,13 @@ export default function GallerySection() {
           <button
             type="button"
             className="lightbox__close"
-            aria-label="Close image"
+            aria-label="بستن تصویر"
             onClick={() => setOpenIndex(null)}
           >
             <Close className="lightbox__close-icon" />
           </button>
           <figure className="lightbox__figure" onClick={(event) => event.stopPropagation()}>
-            <img src={open.src} alt={`${open.caption} — REDLINE performance coupe`} />
+            <img src={open.src} alt={`${open.caption} — کوپهٔ پرفورمنس REDLINE`} />
             <figcaption>
               <span>{String(openIndex + 1).padStart(2, '0')}</span>
               {open.caption}

@@ -5,7 +5,6 @@ import './HeroSection.css';
 
 export default function HeroSection({ soundOn, activeChapter, onNavigate }) {
   const videoRef = useRef(null);
-  const mediaRef = useRef(null);
   const contentRef = useRef(null);
   const bottomRef = useRef(null);
 
@@ -40,7 +39,7 @@ export default function HeroSection({ soundOn, activeChapter, onNavigate }) {
     return () => io.disconnect();
   }, []);
 
-  // Subtle parallax: the footage drifts and the copy recedes as you leave.
+  // The footage itself never moves or scales — only the copy recedes.
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let raf = 0;
@@ -50,9 +49,6 @@ export default function HeroSection({ soundOn, activeChapter, onNavigate }) {
       const y = window.scrollY;
       const vh = window.innerHeight;
       if (y > vh * 1.2) return;
-      if (mediaRef.current) {
-        mediaRef.current.style.transform = `translate3d(0, ${(y * 0.16).toFixed(1)}px, 0) scale(${(1 + y / vh * 0.06).toFixed(3)})`;
-      }
       if (contentRef.current) {
         const fade = Math.max(0, 1 - y / (vh * 0.62));
         contentRef.current.style.opacity = fade.toFixed(3);
@@ -73,14 +69,14 @@ export default function HeroSection({ soundOn, activeChapter, onNavigate }) {
   }, []);
 
   return (
-    <section id="home" className="hero" aria-label="REDLINE — Beyond the limit">
+    <section id="home" className="hero" aria-label="REDLINE — فراتر از محدودیت">
       <div className="hero__media">
-        <div className="hero__footage" ref={mediaRef}>
+        <div className="hero__footage">
           <video
             ref={videoRef}
             className="hero__video"
-            src="/media/redline.mp4"
-            poster="/media/poster.jpg"
+            src="/media/hero.mp4"
+            poster="/media/hero-poster.jpg"
             autoPlay
             muted
             loop
@@ -90,33 +86,27 @@ export default function HeroSection({ soundOn, activeChapter, onNavigate }) {
             aria-hidden="true"
           />
         </div>
-        <div className="hero__glow" aria-hidden="true" />
         <div className="hero__scrim" aria-hidden="true" />
-        <div className="grain" aria-hidden="true" />
       </div>
 
       <div className="hero__content shell" ref={contentRef}>
         <p className="hero__eyebrow">
           <span className="hero__eyebrow-dot" aria-hidden="true" />
-          Experience the power
+          تجربهٔ قدرت
         </p>
 
         <h1 className="hero__title">
-          <span className="hero__line">Beyond</span>
+          <span className="hero__line">فراتر از</span>
           <span className="hero__line hero__line--offset">
-            The <em>Limit</em>
+            <em>محدودیت</em>
           </span>
         </h1>
 
-        <p className="hero__sub">Discover the art of performance.</p>
+        <p className="hero__sub">قدرت، طراحی و مهندسی؛ در اوج هیجان.</p>
 
         <div className="hero__actions">
           <button type="button" className="btn btn--primary" onClick={() => onNavigate('experience')}>
-            Explore the car
-            <ArrowRight />
-          </button>
-          <button type="button" className="btn btn--ghost" onClick={() => onNavigate('about')}>
-            Discover more
+            کشف تجربه REDLINE
             <ArrowRight />
           </button>
         </div>
@@ -127,11 +117,11 @@ export default function HeroSection({ soundOn, activeChapter, onNavigate }) {
           <span className="hero__scroll-line" aria-hidden="true">
             <i />
           </span>
-          <span>Scroll to explore</span>
+          <span>برای کاوش اسکرول کنید</span>
         </button>
 
         <div className="hero__progress" aria-hidden="true">
-          <span className="hero__count">
+          <span className="hero__count" dir="ltr">
             <b>{String(activeIndex).padStart(2, '0')}</b>
             <span>/ {String(CHAPTERS.length).padStart(2, '0')}</span>
           </span>

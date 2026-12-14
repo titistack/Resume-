@@ -19,19 +19,19 @@ export default function MenuOverlay({ open, onClose, onNavigate, soundOn, onTogg
       className={`menu${open ? ' is-open' : ''}`}
       role="dialog"
       aria-modal="true"
-      aria-label="Site menu"
+      aria-label="منوی سایت"
       aria-hidden={!open}
     >
       <div className="menu__glow" aria-hidden="true" />
 
-      <button type="button" className="menu__close" onClick={onClose} aria-label="Close menu">
+      <button type="button" className="menu__close" onClick={onClose} aria-label="بستن منو">
         <Close className="menu__close-icon" />
       </button>
 
       <div className="menu__inner shell">
-        <p className="menu__eyebrow">Redline — Beyond the limit</p>
+        <p className="menu__eyebrow">Redline — فراتر از محدودیت</p>
 
-        <nav className="menu__nav" aria-label="Menu">
+        <nav className="menu__nav" aria-label="منو">
           {NAV_LINKS.map((link, index) => (
             <a
               key={link.target}
@@ -53,9 +53,9 @@ export default function MenuOverlay({ open, onClose, onNavigate, soundOn, onTogg
         </nav>
 
         <div className="menu__foot">
-          <p>Experience the power.</p>
+          <p>تجربهٔ قدرت.</p>
           <button type="button" className="menu__sound" onClick={onToggleSound} aria-pressed={soundOn}>
-            Sound {soundOn ? 'on' : 'off'}
+            صدا {soundOn ? 'روشن' : 'خاموش'}
           </button>
         </div>
       </div>

@@ -187,3 +187,22 @@
     gap: 14px;
   }
 }
+
+/* ---------- Persian / RTL ---------- */
+html[dir='rtl'] .menu__label {
+  font-size: clamp(1.6rem, 4.8vw, 3.4rem);
+  line-height: 1.1;
+}
+
+html[dir='rtl'] .menu__inner {
+  max-height: 100svh;
+  overflow-y: auto;
+}
+
+html[dir='rtl'] .menu__link:hover .menu__label {
+  transform: translateX(-14px);
+}
+
+html[dir='rtl'] .menu__arrow {
+  transform: scaleX(-1);
+}

@@ -47,12 +47,12 @@ const ICONS = {
 };
 
 const SPECS = [
-  { label: 'Vehicle type', value: 'Performance Coupe', icon: 'coupe' },
-  { label: 'Exterior', value: 'Metallic Ruby Red', icon: 'paint' },
-  { label: 'Design', value: 'Aerodynamic Sports Design', icon: 'airflow' },
-  { label: 'Wheels', value: 'Multi-Spoke Alloy', icon: 'wheel' },
-  { label: 'Lighting', value: 'LED Headlights', icon: 'light' },
-  { label: 'Body', value: 'Carbon Fiber Details', icon: 'panel' },
+  { label: 'نوع خودرو', value: 'کوپهٔ پرفورمنس', icon: 'coupe' },
+  { label: 'رنگ بدنه', value: 'قرمز روبی متالیک', icon: 'paint' },
+  { label: 'طراحی', value: 'آیرودینامیک اسپرت', icon: 'airflow' },
+  { label: 'رینگ', value: 'آلیاژی چندپره', icon: 'wheel' },
+  { label: 'روشنایی', value: 'چراغ‌های LED', icon: 'light' },
+  { label: 'بدنه', value: 'جزئیات فیبر کربن', icon: 'panel' },
 ];
 
 export default function SpecificationsSection() {
@@ -61,18 +61,18 @@ export default function SpecificationsSection() {
       <div className="shell">
         <div className="section-head">
           <Reveal className="section-head__meta">
-            <p className="kicker">03 — Specifications</p>
+            <p className="kicker">۰۳ — مشخصات</p>
             <h2 className="h2" id="specs-title">
-              Engineered
+              حضوری
               <br />
-              presence
+              مهندسی‌شده
             </h2>
           </Reveal>
 
           <Reveal className="specs__aside" delay={120}>
             <p className="lede">
-              No invented numbers. Only the characteristics you can see in the metal — the visual
-              signature of the REDLINE performance coupe.
+              هیچ عدد اختراعی‌ای در کار نیست؛ تنها ویژگی‌هایی که در فلز می‌بینید — امضای بصری کوپهٔ
+              پرفورمنس REDLINE.
             </p>
           </Reveal>
         </div>

@@ -390,3 +390,30 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Persian / RTL ---------- */
+html[dir='rtl'] .scene--right {
+  text-align: start;
+  padding-right: var(--shell);
+  padding-left: calc(var(--shell) + 72px);
+}
+
+html[dir='rtl'] .scene--right .scene__kicker {
+  flex-direction: row;
+}
+
+html[dir='rtl'] .scene--right .scene__text {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+html[dir='rtl'] .scene__title {
+  line-height: 1.24;
+}
+
+@media (max-width: 900px) {
+  html[dir='rtl'] .scene--right {
+    text-align: start;
+    padding-left: var(--shell);
+  }
+}

@@ -7,6 +7,15 @@
   font-display: swap;
 }
 
+/* Persian script — Archivo has no Arabic glyphs, so Persian falls back here. */
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/fonts/vazirmatn-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 *,
 *::before,
 *::after {
@@ -285,6 +294,30 @@ ul {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* ---------- Persian / RTL ---------- */
+/* Tracking and uppercase are Latin display devices; Persian is a connected
+   script where extra letter-spacing breaks the joins. */
+html[dir='rtl'] :where(h1, h2, h3, h4, p, li, a, button, span, figcaption, label) {
+  letter-spacing: normal;
+}
+
+html[dir='rtl'] :where(.display, .h2, .h3) {
+  line-height: 1.16;
+}
+
+html[dir='rtl'] .btn__icon {
+  transform: scaleX(-1);
+}
+
+html[dir='rtl'] .btn:hover .btn__icon {
+  transform: translateX(-5px) scaleX(-1);
+}
+
+html[dir='rtl'] .skip-link {
+  left: auto;
+  right: 12px;
 }
 
 /* ---------- Reduced motion ---------- */

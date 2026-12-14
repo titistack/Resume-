@@ -3,7 +3,7 @@ import './SectionRail.css';
 
 export default function SectionRail({ active, onNavigate }) {
   return (
-    <aside className="rail" aria-label="Chapter navigation">
+    <aside className="rail" aria-label="پیمایش فصل‌ها">
       <span className="rail__track" aria-hidden="true" />
       <ul>
         {CHAPTERS.map((chapter) => {
@@ -14,7 +14,7 @@ export default function SectionRail({ active, onNavigate }) {
                 type="button"
                 className={`rail__item${isActive ? ' is-active' : ''}`}
                 onClick={() => onNavigate(chapter.target)}
-                aria-label={`Go to ${chapter.label}`}
+                aria-label={`رفتن به ${chapter.label}`}
                 aria-current={isActive ? 'true' : undefined}
               >
                 <span className="rail__tick" aria-hidden="true" />

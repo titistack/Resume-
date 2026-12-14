@@ -33,11 +33,11 @@ export default function Footer({ onNavigate }) {
               </svg>
               REDLINE
             </a>
-            <p>Beyond the limit.</p>
+            <p>فراتر از محدودیت.</p>
           </div>
 
-          <nav className="footer__nav" aria-label="Footer">
-            <p className="footer__label">Explore</p>
+          <nav className="footer__nav" aria-label="پانویس">
+            <p className="footer__label">کاوش</p>
             {NAV_LINKS.map((link) => (
               <a
                 key={link.target}
@@ -53,12 +53,12 @@ export default function Footer({ onNavigate }) {
           </nav>
 
           <div className="footer__social">
-            <p className="footer__label">Follow</p>
+            <p className="footer__label">دنبال کنید</p>
             {SOCIALS.map((name) => (
               <button
                 key={name}
                 type="button"
-                onClick={() => setNotice(`${name} — REDLINE channels launch soon.`)}
+                onClick={() => setNotice(`${name} — کانال‌های REDLINE به‌زودی.`)}
               >
                 {name}
               </button>
@@ -67,10 +67,10 @@ export default function Footer({ onNavigate }) {
         </div>
 
         <div className="footer__bottom">
-          <p>© 2026 REDLINE. All rights reserved.</p>
-          <p className="footer__note">Concept experience — footage from a single studio session.</p>
+          <p>© ۲۰۲۶ REDLINE. تمامی حقوق محفوظ است.</p>
+          <p className="footer__note">تجربه‌ای مفهومی — تصاویر از یک سشن استودیویی.</p>
           <button type="button" className="footer__top-btn" onClick={() => onNavigate('home')}>
-            Back to top
+            بازگشت به بالا
             <ArrowUp />
           </button>
         </div>

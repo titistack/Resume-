@@ -17,39 +17,32 @@
 
 .hero__footage {
   position: absolute;
-  inset: -4% 0 -4%;
-  will-change: transform;
+  inset: 0;
 }
 
+/* The uploaded clip is the hero's background exactly as shot: no filters, no
+   scale, no colour grading — only object-fit keeps it undistorted. */
 .hero__video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 52%;
-  filter: contrast(1.06) saturate(1.04);
+  object-position: center 42%;
 }
 
-.hero__glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(58% 48% at 50% 76%, rgba(229, 9, 32, 0.24), transparent 72%);
-  mix-blend-mode: screen;
-  pointer-events: none;
-}
-
+/* Readability only: a light top band for the header, a deeper bottom band for
+   the copy. The middle of the frame — where the car sits — stays untouched. */
 .hero__scrim {
   position: absolute;
   inset: 0;
   background:
     linear-gradient(
       180deg,
-      rgba(5, 5, 5, 0.9) 0%,
-      rgba(5, 5, 5, 0.28) 22%,
-      rgba(5, 5, 5, 0) 44%,
-      rgba(5, 5, 5, 0.48) 74%,
-      #050505 100%
-    ),
-    radial-gradient(120% 78% at 50% 34%, transparent 42%, rgba(5, 5, 5, 0.62) 100%);
+      rgba(5, 5, 5, 0.66) 0%,
+      rgba(5, 5, 5, 0.12) 18%,
+      rgba(5, 5, 5, 0) 40%,
+      rgba(5, 5, 5, 0.42) 72%,
+      rgba(5, 5, 5, 0.88) 100%
+    );
   pointer-events: none;
 }
 
@@ -247,24 +240,28 @@
 }
 
 @media (max-width: 720px) {
-  /* Portrait screens crop a 16:9 studio frame badly — keep the full car in a
-     centred band and let the copy own the space beneath it. */
+  /* The clip is 16:9. Covering a portrait screen would crop away ~70% of its
+     width, so on phones it plays in its own full-width 16:9 band — the exact
+     original framing, no crop, no stretch — and the copy owns the space below. */
   .hero__footage {
-    inset: 9vh 0 auto;
-    height: auto;
+    inset: 0 0 auto;
     aspect-ratio: 16 / 9;
   }
 
-  .hero__video {
-    object-fit: contain;
+  .hero__scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(5, 5, 5, 0.5) 0%,
+        rgba(5, 5, 5, 0) 16%,
+        rgba(5, 5, 5, 0.35) 28%,
+        #050505 40%,
+        #050505 100%
+      );
   }
 
   .hero__content {
     padding-bottom: clamp(96px, 15vh, 130px);
-  }
-
-  .hero__title {
-    letter-spacing: -0.035em;
   }
 
   .hero__line--offset {
@@ -285,5 +282,25 @@
 
   .hero__scroll-line {
     height: 34px;
+  }
+}
+
+/* ---------- Persian / RTL ---------- */
+html[dir='rtl'] .hero__title {
+  line-height: 1.08;
+}
+
+html[dir='rtl'] .hero__line--offset {
+  padding-left: 0;
+  padding-right: clamp(0px, 5.5vw, 110px);
+}
+
+html[dir='rtl'] .hero__bar i {
+  transform-origin: right;
+}
+
+@media (max-width: 720px) {
+  html[dir='rtl'] .hero__line--offset {
+    padding-right: 0;
   }
 }

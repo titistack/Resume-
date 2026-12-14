@@ -186,3 +186,9 @@
     gap: 28px;
   }
 }
+
+/* ---------- Persian / RTL ---------- */
+html[dir='rtl'] .footer__nav a,
+html[dir='rtl'] .footer__social button {
+  text-align: right;
+}

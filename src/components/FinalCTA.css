@@ -95,3 +95,8 @@
     margin-top: clamp(28px, 5vh, 48px);
   }
 }
+
+/* ---------- Persian / RTL ---------- */
+html[dir='rtl'] .cta__title {
+  line-height: 1.16;
+}

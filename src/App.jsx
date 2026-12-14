@@ -45,7 +45,7 @@ export default function App() {
           navigate('experience');
         }}
       >
-        Skip to content
+        رفتن به محتوا
       </a>
 
       <Header

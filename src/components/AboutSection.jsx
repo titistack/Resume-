@@ -3,9 +3,9 @@ import Reveal from './Reveal';
 import './AboutSection.css';
 
 const PILLARS = [
-  { title: 'Design', text: 'Form drawn from motion.' },
-  { title: 'Engineering', text: 'Precision in every surface.' },
-  { title: 'Emotion', text: 'The part you feel first.' },
+  { title: 'طراحی', text: 'فرم، برخاسته از حرکت.' },
+  { title: 'مهندسی', text: 'دقت در هر سطح.' },
+  { title: 'احساس', text: 'آن بخشی که اول حس می‌کنید.' },
 ];
 
 export default function AboutSection() {
@@ -48,24 +48,24 @@ export default function AboutSection() {
         <div className="about__grid">
           <div className="about__copy">
             <Reveal>
-              <p className="kicker">02 — About</p>
+              <p className="kicker">۰۲ — درباره</p>
             </Reveal>
             <Reveal delay={90}>
               <h2 className="h2 about__title" id="about-title">
-                More than
+                بیشتر از
                 <br />
-                a machine.
+                یک ماشین.
               </h2>
             </Reveal>
             <Reveal delay={170}>
               <p className="lede about__lede">
-                REDLINE represents the perfect balance between design, engineering and emotion.
+                REDLINE تعادل کامل میان طراحی، مهندسی و احساس است.
               </p>
             </Reveal>
             <Reveal delay={240}>
               <p className="about__body">
-                Every surface is drawn for motion and resolved until nothing is left to remove. This
-                is not a study in excess — it is a study in intent.
+                هر سطح برای حرکت ترسیم شده و آن‌قدر صیقل خورده تا چیزی برای حذف نمانده باشد. این یک
+                تمرین در افراط نیست — تمرینی در نیت است.
               </p>
             </Reveal>
           </div>
@@ -75,14 +75,14 @@ export default function AboutSection() {
               <img
                 ref={mediaRef}
                 src="/media/scene-05.jpg"
-                alt="REDLINE performance coupe lit in a dark studio"
+                alt="کوپهٔ پرفورمنس REDLINE در نور یک استودیوی تاریک"
                 loading="lazy"
                 decoding="async"
               />
             </div>
             <p className="about__caption">
-              <span>Studio</span>
-              Full profile, single light source
+              <span>استودیو</span>
+              نمای کامل، با یک منبع نور
             </p>
           </Reveal>
         </div>
