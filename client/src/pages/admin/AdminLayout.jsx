@@ -3,13 +3,13 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import { Icon } from '../../components/icons.jsx';
 
 const LINKS = [
-  { to: '/admin', label: 'Dashboard', icon: Icon.Grid, end: true },
-  { to: '/admin/products', label: 'Products', icon: Icon.Box },
-  { to: '/admin/categories', label: 'Categories', icon: Icon.Tag },
-  { to: '/admin/orders', label: 'Orders', icon: Icon.Truck },
-  { to: '/admin/discounts', label: 'Discounts', icon: Icon.Sparkle },
-  { to: '/admin/customers', label: 'Customers', icon: Icon.Users },
-  { to: '/admin/posts', label: 'Journal', icon: Icon.File },
+  { to: '/admin', label: 'داشبورد', icon: Icon.Grid, end: true },
+  { to: '/admin/products', label: 'محصولات', icon: Icon.Box },
+  { to: '/admin/categories', label: 'دسته‌بندی‌ها', icon: Icon.Tag },
+  { to: '/admin/orders', label: 'سفارش‌ها', icon: Icon.Truck },
+  { to: '/admin/discounts', label: 'کدهای تخفیف', icon: Icon.Sparkle },
+  { to: '/admin/customers', label: 'مشتریان', icon: Icon.Users },
+  { to: '/admin/posts', label: 'مقالات', icon: Icon.File },
 ];
 
 export default function AdminLayout() {
@@ -24,7 +24,7 @@ export default function AdminLayout() {
   return (
     <div className="container">
       <div className="admin">
-        <nav className="admin-side" aria-label="Studio admin">
+        <nav className="admin-side" aria-label="مدیریت AURA Studio">
           <span className="admin-side__label">AURA Studio</span>
           {LINKS.map((link) => (
             <NavLink key={link.to} to={link.to} end={link.end} className={({ isActive }) => (isActive ? 'is-active' : '')}>
@@ -33,7 +33,7 @@ export default function AdminLayout() {
           ))}
           <div style={{ borderTop: '1px solid var(--line)', marginTop: 8, paddingTop: 10 }}>
             <Link to="/" className="small" style={{ padding: '8px 12px', display: 'block', color: 'var(--muted)' }}>
-              View storefront
+              مشاهده فروشگاه
             </Link>
             <button
               type="button"
@@ -51,20 +51,20 @@ export default function AdminLayout() {
                 width: '100%',
               }}
             >
-              <Icon.Logout /> Sign out
+              <Icon.Logout /> خروج از حساب
             </button>
           </div>
         </nav>
         <div className="admin-main">
           <div className="row-between">
             <div>
-              <span className="eyebrow">Studio admin</span>
+              <span className="eyebrow">مدیریت AURA Studio</span>
               <p className="small muted" style={{ marginTop: 4 }}>
-                Signed in as {user?.email}
+                وارد شده به‌عنوان {user?.email}
               </p>
             </div>
             <Link to="/admin/products/new" className="btn btn--primary btn--sm">
-              <Icon.Plus /> New product
+              <Icon.Plus /> محصول جدید
             </Link>
           </div>
           <Outlet />

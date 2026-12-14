@@ -7,10 +7,10 @@ import ProductCard from '../components/ProductCard.jsx';
 import { Icon } from '../components/icons.jsx';
 
 const SORTS = [
-  { value: 'popular', label: 'Most loved' },
-  { value: 'newest', label: 'New arrivals' },
-  { value: 'price-asc', label: 'Price: low to high' },
-  { value: 'price-desc', label: 'Price: high to low' },
+  { value: 'popular', label: 'محبوب‌ترین‌ها' },
+  { value: 'newest', label: 'جدیدترین‌ها' },
+  { value: 'price-asc', label: 'قیمت: از کم به زیاد' },
+  { value: 'price-desc', label: 'قیمت: از زیاد به کم' },
 ];
 
 export default function Shop() {
@@ -37,12 +37,12 @@ export default function Shop() {
 
   useDocumentTitle(
     collection === 'bestsellers'
-      ? 'Bestsellers'
+      ? 'پرفروش‌ترین‌ها'
       : collection === 'new'
-        ? 'New arrivals'
+        ? 'جدیدترین‌ها'
         : category !== 'all'
-          ? categories.find((item) => item.slug === category)?.name || 'Shop'
-          : 'Shop'
+          ? categories.find((item) => item.slug === category)?.name || 'فروشگاه'
+          : 'فروشگاه'
   );
 
   useEffect(() => {
@@ -96,20 +96,20 @@ export default function Shop() {
   const heading = activeCategory
     ? activeCategory.name
     : collection === 'bestsellers'
-      ? 'Bestsellers'
+      ? 'پرفروش‌ترین‌ها'
       : collection === 'new'
-        ? 'New arrivals'
-        : 'The collection';
+        ? 'جدیدترین‌ها'
+        : 'مجموعه محصولات';
 
   const activeChips = useMemo(() => {
     const chips = [];
     if (activeCategory) chips.push({ key: 'category', label: activeCategory.name });
     if (activeColor) chips.push({ key: 'color', label: activeColor.name });
-    if (availability) chips.push({ key: 'availability', label: availability === 'in-stock' ? 'In stock' : 'Sold out' });
-    if (min) chips.push({ key: 'min', label: `From ${money(Number(min))}` });
-    if (max) chips.push({ key: 'max', label: `Up to ${money(Number(max))}` });
-    if (q) chips.push({ key: 'q', label: `“${q}”` });
-    if (collection) chips.push({ key: 'collection', label: collection === 'bestsellers' ? 'Bestsellers' : 'New arrivals' });
+    if (availability) chips.push({ key: 'availability', label: availability === 'in-stock' ? 'موجود' : 'ناموجود' });
+    if (min) chips.push({ key: 'min', label: `از ${money(Number(min))}` });
+    if (max) chips.push({ key: 'max', label: `تا ${money(Number(max))}` });
+    if (q) chips.push({ key: 'q', label: `«${q}»` });
+    if (collection) chips.push({ key: 'collection', label: collection === 'bestsellers' ? 'پرفروش‌ترین‌ها' : 'جدیدترین‌ها' });
     return chips;
   }, [activeCategory, activeColor, availability, min, max, q, collection]);
 
@@ -119,9 +119,9 @@ export default function Shop() {
         <div className="page-head__inner">
           <div>
             <div className="breadcrumbs">
-              <Link to="/">Home</Link>
+              <Link to="/">خانه</Link>
               <span>/</span>
-              <span>Shop</span>
+              <span>فروشگاه</span>
               {activeCategory && (
                 <>
                   <span>/</span>
@@ -133,26 +133,26 @@ export default function Shop() {
           </div>
           <p className="lede" style={{ maxWidth: '38ch' }}>
             {activeCategory?.subtitle
-              ? `${activeCategory.subtitle} — designed in our studio and made in small batches.`
-              : 'Every piece in the collection, from deep-seated sofas to hand-thrown ceramics.'}
+              ? `${activeCategory.subtitle} — در استودیوی ما طراحی و در تیراژ محدود تولید می‌شود.`
+              : 'همه قطعات کلکسیون، از مبل‌های راحت و عمیق تا سفال‌های دست‌ساز.'}
           </p>
         </div>
       </div>
 
       <div className="shop" style={{ paddingBottom: 24 }}>
-        <aside className={`filters ${filtersOpen ? 'is-open' : ''}`} aria-label="Filters">
+        <aside className={`filters ${filtersOpen ? 'is-open' : ''}`} aria-label="فیلترها">
           <div className="filter-group">
             <div className="filter-group__head">
-              <h4>Category</h4>
+              <h4>دسته‌بندی</h4>
               {category !== 'all' && (
                 <button type="button" className="text-btn" onClick={() => update({ category: '' })}>
-                  Reset
+                  بازنشانی
                 </button>
               )}
             </div>
             <div className="filter-list">
               <button type="button" className={category === 'all' ? 'is-active' : ''} onClick={() => update({ category: '' })}>
-                All pieces <span>{meta.total && category === 'all' ? meta.total : ''}</span>
+                همه محصولات <span>{meta.total && category === 'all' ? meta.total : ''}</span>
               </button>
               {categories.map((item) => (
                 <button
@@ -169,10 +169,10 @@ export default function Shop() {
 
           <div className="filter-group">
             <div className="filter-group__head">
-              <h4>Colour</h4>
+              <h4>رنگ</h4>
               {color && (
                 <button type="button" className="text-btn" onClick={() => update({ color: '' })}>
-                  Clear
+                  پاک کردن
                 </button>
               )}
             </div>
@@ -193,7 +193,7 @@ export default function Shop() {
           </div>
 
           <div className="filter-group">
-            <h4>Price</h4>
+            <h4>قیمت</h4>
             <div className="price-range">
               <input
                 className="input"
@@ -202,9 +202,9 @@ export default function Shop() {
                 placeholder={String(facets.price.min)}
                 value={priceMin}
                 onChange={(event) => setPriceMin(event.target.value)}
-                aria-label="Minimum price"
+                aria-label="کمترین قیمت"
               />
-              <span className="muted small">to</span>
+              <span className="muted small">تا</span>
               <input
                 className="input"
                 type="number"
@@ -212,21 +212,21 @@ export default function Shop() {
                 placeholder={String(facets.price.max)}
                 value={priceMax}
                 onChange={(event) => setPriceMax(event.target.value)}
-                aria-label="Maximum price"
+                aria-label="بیشترین قیمت"
               />
             </div>
             <button type="button" className="btn btn--ghost btn--sm" onClick={() => update({ min: priceMin, max: priceMax })}>
-              Apply price
+              اعمال قیمت
             </button>
           </div>
 
           <div className="filter-group">
-            <h4>Availability</h4>
+            <h4>موجودی</h4>
             <div className="filter-list">
               {[
-                { value: '', label: 'All pieces' },
-                { value: 'in-stock', label: 'In stock' },
-                { value: 'out-of-stock', label: 'Sold out' },
+                { value: '', label: 'همه محصولات' },
+                { value: 'in-stock', label: 'موجود' },
+                { value: 'out-of-stock', label: 'ناموجود' },
               ].map((option) => (
                 <button
                   key={option.label}
@@ -241,21 +241,21 @@ export default function Shop() {
           </div>
 
           <div className="filter-group">
-            <h4>Collections</h4>
+            <h4>مجموعه‌ها</h4>
             <div className="filter-list">
               <button
                 type="button"
                 className={collection === 'bestsellers' ? 'is-active' : ''}
                 onClick={() => update({ collection: collection === 'bestsellers' ? '' : 'bestsellers' })}
               >
-                Bestsellers
+                پرفروش‌ترین‌ها
               </button>
               <button
                 type="button"
                 className={collection === 'new' ? 'is-active' : ''}
                 onClick={() => update({ collection: collection === 'new' ? '' : 'new' })}
               >
-                New arrivals
+                جدیدترین‌ها
               </button>
             </div>
           </div>
@@ -269,10 +269,10 @@ export default function Shop() {
                 className="btn btn--ghost btn--sm filter-toggle"
                 onClick={() => setFiltersOpen((open) => !open)}
               >
-                <Icon.Filter /> Filters
+                <Icon.Filter /> فیلترها
               </button>
               <span>
-                {loading && page === 1 ? 'Loading pieces…' : `${meta.total} piece${meta.total === 1 ? '' : 's'}`}
+                {loading && page === 1 ? 'در حال بارگذاری محصولات…' : `${meta.total} محصول`}
               </span>
               {activeChips.map((chip) => (
                 <button
@@ -280,7 +280,7 @@ export default function Shop() {
                   type="button"
                   className="chip"
                   onClick={() => update({ [chip.key]: '' })}
-                  aria-label={`Remove filter ${chip.label}`}
+                  aria-label={`حذف فیلتر ${chip.label}`}
                 >
                   {chip.label} <Icon.Close style={{ width: 12, height: 12 }} />
                 </button>
@@ -298,13 +298,13 @@ export default function Shop() {
                   className="input"
                   style={{ minHeight: 40, width: 190 }}
                   type="search"
-                  placeholder="Search pieces"
+                  placeholder="جستجوی محصول"
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
-                  aria-label="Search pieces"
+                  aria-label="جستجوی محصول"
                 />
               </form>
-              <select className="select" value={sort} onChange={(event) => update({ sort: event.target.value })} aria-label="Sort by">
+              <select className="select" value={sort} onChange={(event) => update({ sort: event.target.value })} aria-label="مرتب‌سازی بر اساس">
                 {SORTS.map((option) => (
                   <option key={option.value} value={option.value}>
                     {option.label}
@@ -323,12 +323,12 @@ export default function Shop() {
           ) : products.length === 0 ? (
             <div className="empty-state">
               <Icon.Search style={{ width: 26, height: 26 }} />
-              <h3>Nothing matches that yet</h3>
+              <h3>چیزی پیدا نشد</h3>
               <p className="lede" style={{ maxWidth: '40ch' }}>
-                Try a different colour or clear the filters — the full collection is only twelve pieces deep.
+                رنگ دیگری را امتحان کنید یا فیلترها را پاک کنید — کل کلکسیون تنها دوازده قطعه است.
               </p>
               <button type="button" className="btn btn--primary btn--sm" onClick={() => setParams(new URLSearchParams())}>
-                Clear all filters
+                پاک کردن همه فیلترها
               </button>
             </div>
           ) : (
@@ -341,7 +341,7 @@ export default function Shop() {
               {page < meta.pages && (
                 <div className="load-more">
                   <button type="button" className="btn btn--ghost" onClick={() => setPage((value) => value + 1)} disabled={loading}>
-                    {loading ? <span className="spinner spinner--ink" /> : `Load more (${meta.total - products.length} left)`}
+                    {loading ? <span className="spinner spinner--ink" /> : `نمایش بیشتر (${meta.total - products.length} مورد دیگر)`}
                   </button>
                 </div>
               )}

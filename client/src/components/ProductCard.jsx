@@ -38,7 +38,11 @@ export default function ProductCard({ product }) {
         <button
           type="button"
           className={`product-card__heart ${saved ? 'is-saved' : ''}`}
-          aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+          aria-label={
+            saved
+              ? `حذف ${product.name} از علاقه‌مندی‌ها`
+              : `افزودن ${product.name} به علاقه‌مندی‌ها`
+          }
           aria-pressed={saved}
           onClick={() => toggle(product.id).catch((error) => toast(error.message))}
         >
@@ -46,9 +50,9 @@ export default function ProductCard({ product }) {
         </button>
         <div className="product-card__quick">
           <button type="button" className="btn" onClick={quickAdd} disabled={busy || product.stock < 1}>
-            {product.stock < 1 ? 'Sold out' : busy ? <span className="spinner spinner--ink" /> : 'Quick add'}
+            {product.stock < 1 ? 'ناموجود' : busy ? <span className="spinner spinner--ink" /> : 'افزودن سریع'}
           </button>
-          <Link to={`/product/${product.slug}`} className="btn" aria-label={`View ${product.name}`}>
+          <Link to={`/product/${product.slug}`} className="btn" aria-label={`مشاهدهٔ ${product.name}`}>
             <Icon.ArrowUpRight />
           </Link>
         </div>

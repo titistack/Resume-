@@ -2,7 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Icon } from './icons.jsx';
 
-const SUGGESTIONS = ['Bouclé chair', 'Linen sofa', 'Pouf', 'Oak table', 'Floor lamp'];
+/* Labels are Persian; the query keeps the catalogue's own vocabulary so search
+   actually matches the stored product names. */
+const SUGGESTIONS = [
+  { label: 'صندلی بوکله', query: 'bouclé' },
+  { label: 'مبل کتان', query: 'linen' },
+  { label: 'پاف', query: 'pouf' },
+  { label: 'میز بلوط', query: 'oak' },
+  { label: 'چراغ ایستاده', query: 'lamp' },
+];
 
 export default function SearchOverlay({ open, onClose, categories }) {
   const [term, setTerm] = useState('');
@@ -25,7 +33,13 @@ export default function SearchOverlay({ open, onClose, categories }) {
   };
 
   return (
-    <div className={`search-overlay ${open ? 'is-open' : ''}`} onClick={onClose} role="dialog" aria-modal="true" aria-label="Search">
+    <div
+      className={`search-overlay ${open ? 'is-open' : ''}`}
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="جستجو"
+    >
       <div className="search-panel" onClick={(event) => event.stopPropagation()}>
         <form className="search-panel__bar" onSubmit={submit}>
           <Icon.Search />
@@ -34,25 +48,25 @@ export default function SearchOverlay({ open, onClose, categories }) {
             type="search"
             value={term}
             onChange={(event) => setTerm(event.target.value)}
-            placeholder="Search chairs, sofas, decor…"
-            aria-label="Search products"
+            placeholder="جستجوی صندلی، مبل، دکوراسیون…"
+            aria-label="جستجوی محصولات"
           />
-          <button type="button" className="icon-btn" aria-label="Close search" onClick={onClose}>
+          <button type="button" className="icon-btn" aria-label="بستن جستجو" onClick={onClose}>
             <Icon.Close />
           </button>
         </form>
         <div className="search-panel__hint">
           {SUGGESTIONS.map((suggestion) => (
             <button
-              key={suggestion}
+              key={suggestion.query}
               type="button"
               className="chip"
               onClick={() => {
                 onClose();
-                navigate(`/shop?q=${encodeURIComponent(suggestion.split(' ').pop())}`);
+                navigate(`/shop?q=${encodeURIComponent(suggestion.query)}`);
               }}
             >
-              {suggestion}
+              {suggestion.label}
             </button>
           ))}
           {categories.slice(0, 4).map((category) => (

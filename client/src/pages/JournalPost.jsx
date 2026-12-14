@@ -27,7 +27,7 @@ export default function JournalPost() {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
 
-  useDocumentTitle(data?.post?.title || 'Journal');
+  useDocumentTitle(data?.post?.title || 'مجله');
 
   useEffect(() => {
     setData(null);
@@ -43,7 +43,7 @@ export default function JournalPost() {
         <div className="not-found">
           <h1 className="h2">{error}</h1>
           <Link to="/journal" className="btn btn--primary">
-            Back to the journal
+            بازگشت به مجله
           </Link>
         </div>
       </div>
@@ -67,9 +67,9 @@ export default function JournalPost() {
         <div className="page-head__inner">
           <div style={{ maxWidth: '48rem' }}>
             <div className="breadcrumbs">
-              <Link to="/">Home</Link>
+              <Link to="/">خانه</Link>
               <span>/</span>
-              <Link to="/journal">Journal</Link>
+              <Link to="/journal">مجله</Link>
               <span>/</span>
               <span>{post.category}</span>
             </div>
@@ -95,7 +95,7 @@ export default function JournalPost() {
         </div>
 
         <aside className="article-aside">
-          <h4>More from the journal</h4>
+          <h4>بیشتر از مجله</h4>
           {more.map((item) => (
             <Link key={item.slug} to={`/journal/${item.slug}`}>
               {item.title}
@@ -103,7 +103,7 @@ export default function JournalPost() {
             </Link>
           ))}
           <Link to="/shop" className="btn btn--primary btn--sm" style={{ marginTop: 4 }}>
-            Shop the collection <Icon.ArrowRight />
+            مشاهده مجموعه <Icon.ArrowRight />
           </Link>
         </aside>
       </div>

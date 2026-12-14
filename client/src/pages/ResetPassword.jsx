@@ -4,7 +4,7 @@ import { api } from '../lib/api.js';
 import { useDocumentTitle } from '../lib/useDocumentTitle.js';
 
 export default function ResetPassword() {
-  useDocumentTitle('Choose a new password');
+  useDocumentTitle('انتخاب رمز عبور جدید');
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const [password, setPassword] = useState('');
@@ -18,7 +18,7 @@ export default function ResetPassword() {
     event.preventDefault();
     setError('');
     if (password !== confirm) {
-      setError('The two passwords do not match.');
+      setError('دو رمز عبور وارد شده یکسان نیستند.');
       return;
     }
     setBusy(true);
@@ -37,22 +37,22 @@ export default function ResetPassword() {
     <div className="container">
       <div className="auth">
         <div className="auth__media">
-          <img src="/images/lifestyle/scandi-sunlit.jpg" alt="Sunlit AURA interior" />
+          <img src="/images/lifestyle/scandi-sunlit.jpg" alt="فضای داخلی آفتاب‌گرفته AURA" />
           <div className="auth__media-copy">
-            <strong>A fresh start</strong>
-            <p>Choose something memorable — you will use it every time you return.</p>
+            <strong>آغازی تازه</strong>
+            <p>چیزی به‌یادماندنی انتخاب کنید؛ هر بار که برمی‌گردید از آن استفاده خواهید کرد.</p>
           </div>
         </div>
         <div className="auth__panel">
           <form className="auth__form" onSubmit={submit}>
-            <span className="eyebrow">Account</span>
-            <h1>Choose a new password</h1>
+            <span className="eyebrow">حساب کاربری</span>
+            <h1>انتخاب رمز عبور جدید</h1>
 
-            {!token && <div className="alert alert--error">This link is missing its token. Request a new one.</div>}
-            {done && <div className="alert alert--success">Password updated. Taking you to sign in…</div>}
+            {!token && <div className="alert alert--error">این پیوند توکن ندارد. پیوند تازه‌ای درخواست کنید.</div>}
+            {done && <div className="alert alert--success">رمز عبور به‌روزرسانی شد. در حال انتقال به صفحه ورود…</div>}
 
             <div className="field">
-              <label htmlFor="password">New password</label>
+              <label htmlFor="password">رمز عبور جدید</label>
               <input
                 id="password"
                 type="password"
@@ -64,7 +64,7 @@ export default function ResetPassword() {
               />
             </div>
             <div className="field">
-              <label htmlFor="confirm">Repeat password</label>
+              <label htmlFor="confirm">تکرار رمز عبور</label>
               <input
                 id="confirm"
                 type="password"
@@ -79,11 +79,11 @@ export default function ResetPassword() {
             {error && <div className="alert alert--error">{error}</div>}
 
             <button type="submit" className="btn btn--primary btn--block" disabled={busy || !token || done}>
-              {busy ? <span className="spinner" /> : 'Update password'}
+              {busy ? <span className="spinner" /> : 'به‌روزرسانی رمز عبور'}
             </button>
 
             <p className="auth__alt">
-              <Link to="/login">Back to sign in</Link>
+              <Link to="/login">بازگشت به صفحه ورود</Link>
             </p>
           </form>
         </div>

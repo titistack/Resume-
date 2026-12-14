@@ -33,7 +33,7 @@ export default function Product() {
   const [reviewBody, setReviewBody] = useState('');
   const [reviewBusy, setReviewBusy] = useState(false);
 
-  useDocumentTitle(data?.product?.name || 'Shop');
+  useDocumentTitle(data?.product?.name || 'فروشگاه');
 
   const load = () =>
     api(`/products/${slug}`)
@@ -72,10 +72,10 @@ export default function Product() {
     return (
       <div className="container">
         <div className="not-found">
-          <span className="eyebrow">Not found</span>
-          <h1 className="h2">{error || 'We could not find that piece'}</h1>
+          <span className="eyebrow">یافت نشد</span>
+          <h1 className="h2">{error || 'این محصول را پیدا نکردیم'}</h1>
           <Link to="/shop" className="btn btn--primary">
-            Back to the collection
+            بازگشت به کلکسیون
           </Link>
         </div>
       </div>
@@ -111,7 +111,7 @@ export default function Product() {
       });
       setReviewBody('');
       await load();
-      toast('Thank you for your review.', 'success');
+      toast('از نظر شما سپاسگزاریم.', 'success');
     } catch (err) {
       toast(err.message);
     } finally {
@@ -122,9 +122,9 @@ export default function Product() {
   return (
     <div className="container">
       <div className="breadcrumbs" style={{ paddingTop: 22 }}>
-        <Link to="/">Home</Link>
+        <Link to="/">خانه</Link>
         <span>/</span>
-        <Link to="/shop">Shop</Link>
+        <Link to="/shop">فروشگاه</Link>
         <span>/</span>
         <Link to={`/shop?category=${product.category}`}>{product.categoryName}</Link>
         <span>/</span>
@@ -140,7 +140,7 @@ export default function Product() {
                 type="button"
                 className={`pdp__thumb ${activeImage === index ? 'is-active' : ''}`}
                 onClick={() => setActiveImage(index)}
-                aria-label={`View image ${index + 1} of ${product.name}`}
+                aria-label={`مشاهده تصویر ${index + 1} از ${product.name}`}
               >
                 <img src={image} alt="" />
               </button>
@@ -167,7 +167,7 @@ export default function Product() {
             <div className="pdp__price">
               {money(product.price)}
               {product.comparePrice && <s>{money(product.comparePrice)}</s>}
-              {save > 0 && <span className="save">Save {save}%</span>}
+              {save > 0 && <span className="save">{save}٪ تخفیف</span>}
             </div>
           </div>
 
@@ -176,7 +176,7 @@ export default function Product() {
           {product.colors?.length > 0 && (
             <div className="pdp__block">
               <div className="pdp__block-label">
-                <span>Colour</span>
+                <span>رنگ</span>
                 <strong>{color}</strong>
               </div>
               <div className="option-swatches">
@@ -198,34 +198,34 @@ export default function Product() {
 
           <div className="pdp__block">
             <div className="pdp__block-label">
-              <span>Quantity</span>
+              <span>تعداد</span>
             </div>
             <div className="row-gap">
               <div className="qty">
-                <button type="button" aria-label="Decrease quantity" onClick={() => setQty((value) => Math.max(1, value - 1))}>
+                <button type="button" aria-label="کاهش تعداد" onClick={() => setQty((value) => Math.max(1, value - 1))}>
                   <Icon.Minus />
                 </button>
                 <span>{qty}</span>
                 <button
                   type="button"
-                  aria-label="Increase quantity"
+                  aria-label="افزایش تعداد"
                   onClick={() => setQty((value) => Math.min(product.stock || 1, value + 1))}
                 >
                   <Icon.Plus />
                 </button>
               </div>
-              <span className="small muted">Ships in 5–7 working days</span>
+              <span className="small muted">ارسال در 5 تا 7 روز کاری</span>
             </div>
           </div>
 
           <div className="pdp__buy">
             <button type="button" className="btn btn--primary" onClick={() => addToCart(false)} disabled={busy || product.stock < 1}>
-              {product.stock < 1 ? 'Sold out' : busy ? <span className="spinner" /> : <>Add to cart · {money(product.price * qty)}</>}
+              {product.stock < 1 ? 'ناموجود' : busy ? <span className="spinner" /> : <>افزودن به سبد خرید · {money(product.price * qty)}</>}
             </button>
             <button
               type="button"
               className={`icon-btn ${saved ? 'is-saved' : ''}`}
-              aria-label={saved ? 'Remove from wishlist' : 'Save to wishlist'}
+              aria-label={saved ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها'}
               aria-pressed={saved}
               onClick={() => toggle(product.id).catch((err) => toast(err.message))}
             >
@@ -234,30 +234,30 @@ export default function Product() {
           </div>
           {product.stock > 0 && (
             <button type="button" className="btn btn--ghost btn--block" onClick={() => addToCart(true)} disabled={busy}>
-              Buy it now
+              خرید فوری
             </button>
           )}
 
           <div className="pdp__meta">
             <div className="pdp__meta-row">
-              <Icon.Truck /> Free delivery on orders over {money(600)} · 5–7 working days
+              <Icon.Truck /> ارسال رایگان برای سفارش‌های بالای {money(600)} · 5 تا 7 روز کاری
             </div>
             <div className="pdp__meta-row">
-              <Icon.Shield /> Two-year frame warranty, ten-year structural support
+              <Icon.Shield /> دو سال ضمانت اسکلت، ده سال پشتیبانی سازه‌ای
             </div>
             <div className="pdp__meta-row">
-              <Icon.Refresh /> 30-day returns from the day of delivery
+              <Icon.Refresh /> بازگشت کالا تا 30 روز از تاریخ تحویل
             </div>
           </div>
 
           <div>
-            <Accordion title="Dimensions & materials" defaultOpen>
+            <Accordion title="ابعاد و متریال" defaultOpen>
               <div className="stack-12">
                 <p>{product.dimensions}</p>
                 <p>{product.materials}</p>
               </div>
             </Accordion>
-            <Accordion title="Specifications">
+            <Accordion title="مشخصات">
               <dl className="spec-list">
                 {(product.specs || []).map((spec) => (
                   <div key={spec.label}>
@@ -267,17 +267,17 @@ export default function Product() {
                 ))}
               </dl>
             </Accordion>
-            <Accordion title="Delivery & returns">
+            <Accordion title="ارسال و بازگشت">
               <p>
-                Standard delivery is complimentary on orders over {money(600)}, otherwise {money(24)}. Express and
-                white-glove delivery are available at checkout. Every piece is packed by hand and can be returned
-                within 30 days.
+                ارسال استاندارد برای سفارش‌های بالای {money(600)} رایگان است و در غیر این صورت {money(24)}. ارسال
+                سریع و ارسال ویژه با نصب نیز در مرحله تکمیل سفارش در دسترس است. هر قطعه با دست بسته‌بندی می‌شود و تا
+                30 روز قابل بازگشت است.
               </p>
             </Accordion>
-            <Accordion title="Care">
+            <Accordion title="نگهداری">
               <p>
-                Vacuum upholstery gently with a soft brush. Rotate cushions monthly and keep pieces out of direct
-                sunlight. Covers can be removed for professional dry cleaning.
+                رویه‌ها را با برس نرم و به‌آرامی جاروبرقی بکشید. هر ماه کوسن‌ها را جابه‌جا کنید و قطعات را از نور
+                مستقیم آفتاب دور نگه دارید. روکش‌ها برای خشک‌شویی تخصصی قابل جدا شدن هستند.
               </p>
             </Accordion>
           </div>
@@ -286,9 +286,9 @@ export default function Product() {
 
       <section className="section section--tight">
         <SectionHead
-          eyebrow="Reviews"
-          title={reviews.length ? `${reviews.length} review${reviews.length === 1 ? '' : 's'}` : 'Be the first to review'}
-          description={product.rating ? `Rated ${Number(product.rating).toFixed(1)} out of 5 by our clients.` : undefined}
+          eyebrow="نظرات"
+          title={reviews.length ? `${reviews.length} نظر` : 'اولین نظر را شما بنویسید'}
+          description={product.rating ? `امتیاز ${Number(product.rating).toFixed(1)} از 5 از نگاه مشتریان ما.` : undefined}
         />
         <div className="reviews">
           {reviews.map((review) => (
@@ -305,7 +305,7 @@ export default function Product() {
 
         {user ? (
           <form className="card" style={{ padding: 22, marginTop: 24, display: 'grid', gap: 14, maxWidth: 620 }} onSubmit={submitReview}>
-            <h3 className="h3">Write a review</h3>
+            <h3 className="h3">نظر خود را بنویسید</h3>
             <div className="row-gap">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
@@ -313,7 +313,7 @@ export default function Product() {
                   type="button"
                   className={`icon-btn ${star <= reviewRating ? 'is-saved' : ''}`}
                   style={{ width: 34, height: 34, border: '1px solid var(--line)' }}
-                  aria-label={`${star} star${star === 1 ? '' : 's'}`}
+                  aria-label={`امتیاز ${star} از 5`}
                   onClick={() => setReviewRating(star)}
                 >
                   <Icon.Star filled={star <= reviewRating} />
@@ -324,20 +324,20 @@ export default function Product() {
               className="input"
               value={reviewBody}
               onChange={(event) => setReviewBody(event.target.value)}
-              placeholder="How does it live in your space?"
+              placeholder="این قطعه در فضای شما چطور جا افتاد؟"
               required
               minLength={4}
             />
             <button type="submit" className="btn btn--primary" style={{ justifySelf: 'start' }} disabled={reviewBusy}>
-              {reviewBusy ? <span className="spinner" /> : 'Submit review'}
+              {reviewBusy ? <span className="spinner" /> : 'ثبت نظر'}
             </button>
           </form>
         ) : (
           <p className="small muted" style={{ marginTop: 18 }}>
             <Link to="/login" style={{ textDecoration: 'underline' }}>
-              Sign in
+              وارد شوید
             </Link>{' '}
-            to write a review.
+            تا نظر خود را بنویسید.
           </p>
         )}
       </section>
@@ -345,11 +345,11 @@ export default function Product() {
       {related.length > 0 && (
         <section className="section section--tight">
           <SectionHead
-            eyebrow="You may also like"
-            title="Pieces that sit well together"
+            eyebrow="شاید بپسندید"
+            title="قطعاتی که کنار هم زیبا می‌شوند"
             action={
               <Link to="/shop" className="link-arrow">
-                Shop all <Icon.ArrowRight />
+                مشاهده همه <Icon.ArrowRight />
               </Link>
             }
           />

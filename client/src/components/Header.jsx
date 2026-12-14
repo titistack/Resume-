@@ -8,11 +8,11 @@ import { Icon } from './icons.jsx';
 import SearchOverlay from './SearchOverlay.jsx';
 
 const NAV = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/shop', label: 'Shop' },
-  { to: '/journal', label: 'Journal' },
-  { to: '/about', label: 'About' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/', label: 'خانه', end: true },
+  { to: '/shop', label: 'فروشگاه' },
+  { to: '/journal', label: 'ژورنال' },
+  { to: '/about', label: 'درباره ما' },
+  { to: '/contact', label: 'تماس' },
 ];
 
 export default function Header() {
@@ -69,14 +69,14 @@ export default function Header() {
       <header className={`site-header ${stuck ? 'is-stuck' : ''}`}>
         <div className="announce">
           <div className="announce__inner">
-            <span>Complimentary delivery over $600</span>
+            <span>ارسال رایگان برای سفارش‌های بالای ۶۰۰ دلار</span>
             <span>·</span>
-            <span>Spring 2026 collection is here</span>
+            <span>مجموعهٔ تازهٔ فصل از راه رسید</span>
           </div>
         </div>
 
         <div className="header-bar">
-          <nav className="header-nav" aria-label="Main">
+          <nav className="header-nav" aria-label="منوی اصلی">
             {NAV.slice(0, 2).map((item) => (
               <NavLink
                 key={item.to}
@@ -100,11 +100,12 @@ export default function Header() {
                 aria-expanded={dropOpen}
                 onClick={() => setDropOpen((open) => !open)}
               >
-                Categories <Icon.ChevronDown style={{ display: 'inline', verticalAlign: 'middle', marginLeft: 4 }} />
+                دسته‌بندی‌ها{' '}
+                <Icon.ChevronDown style={{ display: 'inline', verticalAlign: 'middle', marginInlineStart: 4 }} />
               </button>
               <div className={`nav-drop__panel ${dropOpen ? 'is-open' : ''}`}>
                 <Link to="/shop" className="nav-drop__item">
-                  <span>All pieces</span>
+                  <span>همهٔ محصولات</span>
                   <span>{categories.reduce((sum, item) => sum + item.productCount, 0) || ''}</span>
                 </Link>
                 {categories.map((category) => (
@@ -130,13 +131,13 @@ export default function Header() {
           <button
             type="button"
             className="icon-btn header-burger"
-            aria-label="Open menu"
+            aria-label="باز کردن منو"
             onClick={() => setMenuOpen(true)}
           >
             <Icon.Menu />
           </button>
 
-          <Link to="/" className="wordmark" aria-label="AURA home">
+          <Link to="/" className="wordmark" aria-label="AURA — صفحهٔ اصلی">
             Aura
           </Link>
 
@@ -144,7 +145,7 @@ export default function Header() {
             <button
               type="button"
               className="icon-btn"
-              aria-label="Search"
+              aria-label="جستجو"
               data-hide-mobile="true"
               onClick={() => setSearchOpen(true)}
             >
@@ -153,16 +154,16 @@ export default function Header() {
             <Link
               to={user ? '/account' : '/login'}
               className="icon-btn"
-              aria-label={user ? 'Your account' : 'Sign in'}
+              aria-label={user ? 'حساب کاربری' : 'ورود به حساب'}
               data-hide-mobile="true"
             >
               <Icon.User />
             </Link>
-            <Link to="/wishlist" className="icon-btn" aria-label="Wishlist">
+            <Link to="/wishlist" className="icon-btn" aria-label="علاقه‌مندی‌ها">
               <Icon.Heart />
               {ids.size > 0 && <span className="icon-btn__badge">{ids.size}</span>}
             </Link>
-            <button type="button" className="icon-btn" aria-label="Open cart" onClick={() => setDrawerOpen(true)}>
+            <button type="button" className="icon-btn" aria-label="سبد خرید" onClick={() => setDrawerOpen(true)}>
               <Icon.Bag />
               {cart.count > 0 && <span className="icon-btn__badge">{cart.count}</span>}
             </button>
@@ -175,11 +176,11 @@ export default function Header() {
           <span className="wordmark" style={{ justifySelf: 'start' }}>
             Aura
           </span>
-          <button type="button" className="icon-btn" aria-label="Close menu" onClick={() => setMenuOpen(false)}>
+          <button type="button" className="icon-btn" aria-label="بستن منو" onClick={() => setMenuOpen(false)}>
             <Icon.Close />
           </button>
         </div>
-        <nav className="mobile-menu__links" aria-label="Mobile">
+        <nav className="mobile-menu__links" aria-label="منوی موبایل">
           {NAV.map((item) => (
             <Link key={item.to} to={item.to} onClick={() => setMenuOpen(false)}>
               {item.label}
@@ -195,10 +196,10 @@ export default function Header() {
         </nav>
         <div className="mobile-menu__foot">
           <button type="button" className="btn btn--ghost btn--block" onClick={() => setSearchOpen(true)}>
-            <Icon.Search /> Search the collection
+            <Icon.Search /> جستجو در مجموعه
           </button>
           <Link to={user ? '/account' : '/login'} className="btn btn--primary btn--block">
-            {user ? 'Your account' : 'Sign in'}
+            {user ? 'حساب کاربری' : 'ورود به حساب'}
           </Link>
         </div>
       </div>

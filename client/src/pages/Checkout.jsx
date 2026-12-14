@@ -9,18 +9,18 @@ import { useToast } from '../context/ToastContext.jsx';
 import { Icon } from '../components/icons.jsx';
 
 const DELIVERY = [
-  { id: 'standard', label: 'Standard delivery', note: '5–7 working days', price: 24 },
-  { id: 'express', label: 'Express delivery', note: '2–3 working days', price: 39 },
-  { id: 'studio', label: 'Studio white-glove', note: 'Placed in your room, packaging removed', price: 79 },
+  { id: 'standard', label: 'استاندارد', note: '۵ تا ۷ روز کاری', price: 24 },
+  { id: 'express', label: 'اکسپرس', note: '۲ تا ۳ روز کاری', price: 39 },
+  { id: 'studio', label: 'نصب و راه‌اندازی توسط تیم استودیو', note: 'چیدمان در محل و جمع‌آوری بسته‌بندی', price: 79 },
 ];
 
 const PAYMENT = [
-  { id: 'invoice', label: 'Invoice', note: 'Pay within 14 days of delivery' },
-  { id: 'transfer', label: 'Bank transfer', note: 'Details sent with your confirmation' },
+  { id: 'invoice', label: 'پرداخت در محل', note: 'مبلغ سفارش هنگام تحویل دریافت می‌شود' },
+  { id: 'transfer', label: 'انتقال بانکی', note: 'اطلاعات پرداخت همراه با تأیید سفارش ارسال می‌شود' },
 ];
 
 export default function Checkout() {
-  useDocumentTitle('Checkout');
+  useDocumentTitle('تکمیل سفارش');
   const navigate = useNavigate();
   const toast = useToast();
   const { user } = useAuth();
@@ -66,7 +66,7 @@ export default function Checkout() {
     try {
       const data = await api('/discounts/validate', { method: 'POST', body: { code } });
       setDiscount(data);
-      toast(`${data.code} applied — ${data.percent}% off`, 'success');
+      toast(`کد ${data.code} اعمال شد — ${data.percent}٪ تخفیف`, 'success');
     } catch (error) {
       setDiscount(null);
       toast(error.message);
@@ -100,40 +100,40 @@ export default function Checkout() {
           <span className="order-success__icon">
             <Icon.Check style={{ width: 26, height: 26 }} />
           </span>
-          <span className="eyebrow">Order confirmed</span>
-          <h1 className="h2">Thank you, {form.name.split(' ')[0] || 'friend'}</h1>
+          <span className="eyebrow">سفارش تأیید شد</span>
+          <h1 className="h2">سپاس از شما، {form.name.split(' ')[0] || 'دوست گرامی'}</h1>
           <p className="lede" style={{ maxWidth: '46ch' }}>
-            We have your order and our studio will confirm it by email within one working day. Your pieces are
-            prepared by hand before they leave us.
+            سفارش شما ثبت شد و استودیو تا یک روز کاری آن را از طریق ایمیل تأیید می‌کند. آثار شما پیش از ارسال
+            با دست آماده می‌شوند.
           </p>
           <span className="order-success__ref">
-            Order reference <strong>{placed.reference}</strong>
+            شماره سفارش <strong>{placed.reference}</strong>
           </span>
           <div className="card" style={{ padding: 20, width: '100%', maxWidth: 420, display: 'grid', gap: 10 }}>
             <div className="summary-row">
-              <span>Delivery</span>
+              <span>روش ارسال</span>
               <strong>{placed.delivery}</strong>
             </div>
             <div className="summary-row">
-              <span>Estimated arrival</span>
+              <span>زمان تقریبی تحویل</span>
               <strong>{placed.deliveryDays}</strong>
             </div>
             <div className="summary-row">
-              <span>Payment</span>
-              <strong>{placed.paymentMethod === 'invoice' ? 'Invoice' : 'Bank transfer'}</strong>
+              <span>روش پرداخت</span>
+              <strong>{placed.paymentMethod === 'invoice' ? 'پرداخت در محل' : 'انتقال بانکی'}</strong>
             </div>
             <div className="summary-row summary-row--total">
-              <span>Total</span>
+              <span>مبلغ نهایی</span>
               <strong>{money(placed.total)}</strong>
             </div>
           </div>
           <div className="row-gap" style={{ justifyContent: 'center' }}>
             <Link to="/shop" className="btn btn--primary">
-              Continue shopping
+              ادامه خرید
             </Link>
             {user && (
               <Link to="/account?tab=orders" className="btn btn--ghost">
-                View your orders
+                مشاهده سفارش‌ها
               </Link>
             )}
           </div>
@@ -146,11 +146,11 @@ export default function Checkout() {
     return (
       <div className="container">
         <div className="not-found">
-          <span className="eyebrow">Checkout</span>
-          <h1 className="h2">Your cart is empty</h1>
-          <p className="lede">Add a piece to the cart and checkout will be ready for you.</p>
+          <span className="eyebrow">تکمیل سفارش</span>
+          <h1 className="h2">سبد خرید شما خالی است</h1>
+          <p className="lede">یک کالا به سبد خرید اضافه کنید تا بتوانید سفارش خود را تکمیل کنید.</p>
           <button type="button" className="btn btn--primary" onClick={() => navigate('/shop')}>
-            Shop the collection
+            مشاهده مجموعه
           </button>
         </div>
       </div>
@@ -163,16 +163,16 @@ export default function Checkout() {
         <div className="page-head__inner">
           <div>
             <div className="breadcrumbs">
-              <Link to="/">Home</Link>
+              <Link to="/">خانه</Link>
               <span>/</span>
-              <Link to="/cart">Cart</Link>
+              <Link to="/cart">سبد خرید</Link>
               <span>/</span>
-              <span>Checkout</span>
+              <span>تکمیل سفارش</span>
             </div>
-            <h1>Checkout</h1>
+            <h1>تکمیل سفارش</h1>
           </div>
           <p className="lede" style={{ maxWidth: '34ch' }}>
-            Two minutes and you are done. Delivery is complimentary on orders over {money(600)}.
+            دو دقیقه وقت شما را می‌گیرد. ارسال سفارش‌های بالای {money(600)} رایگان است.
           </p>
         </div>
       </div>
@@ -182,21 +182,21 @@ export default function Checkout() {
           <section className="checkout-block">
             <div className="checkout-block__head">
               <span className="step-num">1</span>
-              <h2 className="h3">Contact</h2>
+              <h2 className="h3">اطلاعات تماس</h2>
             </div>
             <div className="form-grid">
               <div className="field">
-                <label htmlFor="name">Full name</label>
+                <label htmlFor="name">نام و نام خانوادگی</label>
                 <input id="name" className="input" value={form.name} onChange={set('name')} aria-invalid={Boolean(errors.name)} required />
                 {errors.name && <span className="field__error">{errors.name}</span>}
               </div>
               <div className="field">
-                <label htmlFor="email">Email</label>
+                <label htmlFor="email">ایمیل</label>
                 <input id="email" type="email" className="input" value={form.email} onChange={set('email')} aria-invalid={Boolean(errors.email)} required />
                 {errors.email && <span className="field__error">{errors.email}</span>}
               </div>
               <div className="field">
-                <label htmlFor="phone">Phone</label>
+                <label htmlFor="phone">شماره تماس</label>
                 <input id="phone" className="input" value={form.phone} onChange={set('phone')} aria-invalid={Boolean(errors.phone)} required />
                 {errors.phone && <span className="field__error">{errors.phone}</span>}
               </div>
@@ -206,27 +206,27 @@ export default function Checkout() {
           <section className="checkout-block">
             <div className="checkout-block__head">
               <span className="step-num">2</span>
-              <h2 className="h3">Delivery address</h2>
+              <h2 className="h3">آدرس ارسال</h2>
             </div>
             <div className="form-grid">
               <div className="field field--full">
-                <label htmlFor="address">Street address</label>
+                <label htmlFor="address">آدرس</label>
                 <input id="address" className="input" value={form.address} onChange={set('address')} aria-invalid={Boolean(errors.address)} required />
                 {errors.address && <span className="field__error">{errors.address}</span>}
               </div>
               <div className="field">
-                <label htmlFor="city">City</label>
+                <label htmlFor="city">شهر</label>
                 <input id="city" className="input" value={form.city} onChange={set('city')} aria-invalid={Boolean(errors.city)} required />
                 {errors.city && <span className="field__error">{errors.city}</span>}
               </div>
               <div className="field">
-                <label htmlFor="postal">Postal code</label>
+                <label htmlFor="postal">کد پستی</label>
                 <input id="postal" className="input" value={form.postal} onChange={set('postal')} aria-invalid={Boolean(errors.postal)} required />
                 {errors.postal && <span className="field__error">{errors.postal}</span>}
               </div>
               <div className="field field--full">
-                <label htmlFor="note">Delivery notes (optional)</label>
-                <textarea id="note" className="input" style={{ minHeight: 90 }} value={form.note} onChange={set('note')} placeholder="Door code, floor, a good time to arrive…" />
+                <label htmlFor="note">یادداشت ارسال (اختیاری)</label>
+                <textarea id="note" className="input" style={{ minHeight: 90 }} value={form.note} onChange={set('note')} placeholder="کد درب، طبقه، ساعت مناسب تحویل…" />
               </div>
             </div>
           </section>
@@ -234,7 +234,7 @@ export default function Checkout() {
           <section className="checkout-block">
             <div className="checkout-block__head">
               <span className="step-num">3</span>
-              <h2 className="h3">Delivery method</h2>
+              <h2 className="h3">روش ارسال</h2>
             </div>
             <div className="option-cards">
               {DELIVERY.map((option) => {
@@ -252,7 +252,7 @@ export default function Checkout() {
                       <strong>{option.label}</strong>
                       <span>{option.note}</span>
                     </span>
-                    <span className="option-card__price">{price === 0 ? 'Free' : money(price)}</span>
+                    <span className="option-card__price">{price === 0 ? 'رایگان' : money(price)}</span>
                   </button>
                 );
               })}
@@ -262,7 +262,7 @@ export default function Checkout() {
           <section className="checkout-block">
             <div className="checkout-block__head">
               <span className="step-num">4</span>
-              <h2 className="h3">Payment</h2>
+              <h2 className="h3">روش پرداخت</h2>
             </div>
             <div className="option-cards">
               {PAYMENT.map((option) => (
@@ -282,14 +282,14 @@ export default function Checkout() {
               ))}
             </div>
             <p className="small muted">
-              Online card payment is being added to the studio checkout. For now every order is confirmed by our
-              team and invoiced after delivery.
+              پرداخت آنلاین با کارت به‌زودی به تکمیل سفارش استودیو اضافه می‌شود. در حال حاضر هر سفارش توسط تیم
+              ما تأیید و پس از ارسال صورتحساب می‌شود.
             </p>
           </section>
         </div>
 
         <aside className="summary-card">
-          <h3>Your order</h3>
+          <h3>سفارش شما</h3>
           <div className="order-mini">
             {cart.items.map((item) => (
               <div className="order-mini__line" key={item.id}>
@@ -298,7 +298,7 @@ export default function Checkout() {
                   {item.name}
                   <br />
                   <span className="small muted">
-                    {item.color || 'Standard'} · ×{item.qty}
+                    {item.color || 'استاندارد'} · ×{item.qty}
                   </span>
                 </span>
                 <strong style={{ fontFamily: 'var(--font-display)' }}>{money(item.price * item.qty)}</strong>
@@ -311,44 +311,44 @@ export default function Checkout() {
               className="input"
               value={code}
               onChange={(event) => setCode(event.target.value)}
-              placeholder="Discount code"
-              aria-label="Discount code"
+              placeholder="کد تخفیف"
+              aria-label="کد تخفیف"
             />
             <button type="button" className="btn btn--ghost btn--sm" onClick={applyCode}>
-              Apply
+              اعمال
             </button>
           </div>
           {discount && (
             <p className="small" style={{ color: '#43603a' }}>
-              {discount.code} applied — {discount.percent}% off
+              کد {discount.code} اعمال شد — {discount.percent}٪ تخفیف
             </p>
           )}
 
           <div className="summary-lines">
             <div className="summary-row">
-              <span>Subtotal</span>
+              <span>جمع کالاها</span>
               <strong>{money(cart.subtotal)}</strong>
             </div>
             <div className="summary-row">
-              <span>Delivery</span>
-              <strong>{shipping === 0 ? 'Free' : money(shipping)}</strong>
+              <span>هزینه ارسال</span>
+              <strong>{shipping === 0 ? 'رایگان' : money(shipping)}</strong>
             </div>
             {discountValue > 0 && (
               <div className="summary-row">
-                <span>Discount</span>
+                <span>تخفیف</span>
                 <strong>−{money(discountValue)}</strong>
               </div>
             )}
           </div>
           <div className="summary-row summary-row--total">
-            <span>Total</span>
+            <span>مبلغ نهایی</span>
             <strong>{money(total)}</strong>
           </div>
           <button type="submit" className="btn btn--primary btn--block" disabled={busy}>
-            {busy ? <span className="spinner" /> : 'Place order'}
+            {busy ? <span className="spinner" /> : 'ثبت سفارش'}
           </button>
           <div className="secure-note">
-            <Icon.Shield /> Secure checkout · 30-day returns
+            <Icon.Shield /> پرداخت امن · امکان بازگشت تا ۳۰ روز
           </div>
         </aside>
       </form>

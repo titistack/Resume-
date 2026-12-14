@@ -6,7 +6,7 @@ import { useDocumentTitle } from '../lib/useDocumentTitle.js';
 import { Icon } from '../components/icons.jsx';
 
 export default function Journal() {
-  useDocumentTitle('Journal');
+  useDocumentTitle('مجله');
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -23,14 +23,14 @@ export default function Journal() {
         <div className="page-head__inner">
           <div>
             <div className="breadcrumbs">
-              <Link to="/">Home</Link>
+              <Link to="/">خانه</Link>
               <span>/</span>
-              <span>Journal</span>
+              <span>مجله</span>
             </div>
-            <h1>The journal</h1>
+            <h1>مجله</h1>
           </div>
           <p className="lede" style={{ maxWidth: '34ch' }}>
-            Notes on interiors, materials and the small decisions that make a room feel finished.
+            یادداشت‌هایی درباره فضاهای داخلی، متریال و تصمیم‌های کوچکی که یک اتاق را تمام‌شده نشان می‌دهند.
           </p>
         </div>
       </div>
@@ -57,7 +57,7 @@ export default function Journal() {
                 <h2 className="h2">{posts[0].title}</h2>
                 <p className="lede">{posts[0].excerpt}</p>
                 <span className="link-arrow">
-                  Read the article <Icon.ArrowRight />
+                  خواندن مقاله <Icon.ArrowRight />
                 </span>
               </div>
             </Link>

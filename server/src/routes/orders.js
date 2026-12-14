@@ -5,9 +5,9 @@ import { requireAuth } from '../auth.js';
 const router = Router();
 
 const DELIVERY = {
-  standard: { label: 'Standard delivery', price: 24, days: '5–7 working days' },
-  express: { label: 'Express delivery', price: 39, days: '2–3 working days' },
-  studio: { label: 'Studio white-glove', price: 79, days: 'Scheduled with our team' },
+  standard: { label: 'ارسال استاندارد', price: 24, days: '۵ تا ۷ روز کاری' },
+  express: { label: 'ارسال اکسپرس', price: 39, days: '۲ تا ۳ روز کاری' },
+  studio: { label: 'نصب و راه‌اندازی توسط تیم استودیو', price: 79, days: 'زمان‌بندی با تیم ما' },
 };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -16,7 +16,7 @@ async function cartFor(owner) {
   const { rows } = await query(
     `select ci.id, ci.qty, ci.color, p.id as product_id, p.name, p.image, p.price, p.stock
      from cart_items ci join products p on p.id = ci.product_id
-     where ci.owner = $1 order by ci.id asc`,
+     where ci.owner = ? order by ci.id asc`,
     [owner]
   );
   return rows;
@@ -24,7 +24,7 @@ async function cartFor(owner) {
 
 async function findCode(code) {
   if (!code) return null;
-  const { rows } = await query('select * from discount_codes where upper(code) = upper($1) and active = true', [
+  const { rows } = await query('select * from discount_codes where upper(code) = upper(?) and active = 1', [
     String(code).trim(),
   ]);
   return rows[0] || null;
@@ -32,7 +32,7 @@ async function findCode(code) {
 
 router.post('/discounts/validate', async (req, res) => {
   const code = await findCode(req.body.code);
-  if (!code) return res.status(404).json({ error: 'That code is not valid or has expired.' });
+  if (!code) return res.status(404).json({ error: 'این کد تخفیف معتبر نیست یا منقضی شده است.' });
   res.json({ code: code.code, percent: code.percent, description: code.description });
 });
 
@@ -51,16 +51,18 @@ router.post('/checkout', async (req, res) => {
   } = req.body || {};
 
   const errors = {};
-  if (!name || String(name).trim().length < 2) errors.name = 'Please enter your full name.';
-  if (!EMAIL.test(String(email || ''))) errors.email = 'Please enter a valid email address.';
-  if (!phone || String(phone).replace(/\D/g, '').length < 6) errors.phone = 'Please enter a contact number.';
-  if (!address || String(address).trim().length < 4) errors.address = 'Please enter your street address.';
-  if (!city || String(city).trim().length < 2) errors.city = 'Please enter your city.';
-  if (!postal || String(postal).trim().length < 3) errors.postal = 'Please enter your postal code.';
-  if (Object.keys(errors).length) return res.status(400).json({ error: 'Please check the highlighted fields.', errors });
+  if (!name || String(name).trim().length < 2) errors.name = 'لطفاً نام و نام خانوادگی خود را وارد کنید.';
+  if (!EMAIL.test(String(email || ''))) errors.email = 'لطفاً یک ایمیل معتبر وارد کنید.';
+  if (!phone || String(phone).replace(/\D/g, '').length < 6) errors.phone = 'لطفاً شماره تماس خود را وارد کنید.';
+  if (!address || String(address).trim().length < 4) errors.address = 'لطفاً آدرس خود را وارد کنید.';
+  if (!city || String(city).trim().length < 2) errors.city = 'لطفاً شهر خود را وارد کنید.';
+  if (!postal || String(postal).trim().length < 3) errors.postal = 'لطفاً کد پستی خود را وارد کنید.';
+  if (Object.keys(errors).length) {
+    return res.status(400).json({ error: 'لطفاً فیلدهای مشخص‌شده را بررسی کنید.', errors });
+  }
 
   const items = await cartFor(req.owner);
-  if (!items.length) return res.status(400).json({ error: 'Your cart is empty.' });
+  if (!items.length) return res.status(400).json({ error: 'سبد خرید شما خالی است.' });
 
   const subtotal = Number(items.reduce((sum, item) => sum + Number(item.price) * item.qty, 0).toFixed(2));
   const delivery = DELIVERY[deliveryMethod] || DELIVERY.standard;
@@ -71,10 +73,10 @@ router.post('/checkout', async (req, res) => {
 
   const reference = `AURA-${Math.floor(100000 + Math.random() * 899999)}`;
 
-  const { rows: orderRows } = await query(
+  const inserted = await query(
     `insert into orders (reference, user_id, email, name, phone, address, city, postal, delivery_method,
       payment_method, subtotal, shipping, discount, total, discount_code, note, status)
-     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,'pending') returning *`,
+     values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'pending')`,
     [
       reference,
       req.user ? req.user.id : null,
@@ -95,22 +97,24 @@ router.post('/checkout', async (req, res) => {
     ]
   );
 
+  const { rows: orderRows } = await query('select * from orders where id = ?', [inserted.insertId]);
+  const order = orderRows[0];
+
   for (const item of items) {
     await query(
-      `insert into order_items (order_id, product_id, name, image, color, price, qty)
-       values ($1,$2,$3,$4,$5,$6,$7)`,
-      [orderRows[0].id, item.product_id, item.name, item.image, item.color || null, item.price, item.qty]
+      'insert into order_items (order_id, product_id, name, image, color, price, qty) values (?,?,?,?,?,?,?)',
+      [order.id, item.product_id, item.name, item.image, item.color || null, item.price, item.qty]
     );
-    await query('update products set stock = greatest(stock - $1, 0) where id = $2', [item.qty, item.product_id]);
+    await query('update products set stock = greatest(stock - ?, 0) where id = ?', [item.qty, item.product_id]);
   }
 
-  await query('delete from cart_items where owner = $1', [req.owner]);
+  await query('delete from cart_items where owner = ?', [req.owner]);
 
   res.status(201).json({
     order: {
-      reference: orderRows[0].reference,
+      reference: order.reference,
       total,
-      status: orderRows[0].status,
+      status: order.status,
       paymentMethod,
       delivery: delivery.label,
       deliveryDays: delivery.days,
@@ -120,8 +124,8 @@ router.post('/checkout', async (req, res) => {
 
 router.get('/orders', requireAuth, async (req, res) => {
   const { rows } = await query(
-    `select o.*, (select count(*)::int from order_items i where i.order_id = o.id) as item_count
-     from orders o where o.user_id = $1 order by o.created_at desc`,
+    `select o.*, (select count(*) from order_items i where i.order_id = o.id) as item_count
+     from orders o where o.user_id = ? order by o.created_at desc`,
     [req.user.id]
   );
   res.json({
@@ -130,7 +134,7 @@ router.get('/orders', requireAuth, async (req, res) => {
       reference: row.reference,
       status: row.status,
       total: Number(row.total),
-      itemCount: row.item_count,
+      itemCount: Number(row.item_count),
       createdAt: row.created_at,
       deliveryMethod: row.delivery_method,
     })),
@@ -138,13 +142,13 @@ router.get('/orders', requireAuth, async (req, res) => {
 });
 
 router.get('/orders/:reference', requireAuth, async (req, res) => {
-  const { rows } = await query('select * from orders where reference = $1 and user_id = $2', [
+  const { rows } = await query('select * from orders where reference = ? and user_id = ?', [
     req.params.reference,
     req.user.id,
   ]);
-  if (!rows[0]) return res.status(404).json({ error: 'Order not found' });
+  if (!rows[0]) return res.status(404).json({ error: 'سفارش پیدا نشد.' });
   const order = rows[0];
-  const { rows: items } = await query('select * from order_items where order_id = $1', [order.id]);
+  const { rows: items } = await query('select * from order_items where order_id = ?', [order.id]);
   res.json({
     order: {
       id: order.id,

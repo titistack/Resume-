@@ -5,7 +5,7 @@ import { useDocumentTitle } from '../../lib/useDocumentTitle.js';
 import { useToast } from '../../context/ToastContext.jsx';
 
 export default function AdminCustomers() {
-  useDocumentTitle('Customers · Studio');
+  useDocumentTitle('مشتریان · استودیو');
   const toast = useToast();
   const [customers, setCustomers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -22,8 +22,8 @@ export default function AdminCustomers() {
     <>
       <div className="admin-head">
         <div>
-          <h1>Customers</h1>
-          <p>{customers.length} registered accounts.</p>
+          <h1>مشتریان</h1>
+          <p>{customers.length} حساب کاربری ثبت‌شده.</p>
         </div>
       </div>
 
@@ -32,26 +32,26 @@ export default function AdminCustomers() {
           <table className="data">
             <thead>
               <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Orders</th>
-                <th>Spent</th>
-                <th>Joined</th>
+                <th>نام</th>
+                <th>ایمیل</th>
+                <th>شماره تماس</th>
+                <th>تعداد سفارش</th>
+                <th>مجموع خرید</th>
+                <th>تاریخ عضویت</th>
               </tr>
             </thead>
             <tbody>
               {loading && (
                 <tr>
                   <td colSpan={6} className="small muted">
-                    Loading…
+                    در حال بارگذاری…
                   </td>
                 </tr>
               )}
               {!loading && customers.length === 0 && (
                 <tr>
                   <td colSpan={6} className="small muted">
-                    No customers yet.
+                    هنوز مشتری ثبت نشده است.
                   </td>
                 </tr>
               )}

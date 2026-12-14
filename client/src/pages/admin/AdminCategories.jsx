@@ -7,7 +7,7 @@ import { Icon } from '../../components/icons.jsx';
 const EMPTY = { name: '', subtitle: '', image: '', accent: 'lavender', sort: 0 };
 
 export default function AdminCategories() {
-  useDocumentTitle('Categories · Studio');
+  useDocumentTitle('دسته‌بندی‌ها · استودیو');
   const toast = useToast();
   const [categories, setCategories] = useState([]);
   const [form, setForm] = useState(EMPTY);
@@ -48,7 +48,7 @@ export default function AdminCategories() {
       else await api('/admin/categories', { method: 'POST', body: form });
       await load();
       reset();
-      toast('Category saved', 'success');
+      toast('دسته‌بندی ذخیره شد', 'success');
     } catch (error) {
       toast(error.message);
     } finally {
@@ -57,34 +57,34 @@ export default function AdminCategories() {
   };
 
   const remove = async (category) => {
-    if (!window.confirm(`Delete “${category.name}”? Products stay but become unassigned.`)) return;
+    if (!window.confirm(`دسته‌بندی «${category.name}» حذف شود؟ محصولات باقی می‌مانند اما بدون دسته‌بندی خواهند شد.`)) return;
     await api(`/admin/categories/${category.id}`, { method: 'DELETE' });
     await load();
-    toast('Category deleted');
+    toast('دسته‌بندی حذف شد');
   };
 
   return (
     <>
       <div className="admin-head">
         <div>
-          <h1>Categories</h1>
-          <p>How the collection is grouped in the shop and header.</p>
+          <h1>دسته‌بندی‌ها</h1>
+          <p>نحوه گروه‌بندی کلکسیون در فروشگاه و سرصفحه سایت.</p>
         </div>
       </div>
 
       <div className="admin-split">
         <div className="panel">
           <div className="panel__head">
-            <h3>{categories.length} categories</h3>
+            <h3>{categories.length} دسته‌بندی</h3>
           </div>
           <div className="table-wrap">
             <table className="data">
               <thead>
                 <tr>
-                  <th>Category</th>
-                  <th>Products</th>
-                  <th>Accent</th>
-                  <th style={{ textAlign: 'right' }}>Actions</th>
+                  <th>دسته‌بندی</th>
+                  <th>محصولات</th>
+                  <th>رنگ تأکیدی</th>
+                  <th style={{ textAlign: 'right' }}>عملیات</th>
                 </tr>
               </thead>
               <tbody>
@@ -104,10 +104,10 @@ export default function AdminCategories() {
                     <td>
                       <div className="table-actions">
                         <button type="button" className="mini-btn" onClick={() => startEdit(category)}>
-                          Edit
+                          ویرایش
                         </button>
                         <button type="button" className="mini-btn mini-btn--danger" onClick={() => remove(category)}>
-                          Delete
+                          حذف
                         </button>
                       </div>
                     </td>
@@ -120,44 +120,44 @@ export default function AdminCategories() {
 
         <form className="panel" onSubmit={submit}>
           <div className="panel__head">
-            <h3>{editing ? 'Edit category' : 'New category'}</h3>
+            <h3>{editing ? 'ویرایش دسته‌بندی' : 'دسته‌بندی جدید'}</h3>
             {editing && (
               <button type="button" className="mini-btn" onClick={reset}>
-                Cancel
+                انصراف
               </button>
             )}
           </div>
           <div className="panel__body stack-16">
             <div className="field">
-              <label htmlFor="cat-name">Name</label>
+              <label htmlFor="cat-name">نام</label>
               <input id="cat-name" className="input" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} required />
             </div>
             <div className="field">
-              <label htmlFor="cat-sub">Subtitle</label>
+              <label htmlFor="cat-sub">زیرعنوان</label>
               <input id="cat-sub" className="input" value={form.subtitle} onChange={(event) => setForm({ ...form, subtitle: event.target.value })} />
             </div>
             <div className="field">
-              <label htmlFor="cat-image">Image URL</label>
+              <label htmlFor="cat-image">نشانی تصویر</label>
               <input id="cat-image" className="input" value={form.image} onChange={(event) => setForm({ ...form, image: event.target.value })} placeholder="/images/products/…" />
             </div>
             <div className="form-grid">
               <div className="field">
-                <label htmlFor="cat-accent">Accent</label>
+                <label htmlFor="cat-accent">رنگ تأکیدی</label>
                 <select id="cat-accent" className="input" value={form.accent} onChange={(event) => setForm({ ...form, accent: event.target.value })}>
                   {['lavender', 'sand', 'blue', 'sage', 'pink'].map((accent) => (
                     <option key={accent} value={accent}>
-                      {accent}
+                      {{ lavender: 'اسطوخودوس', sand: 'شنی', blue: 'آبی', sage: 'مریم‌گلی', pink: 'صورتی' }[accent]}
                     </option>
                   ))}
                 </select>
               </div>
               <div className="field">
-                <label htmlFor="cat-sort">Order</label>
+                <label htmlFor="cat-sort">ترتیب نمایش</label>
                 <input id="cat-sort" type="number" className="input" value={form.sort} onChange={(event) => setForm({ ...form, sort: event.target.value })} />
               </div>
             </div>
             <button type="submit" className="btn btn--primary" disabled={busy}>
-              {busy ? <span className="spinner" /> : editing ? 'Save changes' : 'Create category'}
+              {busy ? <span className="spinner" /> : editing ? 'ذخیره تغییرات' : 'ایجاد دسته‌بندی'}
             </button>
           </div>
         </form>

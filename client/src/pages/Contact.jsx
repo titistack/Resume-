@@ -5,7 +5,7 @@ import { useDocumentTitle } from '../lib/useDocumentTitle.js';
 import { Icon } from '../components/icons.jsx';
 
 export default function Contact() {
-  useDocumentTitle('Contact');
+  useDocumentTitle('تماس با ما');
   const [form, setForm] = useState({ name: '', email: '', subject: 'General enquiry', message: '' });
   const [status, setStatus] = useState({ type: '', message: '' });
   const [busy, setBusy] = useState(false);
@@ -33,15 +33,15 @@ export default function Contact() {
         <div className="page-head__inner">
           <div>
             <div className="breadcrumbs">
-              <Link to="/">Home</Link>
+              <Link to="/">خانه</Link>
               <span>/</span>
-              <span>Contact</span>
+              <span>تماس با ما</span>
             </div>
-            <h1>Talk to the studio</h1>
+            <h1>با استودیو گفت‌وگو کنید</h1>
           </div>
           <p className="lede" style={{ maxWidth: '34ch' }}>
-            Questions about a piece, a delivery or a whole room — we answer every message ourselves, usually
-            within one working day.
+            پرسشی درباره یک قطعه، یک ارسال یا یک اتاق کامل — هر پیام را خودمان پاسخ می‌دهیم، معمولاً
+            تا یک روز کاری.
           </p>
         </div>
       </div>
@@ -50,31 +50,31 @@ export default function Contact() {
         <form className="stack-24" onSubmit={submit}>
           <div className="form-grid">
             <div className="field">
-              <label htmlFor="c-name">Your name</label>
+              <label htmlFor="c-name">نام</label>
               <input id="c-name" className="input" value={form.name} onChange={set('name')} required />
             </div>
             <div className="field">
-              <label htmlFor="c-email">Email</label>
+              <label htmlFor="c-email">ایمیل</label>
               <input id="c-email" type="email" className="input" value={form.email} onChange={set('email')} required />
             </div>
             <div className="field field--full">
-              <label htmlFor="c-subject">Subject</label>
+              <label htmlFor="c-subject">موضوع</label>
               <select id="c-subject" className="input" value={form.subject} onChange={set('subject')}>
-                <option>General enquiry</option>
-                <option>Order &amp; delivery</option>
-                <option>Trade &amp; interiors</option>
-                <option>Showroom appointment</option>
-                <option>Returns</option>
+                <option value="General enquiry">پرسش عمومی</option>
+                <option value="Order &amp; delivery">سفارش و ارسال</option>
+                <option value="Trade &amp; interiors">همکاری تجاری و دکوراسیون</option>
+                <option value="Showroom appointment">وقت بازدید شوروم</option>
+                <option value="Returns">مرجوعی کالا</option>
               </select>
             </div>
             <div className="field field--full">
-              <label htmlFor="c-message">Message</label>
+              <label htmlFor="c-message">پیام</label>
               <textarea
                 id="c-message"
                 className="input"
                 value={form.message}
                 onChange={set('message')}
-                placeholder="Tell us a little about what you need…"
+                placeholder="کمی از آنچه لازم دارید بگویید…"
                 required
                 minLength={10}
               />
@@ -82,34 +82,34 @@ export default function Contact() {
           </div>
           {status.message && <div className={`alert alert--${status.type}`}>{status.message}</div>}
           <button type="submit" className="btn btn--primary" style={{ justifySelf: 'start' }} disabled={busy}>
-            {busy ? <span className="spinner" /> : 'Send message'}
+            {busy ? <span className="spinner" /> : 'ارسال پیام'}
           </button>
         </form>
 
         <aside className="contact-card">
           <div className="contact-line">
-            <span>Showroom</span>
-            <strong>Bredgade 24, Copenhagen</strong>
-            <span className="small muted">Tuesday–Saturday, by appointment</span>
+            <span>شوروم</span>
+            <strong>برِدگید 24، کپنهاگ</strong>
+            <span className="small muted">سه‌شنبه تا شنبه، با وقت قبلی</span>
           </div>
           <div className="contact-line">
-            <span>Email</span>
+            <span>ایمیل</span>
             <strong>studio@aura.design</strong>
-            <span className="small muted">Replies within one working day</span>
+            <span className="small muted">پاسخ حداکثر تا یک روز کاری</span>
           </div>
           <div className="contact-line">
-            <span>Telephone</span>
+            <span>تلفن</span>
             <strong>+45 32 14 08 90</strong>
-            <span className="small muted">Mon–Fri, 9:00–17:00 CET</span>
+            <span className="small muted">دوشنبه تا جمعه، 9:00 تا 17:00 به وقت اروپای مرکزی</span>
           </div>
           <div className="contact-line">
-            <span>Trade</span>
-            <strong>Interiors &amp; hospitality</strong>
-            <span className="small muted">Ask for our trade price list</span>
+            <span>همکاری تجاری</span>
+            <strong>دکوراسیون و فضاهای مهمان‌پذیر</strong>
+            <span className="small muted">لیست قیمت همکاری را از ما بخواهید</span>
           </div>
           <div className="row-gap" style={{ paddingTop: 4 }}>
-            <span className="badge"><Icon.Truck /> Free delivery over $600</span>
-            <span className="badge"><Icon.Refresh /> 30-day returns</span>
+            <span className="badge"><Icon.Truck /> ارسال رایگان برای سفارش‌های بالای $600</span>
+            <span className="badge"><Icon.Refresh /> بازگشت کالا تا 30 روز</span>
           </div>
         </aside>
       </div>

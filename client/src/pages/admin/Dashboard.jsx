@@ -5,7 +5,7 @@ import { money, shortDate, statusClass } from '../../lib/format.js';
 import { useDocumentTitle } from '../../lib/useDocumentTitle.js';
 
 export default function Dashboard() {
-  useDocumentTitle('Studio dashboard');
+  useDocumentTitle('داشبورد مدیریت');
   const [stats, setStats] = useState(null);
 
   useEffect(() => {
@@ -28,53 +28,53 @@ export default function Dashboard() {
     <>
       <div className="admin-head">
         <div>
-          <h1>Dashboard</h1>
-          <p>Revenue, orders and stock at a glance.</p>
+          <h1>داشبورد</h1>
+          <p>درآمد، سفارش‌ها و موجودی در یک نگاه.</p>
         </div>
       </div>
 
       <div className="stat-grid">
         <div className="stat-card">
-          <span>Revenue</span>
+          <span>درآمد</span>
           <strong>{money(stats.revenue)}</strong>
-          <small>Excluding cancelled orders</small>
+          <small>بدون احتساب سفارش‌های لغوشده</small>
         </div>
         <div className="stat-card">
-          <span>Orders</span>
+          <span>سفارش‌ها</span>
           <strong>{stats.orders}</strong>
-          <small>{stats.recentOrders.length} most recent listed below</small>
+          <small>{stats.recentOrders.length} سفارش اخیر در ادامه فهرست شده‌اند</small>
         </div>
         <div className="stat-card">
-          <span>Products</span>
+          <span>محصولات</span>
           <strong>{stats.products}</strong>
-          <small>{stats.lowStock} low stock · {stats.outOfStock} sold out</small>
+          <small>{stats.lowStock} موجودی کم · {stats.outOfStock} ناموجود</small>
         </div>
         <div className="stat-card">
-          <span>Customers</span>
+          <span>مشتریان</span>
           <strong>{stats.customers}</strong>
-          <small>Registered accounts</small>
+          <small>حساب‌های ثبت‌نام‌شده</small>
         </div>
       </div>
 
       <div className="admin-split">
         <div className="panel">
           <div className="panel__head">
-            <h3>Recent orders</h3>
+            <h3>سفارش‌های اخیر</h3>
             <Link to="/admin/orders" className="link-arrow">
-              All orders
+              همه سفارش‌ها
             </Link>
           </div>
           {stats.recentOrders.length === 0 ? (
-            <div className="panel__body small muted">No orders yet.</div>
+            <div className="panel__body small muted">هنوز سفارشی ثبت نشده است.</div>
           ) : (
             <div className="table-wrap">
               <table className="data">
                 <thead>
                   <tr>
-                    <th>Reference</th>
-                    <th>Customer</th>
-                    <th>Status</th>
-                    <th style={{ textAlign: 'right' }}>Total</th>
+                    <th>شماره سفارش</th>
+                    <th>مشتری</th>
+                    <th>وضعیت</th>
+                    <th style={{ textAlign: 'right' }}>مبلغ کل</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -99,14 +99,14 @@ export default function Dashboard() {
 
         <div className="panel">
           <div className="panel__head">
-            <h3>Best sellers</h3>
+            <h3>پرفروش‌ترین‌ها</h3>
           </div>
           <div className="panel__body stack-12">
-            {stats.topProducts.length === 0 && <span className="small muted">Sales will appear here.</span>}
+            {stats.topProducts.length === 0 && <span className="small muted">فروش‌ها اینجا نمایش داده می‌شوند.</span>}
             {stats.topProducts.map((item) => (
               <div className="summary-row" key={item.name}>
                 <span>{item.name}</span>
-                <strong>{item.sold} sold</strong>
+                <strong>{item.sold} فروش</strong>
               </div>
             ))}
           </div>
@@ -116,10 +116,10 @@ export default function Dashboard() {
       {(stats.lowStock > 0 || stats.outOfStock > 0) && (
         <div className="alert alert--info">
           <span>
-            {stats.outOfStock} product{stats.outOfStock === 1 ? ' is' : 's are'} sold out and {stats.lowStock} have
-            fewer than six units left.{' '}
+            {stats.outOfStock} محصول{stats.outOfStock === 1 ? ' ناموجود است' : ' ناموجود هستند'} و {stats.lowStock} محصول کمتر از شش
+            عدد موجودی دارند.{' '}
             <Link to="/admin/products" style={{ textDecoration: 'underline' }}>
-              Review stock
+              بررسی موجودی
             </Link>
           </span>
         </div>

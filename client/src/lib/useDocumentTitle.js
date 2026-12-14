@@ -2,6 +2,6 @@ import { useEffect } from 'react';
 
 export function useDocumentTitle(title) {
   useEffect(() => {
-    document.title = title ? `${title} · AURA` : 'AURA — Modern Interiors in Soft Forms';
+    document.title = title ? `${title} · AURA` : 'AURA — مبلمان و طراحی داخلی مدرن';
   }, [title]);
 }

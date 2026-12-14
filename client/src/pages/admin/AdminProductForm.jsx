@@ -36,7 +36,7 @@ export default function AdminProductForm() {
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState('');
 
-  useDocumentTitle(id ? 'Edit product · Studio' : 'New product · Studio');
+  useDocumentTitle(id ? 'ویرایش محصول · مدیریت' : 'محصول جدید · مدیریت');
 
   useEffect(() => {
     api('/admin/categories')
@@ -53,7 +53,7 @@ export default function AdminProductForm() {
       .then((data) => {
         const product = data.products.find((item) => String(item.id) === String(id));
         if (!product) {
-          toast('Product not found');
+          toast('محصول پیدا نشد');
           navigate('/admin/products');
           return;
         }
@@ -105,7 +105,7 @@ export default function AdminProductForm() {
       const data = await api('/admin/upload', { method: 'POST', body });
       if (target === 'main') update('image', data.url);
       else update('images', [...form.images, data.url]);
-      toast('Image uploaded', 'success');
+      toast('تصویر بارگذاری شد', 'success');
     } catch (error) {
       toast(error.message);
     } finally {
@@ -131,7 +131,7 @@ export default function AdminProductForm() {
     try {
       if (id) await api(`/admin/products/${id}`, { method: 'PATCH', body: payload });
       else await api('/admin/products', { method: 'POST', body: payload });
-      toast('Product saved', 'success');
+      toast('محصول ذخیره شد', 'success');
       navigate('/admin/products');
     } catch (error) {
       toast(error.message);
@@ -146,30 +146,30 @@ export default function AdminProductForm() {
     <>
       <div className="admin-head">
         <div>
-          <h1>{id ? 'Edit product' : 'New product'}</h1>
-          <p>Everything shown on the product page lives here.</p>
+          <h1>{id ? 'ویرایش محصول' : 'محصول جدید'}</h1>
+          <p>هر آنچه در صفحه محصول نمایش داده می‌شود، اینجا تنظیم می‌شود.</p>
         </div>
         <button type="button" className="btn btn--ghost btn--sm" onClick={() => navigate('/admin/products')}>
-          Back to products
+          بازگشت به محصولات
         </button>
       </div>
 
       <form className="admin-form" onSubmit={submit}>
         <div className="admin-form__section">
-          <h4>Basics</h4>
+          <h4>اطلاعات پایه</h4>
           <div className="admin-form__grid">
             <div className="field">
-              <label htmlFor="name">Name</label>
+              <label htmlFor="name">نام</label>
               <input id="name" className="input" value={form.name} onChange={(event) => update('name', event.target.value)} required />
             </div>
             <div className="field">
-              <label htmlFor="slug">Slug</label>
-              <input id="slug" className="input" value={form.slug} onChange={(event) => update('slug', event.target.value)} placeholder="auto from name" />
+              <label htmlFor="slug">نشانی (slug)</label>
+              <input id="slug" className="input" value={form.slug} onChange={(event) => update('slug', event.target.value)} placeholder="خودکار از روی نام" />
             </div>
             <div className="field">
-              <label htmlFor="category">Category</label>
+              <label htmlFor="category">دسته‌بندی</label>
               <select id="category" className="input" value={form.categoryId} onChange={(event) => update('categoryId', event.target.value)}>
-                <option value="">Unassigned</option>
+                <option value="">بدون دسته‌بندی</option>
                 {categories.map((category) => (
                   <option key={category.id} value={category.id}>
                     {category.name}
@@ -178,54 +178,54 @@ export default function AdminProductForm() {
               </select>
             </div>
             <div className="field">
-              <label htmlFor="badge">Badge</label>
-              <input id="badge" className="input" value={form.badge} onChange={(event) => update('badge', event.target.value)} placeholder="Bestseller / New" />
+              <label htmlFor="badge">برچسب</label>
+              <input id="badge" className="input" value={form.badge} onChange={(event) => update('badge', event.target.value)} placeholder="پرفروش / جدید" />
             </div>
             <div className="field">
-              <label htmlFor="price">Price (USD)</label>
+              <label htmlFor="price">قیمت (USD)</label>
               <input id="price" type="number" min="1" step="1" className="input" value={form.price} onChange={(event) => update('price', event.target.value)} required />
             </div>
             <div className="field">
-              <label htmlFor="compare">Compare-at price</label>
+              <label htmlFor="compare">قیمت پیش از تخفیف</label>
               <input id="compare" type="number" min="0" step="1" className="input" value={form.comparePrice} onChange={(event) => update('comparePrice', event.target.value)} />
             </div>
             <div className="field">
-              <label htmlFor="stock">Stock</label>
+              <label htmlFor="stock">موجودی</label>
               <input id="stock" type="number" min="0" className="input" value={form.stock} onChange={(event) => update('stock', event.target.value)} />
             </div>
             <div className="field">
-              <label htmlFor="popularity">Popularity weight</label>
+              <label htmlFor="popularity">وزن محبوبیت</label>
               <input id="popularity" type="number" min="0" className="input" value={form.popularity} onChange={(event) => update('popularity', event.target.value)} />
             </div>
             <div className="field full row-gap" style={{ gap: 24, alignItems: 'center', paddingTop: 6 }}>
               <label className="switch-row">
-                <input type="checkbox" checked={form.isNew} onChange={(event) => update('isNew', event.target.checked)} /> New arrival
+                <input type="checkbox" checked={form.isNew} onChange={(event) => update('isNew', event.target.checked)} /> محصول جدید
               </label>
               <label className="switch-row">
-                <input type="checkbox" checked={form.isBestseller} onChange={(event) => update('isBestseller', event.target.checked)} /> Bestseller
+                <input type="checkbox" checked={form.isBestseller} onChange={(event) => update('isBestseller', event.target.checked)} /> پرفروش
               </label>
             </div>
           </div>
         </div>
 
         <div className="admin-form__section">
-          <h4>Copy</h4>
+          <h4>محتوا</h4>
           <div className="stack-16">
             <div className="field">
-              <label htmlFor="short">Short description</label>
+              <label htmlFor="short">توضیح کوتاه</label>
               <input id="short" className="input" value={form.shortDescription} onChange={(event) => update('shortDescription', event.target.value)} />
             </div>
             <div className="field">
-              <label htmlFor="description">Description</label>
+              <label htmlFor="description">توضیحات</label>
               <textarea id="description" className="input" value={form.description} onChange={(event) => update('description', event.target.value)} />
             </div>
             <div className="form-grid">
               <div className="field">
-                <label htmlFor="dimensions">Dimensions</label>
+                <label htmlFor="dimensions">ابعاد</label>
                 <input id="dimensions" className="input" value={form.dimensions} onChange={(event) => update('dimensions', event.target.value)} />
               </div>
               <div className="field">
-                <label htmlFor="materials">Materials</label>
+                <label htmlFor="materials">متریال</label>
                 <input id="materials" className="input" value={form.materials} onChange={(event) => update('materials', event.target.value)} />
               </div>
             </div>
@@ -233,12 +233,12 @@ export default function AdminProductForm() {
         </div>
 
         <div className="admin-form__section">
-          <h4>Images</h4>
+          <h4>تصاویر</h4>
           <div className="upload-field">
             <div className="upload-preview">{form.image && <img src={form.image} alt="" />}</div>
             <div className="stack-8">
               <label className="btn btn--ghost btn--sm" style={{ cursor: 'pointer' }}>
-                {uploading === 'main' ? 'Uploading…' : 'Upload main image'}
+                {uploading === 'main' ? 'در حال بارگذاری…' : 'بارگذاری تصویر اصلی'}
                 <input
                   type="file"
                   accept="image/*"
@@ -251,13 +251,13 @@ export default function AdminProductForm() {
                 style={{ minHeight: 40, width: 320 }}
                 value={form.image}
                 onChange={(event) => update('image', event.target.value)}
-                placeholder="/images/products/… or https://…"
+                placeholder="/images/products/… یا https://…"
               />
             </div>
           </div>
 
           <div className="stack-8">
-            <span className="small muted">Gallery</span>
+            <span className="small muted">گالری تصاویر</span>
             {form.images.map((url, index) => (
               <div className="repeat-row" key={`${url}-${index}`} style={{ gridTemplateColumns: '1fr auto' }}>
                 <input
@@ -275,16 +275,16 @@ export default function AdminProductForm() {
                   className="mini-btn mini-btn--danger"
                   onClick={() => update('images', form.images.filter((_, itemIndex) => itemIndex !== index))}
                 >
-                  Remove
+                  حذف
                 </button>
               </div>
             ))}
             <div className="row-gap">
               <button type="button" className="mini-btn" onClick={() => update('images', [...form.images, ''])}>
-                <Icon.Plus /> Add image URL
+                <Icon.Plus /> افزودن نشانی تصویر
               </button>
               <label className="mini-btn" style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}>
-                {uploading === 'gallery' ? 'Uploading…' : 'Upload gallery image'}
+                {uploading === 'gallery' ? 'در حال بارگذاری…' : 'بارگذاری تصویر گالری'}
                 <input
                   type="file"
                   accept="image/*"
@@ -297,12 +297,12 @@ export default function AdminProductForm() {
         </div>
 
         <div className="admin-form__section">
-          <h4>Colours</h4>
+          <h4>رنگ‌ها</h4>
           {form.colors.map((color, index) => (
             <div className="repeat-row repeat-row--color" key={index}>
               <input
                 className="input"
-                placeholder="Colour name"
+                placeholder="نام رنگ"
                 value={color.name}
                 onChange={(event) =>
                   update('colors', form.colors.map((item, itemIndex) => (itemIndex === index ? { ...item, name: event.target.value } : item)))
@@ -322,22 +322,22 @@ export default function AdminProductForm() {
                 className="mini-btn mini-btn--danger"
                 onClick={() => update('colors', form.colors.filter((_, itemIndex) => itemIndex !== index))}
               >
-                Remove
+                حذف
               </button>
             </div>
           ))}
           <button type="button" className="mini-btn" onClick={() => update('colors', [...form.colors, { name: '', hex: '#E8E4F2' }])}>
-            <Icon.Plus /> Add colour
+            <Icon.Plus /> افزودن رنگ
           </button>
         </div>
 
         <div className="admin-form__section">
-          <h4>Specifications</h4>
+          <h4>مشخصات</h4>
           {form.specs.map((spec, index) => (
             <div className="repeat-row" key={index}>
               <input
                 className="input"
-                placeholder="Label"
+                placeholder="برچسب"
                 value={spec.label}
                 onChange={(event) =>
                   update('specs', form.specs.map((item, itemIndex) => (itemIndex === index ? { ...item, label: event.target.value } : item)))
@@ -345,7 +345,7 @@ export default function AdminProductForm() {
               />
               <input
                 className="input"
-                placeholder="Value"
+                placeholder="مقدار"
                 value={spec.value}
                 onChange={(event) =>
                   update('specs', form.specs.map((item, itemIndex) => (itemIndex === index ? { ...item, value: event.target.value } : item)))
@@ -356,21 +356,21 @@ export default function AdminProductForm() {
                 className="mini-btn mini-btn--danger"
                 onClick={() => update('specs', form.specs.filter((_, itemIndex) => itemIndex !== index))}
               >
-                Remove
+                حذف
               </button>
             </div>
           ))}
           <button type="button" className="mini-btn" onClick={() => update('specs', [...form.specs, { label: '', value: '' }])}>
-            <Icon.Plus /> Add specification
+            <Icon.Plus /> افزودن مشخصه
           </button>
         </div>
 
         <div className="row-gap">
           <button type="submit" className="btn btn--primary" disabled={busy}>
-            {busy ? <span className="spinner" /> : 'Save product'}
+            {busy ? <span className="spinner" /> : 'ذخیره محصول'}
           </button>
           <button type="button" className="btn btn--ghost" onClick={() => navigate('/admin/products')}>
-            Cancel
+            انصراف
           </button>
         </div>
       </form>

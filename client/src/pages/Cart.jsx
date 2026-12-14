@@ -6,7 +6,7 @@ import { useDocumentTitle } from '../lib/useDocumentTitle.js';
 import { Icon } from '../components/icons.jsx';
 
 export default function Cart() {
-  useDocumentTitle('Your cart');
+  useDocumentTitle('سبد خرید');
   const { cart, loading, setQty, remove, clear } = useCart();
   const toast = useToast();
   const navigate = useNavigate();
@@ -19,16 +19,16 @@ export default function Cart() {
         <div className="page-head__inner">
           <div>
             <div className="breadcrumbs">
-              <Link to="/">Home</Link>
+              <Link to="/">خانه</Link>
               <span>/</span>
-              <span>Cart</span>
+              <span>سبد خرید</span>
             </div>
-            <h1>Your cart</h1>
+            <h1>سبد خرید شما</h1>
           </div>
           <span className="lede" style={{ maxWidth: '32ch' }}>
             {cart.count > 0
-              ? `${cart.count} piece${cart.count === 1 ? '' : 's'} reserved for the next 30 minutes.`
-              : 'Nothing here yet — the collection is a good place to start.'}
+              ? `${cart.count} قلم کالا برای ۳۰ دقیقه آینده رزرو ${cart.count === 1 ? 'شده است' : 'شده‌اند'}.`
+              : 'هنوز چیزی اینجا نیست؛ مجموعه نقطه شروع خوبی است.'}
           </span>
         </div>
       </div>
@@ -41,12 +41,12 @@ export default function Cart() {
       ) : cart.items.length === 0 ? (
         <div className="empty-state">
           <Icon.Bag style={{ width: 28, height: 28 }} />
-          <h3>Your cart is empty</h3>
+          <h3>سبد خرید شما خالی است</h3>
           <p className="lede" style={{ maxWidth: '42ch' }}>
-            Start with a chair, a sofa or a single cushion — everything is designed to work together.
+            با یک صندلی، یک مبل یا حتی یک کوسن شروع کنید؛ همه چیز طوری طراحی شده که با هم هماهنگ باشد.
           </p>
           <Link to="/shop" className="btn btn--primary">
-            Shop the collection <Icon.ArrowRight />
+            مشاهده مجموعه <Icon.ArrowRight />
           </Link>
         </div>
       ) : (
@@ -62,16 +62,16 @@ export default function Cart() {
                     <Link to={`/product/${item.slug}`} className="cart-row__name">
                       {item.name}
                     </Link>
-                    <span className="small muted">{item.color || 'Standard finish'}</span>
+                    <span className="small muted">{item.color || 'رنگ‌بندی استاندارد'}</span>
                     <span className={`availability ${item.stock > 0 ? '' : 'availability--out'}`} style={{ marginTop: 4 }}>
                       <span className="availability__dot" />
-                      {item.stock > 0 ? 'In stock' : 'Sold out'}
+                      {item.stock > 0 ? 'موجود' : 'ناموجود'}
                     </span>
                     <div className="cart-row__tools">
                       <div className="qty">
                         <button
                           type="button"
-                          aria-label={`Decrease quantity of ${item.name}`}
+                          aria-label={`کاهش تعداد ${item.name}`}
                           onClick={() => setQty(item.id, item.qty - 1)}
                         >
                           <Icon.Minus />
@@ -79,14 +79,14 @@ export default function Cart() {
                         <span>{item.qty}</span>
                         <button
                           type="button"
-                          aria-label={`Increase quantity of ${item.name}`}
+                          aria-label={`افزایش تعداد ${item.name}`}
                           onClick={() => setQty(item.id, Math.min(item.stock, item.qty + 1))}
                         >
                           <Icon.Plus />
                         </button>
                       </div>
                       <button type="button" className="text-btn" onClick={() => remove(item.id)}>
-                        Remove
+                        حذف
                       </button>
                     </div>
                   </div>
@@ -95,7 +95,7 @@ export default function Cart() {
                       {money(item.price * item.qty)}
                     </div>
                     {item.qty > 1 && (
-                      <span className="small muted">{money(item.price)} each</span>
+                      <span className="small muted">هر عدد {money(item.price)}</span>
                     )}
                   </div>
                 </div>
@@ -103,40 +103,40 @@ export default function Cart() {
             </div>
             <div className="row-between" style={{ marginTop: 20 }}>
               <Link to="/shop" className="link-arrow">
-                <Icon.ChevronLeft /> Continue shopping
+                <Icon.ChevronLeft /> ادامه خرید
               </Link>
               <button type="button" className="text-btn" onClick={() => clear().catch((error) => toast(error.message))}>
-                Clear cart
+                خالی کردن سبد
               </button>
             </div>
           </div>
 
           <aside className="summary-card">
-            <h3>Order summary</h3>
+            <h3>خلاصه سفارش</h3>
             <div className="summary-lines">
               <div className="summary-row">
-                <span>Subtotal</span>
+                <span>جمع کالاها</span>
                 <strong>{money(cart.subtotal)}</strong>
               </div>
               <div className="summary-row">
-                <span>Delivery</span>
-                <strong>{cart.shipping === 0 ? 'Free' : money(cart.shipping)}</strong>
+                <span>هزینه ارسال</span>
+                <strong>{cart.shipping === 0 ? 'رایگان' : money(cart.shipping)}</strong>
               </div>
               {remaining > 0 && (
                 <p className="small muted">
-                  Add {money(remaining)} more for complimentary delivery.
+                  {money(remaining)} دیگر اضافه کنید تا ارسال رایگان شود.
                 </p>
               )}
             </div>
             <div className="summary-row summary-row--total">
-              <span>Total</span>
+              <span>مبلغ نهایی</span>
               <strong>{money(cart.total)}</strong>
             </div>
             <button type="button" className="btn btn--primary btn--block" onClick={() => navigate('/checkout')}>
-              Checkout <Icon.ArrowRight />
+              تکمیل سفارش <Icon.ArrowRight />
             </button>
             <div className="secure-note">
-              <Icon.Shield /> Secure checkout · 30-day returns
+              <Icon.Shield /> پرداخت امن · امکان بازگشت تا ۳۰ روز
             </div>
           </aside>
         </div>

@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { useDocumentTitle } from '../lib/useDocumentTitle.js';
 
 export default function Login() {
-  useDocumentTitle('Sign in');
+  useDocumentTitle('ورود');
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -31,20 +31,20 @@ export default function Login() {
     <div className="container">
       <div className="auth">
         <div className="auth__media">
-          <img src="/images/lifestyle/bright-living.jpg" alt="A bright AURA interior" />
+          <img src="/images/lifestyle/bright-living.jpg" alt="فضای داخلی روشن AURA" />
           <div className="auth__media-copy">
-            <strong>Welcome back</strong>
-            <p>Your saved pieces, orders and addresses are waiting where you left them.</p>
+            <strong>خوش آمدید</strong>
+            <p>آثار ذخیره‌شده، سفارش‌ها و آدرس‌های شما همان‌جا که رهایشان کردید منتظر شما هستند.</p>
           </div>
         </div>
         <div className="auth__panel">
           <form className="auth__form" onSubmit={submit}>
-            <span className="eyebrow">Account</span>
-            <h1>Sign in</h1>
-            <p className="small muted">Use the email you ordered with.</p>
+            <span className="eyebrow">حساب کاربری</span>
+            <h1>ورود</h1>
+            <p className="small muted">با همان ایمیلی وارد شوید که با آن سفارش داده‌اید.</p>
 
             <div className="field">
-              <label htmlFor="email">Email</label>
+              <label htmlFor="email">ایمیل</label>
               <input
                 id="email"
                 type="email"
@@ -56,7 +56,7 @@ export default function Login() {
               />
             </div>
             <div className="field">
-              <label htmlFor="password">Password</label>
+              <label htmlFor="password">رمز عبور</label>
               <input
                 id="password"
                 type="password"
@@ -71,20 +71,20 @@ export default function Login() {
             {error && <div className="alert alert--error">{error}</div>}
 
             <button type="submit" className="btn btn--primary btn--block" disabled={busy}>
-              {busy ? <span className="spinner" /> : 'Sign in'}
+              {busy ? <span className="spinner" /> : 'ورود'}
             </button>
 
             <div className="row-between">
               <Link to="/forgot-password" className="small" style={{ textDecoration: 'underline' }}>
-                Forgot your password?
+                رمز عبور را فراموش کرده‌اید؟
               </Link>
               <Link to="/signup" className="small" style={{ textDecoration: 'underline' }}>
-                Create an account
+                ساخت حساب کاربری
               </Link>
             </div>
 
             <div className="alert alert--info small">
-              Demo account — email <strong>demo@aura.studio</strong>, password <strong>demo1234</strong>
+              حساب نمایشی — ایمیل <strong>demo@aura.studio</strong>، رمز عبور <strong>demo1234</strong>
             </div>
           </form>
         </div>

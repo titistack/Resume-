@@ -1,10 +1,11 @@
+import 'dotenv/config';
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-import { initDb, query } from './db.js';
+import { dbConfig, ensureDatabase, initDb, query } from './db.js';
 import { seedIfEmpty } from './seed.js';
 import { publicUser } from './auth.js';
 import catalogRoutes from './routes/catalog.js';
@@ -15,7 +16,7 @@ import adminRoutes from './routes/admin.js';
 import contentRoutes from './routes/content.js';
 
 const PORT = Number(process.env.PORT || 4000);
-const UPLOAD_DIR = process.env.UPLOAD_DIR || '/app/uploads';
+const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(process.cwd(), 'uploads');
 
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
@@ -44,7 +45,7 @@ app.use(async (req, res, next) => {
     }
     req.sid = sid;
     const { rows } = await query(
-      `select u.* from sessions s join users u on u.id = s.user_id where s.id = $1`,
+      'select u.* from sessions s join users u on u.id = s.user_id where s.id = ?',
       [sid]
     );
     req.user = rows[0] || null;
@@ -56,8 +57,12 @@ app.use(async (req, res, next) => {
 });
 
 app.get('/api/health', async (_req, res) => {
-  await query('select 1');
-  res.json({ ok: true });
+  try {
+    await query('select 1');
+    res.json({ ok: true, database: dbConfig.database });
+  } catch (error) {
+    res.status(503).json({ ok: false, error: 'اتصال به دیتابیس برقرار نیست.', detail: error.message });
+  }
 });
 
 app.get('/api/auth/me', (req, res) => {
@@ -71,33 +76,28 @@ app.use('/api', accountRoutes);
 app.use('/api', contentRoutes);
 app.use('/api/admin', adminRoutes);
 
-app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
+app.use('/api', (_req, res) => res.status(404).json({ error: 'مسیر مورد نظر پیدا نشد.' }));
 
 app.use((error, _req, res, _next) => {
   console.error(error);
-  res.status(500).json({ error: 'Something went wrong on our side. Please try again.' });
+  res.status(500).json({ error: 'خطایی از سمت ما رخ داد. لطفاً دوباره تلاش کنید.' });
 });
 
-async function waitForDatabase(attempts = 30) {
-  for (let attempt = 1; attempt <= attempts; attempt += 1) {
-    try {
-      await query('select 1');
-      return;
-    } catch (error) {
-      if (attempt === attempts) throw error;
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-    }
-  }
-}
-
 async function start() {
-  await waitForDatabase();
+  await ensureDatabase();
   await initDb();
   await seedIfEmpty();
-  app.listen(PORT, '0.0.0.0', () => console.log(`AURA api listening on ${PORT}`));
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`AURA api listening on ${PORT} (MySQL ${dbConfig.host}:${dbConfig.port}/${dbConfig.database})`);
+  });
 }
 
 start().catch((error) => {
-  console.error('Failed to start API', error);
+  console.error('\nAURA api could not start.');
+  console.error(error.message);
+  if (error.code) console.error(`MySQL error code: ${error.code}`);
+  console.error(
+    'Check that MySQL is running, that the `aura` database exists, and that DB_HOST/DB_PORT/DB_USER/DB_PASSWORD/DB_NAME are correct.\n'
+  );
   process.exit(1);
 });

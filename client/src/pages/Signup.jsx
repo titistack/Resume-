@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { useDocumentTitle } from '../lib/useDocumentTitle.js';
 
 export default function Signup() {
-  useDocumentTitle('Create account');
+  useDocumentTitle('ساخت حساب کاربری');
   const { signup } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({ name: '', email: '', password: '' });
@@ -29,20 +29,20 @@ export default function Signup() {
     <div className="container">
       <div className="auth">
         <div className="auth__media">
-          <img src="/images/lifestyle/beige-sofa.jpg" alt="A calm living room with a linen sofa" />
+          <img src="/images/lifestyle/beige-sofa.jpg" alt="نشیمنی آرام با مبل کتانی" />
           <div className="auth__media-copy">
-            <strong>Save what you love</strong>
-            <p>Create an account to keep a wishlist, track orders and check out faster next time.</p>
+            <strong>آنچه را دوست دارید نگه دارید</strong>
+            <p>با ساخت حساب کاربری، فهرست علاقه‌مندی‌ها را نگه می‌دارید، سفارش‌ها را پیگیری می‌کنید و دفعه بعد سریع‌تر خرید می‌کنید.</p>
           </div>
         </div>
         <div className="auth__panel">
           <form className="auth__form" onSubmit={submit}>
-            <span className="eyebrow">New here</span>
-            <h1>Create an account</h1>
-            <p className="small muted">It takes a moment and keeps your pieces together.</p>
+            <span className="eyebrow">تازه آمده‌اید؟</span>
+            <h1>ساخت حساب کاربری</h1>
+            <p className="small muted">چند لحظه بیشتر طول نمی‌کشد و آثار مورد علاقه‌تان را یک‌جا نگه می‌دارد.</p>
 
             <div className="field">
-              <label htmlFor="name">Full name</label>
+              <label htmlFor="name">نام و نام خانوادگی</label>
               <input
                 id="name"
                 className="input"
@@ -53,7 +53,7 @@ export default function Signup() {
               />
             </div>
             <div className="field">
-              <label htmlFor="email">Email</label>
+              <label htmlFor="email">ایمیل</label>
               <input
                 id="email"
                 type="email"
@@ -65,7 +65,7 @@ export default function Signup() {
               />
             </div>
             <div className="field">
-              <label htmlFor="password">Password</label>
+              <label htmlFor="password">رمز عبور</label>
               <input
                 id="password"
                 type="password"
@@ -76,17 +76,17 @@ export default function Signup() {
                 minLength={8}
                 required
               />
-              <span className="field__hint">At least 8 characters.</span>
+              <span className="field__hint">حداقل ۸ کاراکتر.</span>
             </div>
 
             {error && <div className="alert alert--error">{error}</div>}
 
             <button type="submit" className="btn btn--primary btn--block" disabled={busy}>
-              {busy ? <span className="spinner" /> : 'Create account'}
+              {busy ? <span className="spinner" /> : 'ساخت حساب کاربری'}
             </button>
 
             <p className="auth__alt">
-              Already have an account? <Link to="/login">Sign in</Link>
+              حساب کاربری دارید؟ <Link to="/login">وارد شوید</Link>
             </p>
           </form>
         </div>

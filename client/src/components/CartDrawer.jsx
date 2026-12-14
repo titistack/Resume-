@@ -29,14 +29,14 @@ export default function CartDrawer() {
       <div className={`drawer-scrim ${drawerOpen ? 'is-open' : ''}`} onClick={close} aria-hidden="true" />
       <aside
         className={`cart-drawer ${drawerOpen ? 'is-open' : ''}`}
-        aria-label="Shopping cart"
+        aria-label="سبد خرید"
         aria-hidden={!drawerOpen}
       >
         <div className="cart-drawer__head">
           <span className="cart-drawer__title">
-            Your cart {cart.count > 0 && <span className="muted">({cart.count})</span>}
+            سبد خرید شما {cart.count > 0 && <span className="muted">({cart.count})</span>}
           </span>
-          <button type="button" className="icon-btn" aria-label="Close cart" onClick={close}>
+          <button type="button" className="icon-btn" aria-label="بستن سبد خرید" onClick={close}>
             <Icon.Close />
           </button>
         </div>
@@ -50,8 +50,8 @@ export default function CartDrawer() {
           ) : cart.items.length === 0 ? (
             <div className="empty-state" style={{ border: 0, padding: '48px 8px' }}>
               <Icon.Bag style={{ width: 28, height: 28 }} />
-              <h3>Your cart is quiet</h3>
-              <p className="small muted">Add a piece from the collection and it will appear here.</p>
+              <h3>سبد خرید شما خالی است</h3>
+              <p className="small muted">قطعه‌ای از مجموعه را اضافه کنید تا اینجا نمایش داده شود.</p>
               <button
                 type="button"
                 className="btn btn--primary btn--sm"
@@ -60,7 +60,7 @@ export default function CartDrawer() {
                   navigate('/shop');
                 }}
               >
-                Browse the collection
+                مشاهدهٔ مجموعه
               </button>
             </div>
           ) : (
@@ -73,15 +73,15 @@ export default function CartDrawer() {
                   <Link to={`/product/${item.slug}`} className="cart-line__name" onClick={close}>
                     {item.name}
                   </Link>
-                  <div className="cart-line__meta">{item.color || 'Standard finish'}</div>
+                  <div className="cart-line__meta">{item.color || 'رنگ استاندارد'}</div>
                   <div className="qty" style={{ marginTop: 10 }}>
-                    <button type="button" aria-label={`Decrease quantity of ${item.name}`} onClick={() => setQty(item.id, item.qty - 1)}>
+                    <button type="button" aria-label={`کاهش تعداد ${item.name}`} onClick={() => setQty(item.id, item.qty - 1)}>
                       <Icon.Minus />
                     </button>
                     <span>{item.qty}</span>
                     <button
                       type="button"
-                      aria-label={`Increase quantity of ${item.name}`}
+                      aria-label={`افزایش تعداد ${item.name}`}
                       onClick={() => setQty(item.id, Math.min(item.stock, item.qty + 1))}
                     >
                       <Icon.Plus />
@@ -96,7 +96,7 @@ export default function CartDrawer() {
                     style={{ marginTop: 10 }}
                     onClick={() => remove(item.id)}
                   >
-                    Remove
+                    حذف
                   </button>
                 </div>
               </div>
@@ -107,12 +107,12 @@ export default function CartDrawer() {
         {cart.items.length > 0 && (
           <div className="cart-drawer__foot">
             <div className="summary-row">
-              <span>Subtotal</span>
+              <span>جمع سبد</span>
               <strong>{money(cart.subtotal)}</strong>
             </div>
             <div className="summary-row">
-              <span>{remaining > 0 ? `Add ${money(remaining)} for free delivery` : 'Delivery'}</span>
-              <strong>{remaining > 0 ? '—' : 'Free'}</strong>
+              <span>{remaining > 0 ? `${money(remaining)} تا ارسال رایگان` : 'ارسال'}</span>
+              <strong>{remaining > 0 ? '—' : 'رایگان'}</strong>
             </div>
             <button
               type="button"
@@ -122,7 +122,7 @@ export default function CartDrawer() {
                 navigate('/checkout');
               }}
             >
-              Checkout <Icon.ArrowRight />
+              تسویه حساب <Icon.ArrowLeft />
             </button>
             <button
               type="button"
@@ -132,7 +132,7 @@ export default function CartDrawer() {
                 navigate('/cart');
               }}
             >
-              View cart
+              مشاهدهٔ سبد
             </button>
           </div>
         )}

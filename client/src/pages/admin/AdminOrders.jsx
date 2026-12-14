@@ -7,7 +7,7 @@ import { useToast } from '../../context/ToastContext.jsx';
 const STATUSES = ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'];
 
 export default function AdminOrders() {
-  useDocumentTitle('Orders · Studio');
+  useDocumentTitle('سفارش‌ها · استودیو');
   const toast = useToast();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -24,7 +24,7 @@ export default function AdminOrders() {
     try {
       await api(`/admin/orders/${order.id}`, { method: 'PATCH', body: { status } });
       setOrders((current) => current.map((item) => (item.id === order.id ? { ...item, status } : item)));
-      toast(`${order.reference} marked ${status}`, 'success');
+      toast(`وضعیت سفارش ${order.reference} به‌روزرسانی شد`, 'success');
     } catch (error) {
       toast(error.message);
     }
@@ -34,8 +34,8 @@ export default function AdminOrders() {
     <>
       <div className="admin-head">
         <div>
-          <h1>Orders</h1>
-          <p>Confirm, ship and close orders as they come in.</p>
+          <h1>سفارش‌ها</h1>
+          <p>تأیید، ارسال و نهایی‌کردن سفارش‌های جدید.</p>
         </div>
       </div>
 
@@ -44,26 +44,26 @@ export default function AdminOrders() {
           <table className="data">
             <thead>
               <tr>
-                <th>Reference</th>
-                <th>Customer</th>
-                <th>Items</th>
-                <th>Delivery</th>
-                <th>Total</th>
-                <th>Status</th>
+                <th>شماره سفارش</th>
+                <th>مشتری</th>
+                <th>اقلام</th>
+                <th>روش ارسال</th>
+                <th>مبلغ</th>
+                <th>وضعیت</th>
               </tr>
             </thead>
             <tbody>
               {loading && (
                 <tr>
                   <td colSpan={6} className="small muted">
-                    Loading…
+                    در حال بارگذاری…
                   </td>
                 </tr>
               )}
               {!loading && orders.length === 0 && (
                 <tr>
                   <td colSpan={6} className="small muted">
-                    No orders yet.
+                    هنوز سفارشی ثبت نشده است.
                   </td>
                 </tr>
               )}
@@ -91,11 +91,11 @@ export default function AdminOrders() {
                         style={{ minHeight: 32, fontSize: '0.6875rem' }}
                         value={order.status}
                         onChange={(event) => setStatus(order, event.target.value)}
-                        aria-label={`Change status for ${order.reference}`}
+                        aria-label={`تغییر وضعیت سفارش ${order.reference}`}
                       >
                         {STATUSES.map((status) => (
                           <option key={status} value={status}>
-                            {status}
+                            {{ pending: 'در انتظار', confirmed: 'تأیید شده', shipped: 'ارسال شده', delivered: 'تحویل شده', cancelled: 'لغو شده' }[status]}
                           </option>
                         ))}
                       </select>

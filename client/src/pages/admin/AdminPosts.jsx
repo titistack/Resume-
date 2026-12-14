@@ -7,7 +7,7 @@ import { useToast } from '../../context/ToastContext.jsx';
 const EMPTY = { title: '', category: 'Design', excerpt: '', body: '', image: '', author: 'AURA Studio' };
 
 export default function AdminPosts() {
-  useDocumentTitle('Journal · Studio');
+  useDocumentTitle('مقالات · استودیو');
   const toast = useToast();
   const [posts, setPosts] = useState([]);
   const [form, setForm] = useState(EMPTY);
@@ -30,7 +30,7 @@ export default function AdminPosts() {
       await api('/admin/posts', { method: 'POST', body: form });
       setForm(EMPTY);
       await load();
-      toast('Article saved', 'success');
+      toast('مقاله ذخیره شد', 'success');
     } catch (error) {
       toast(error.message);
     } finally {
@@ -49,34 +49,34 @@ export default function AdminPosts() {
     });
 
   const remove = async (post) => {
-    if (!window.confirm(`Delete “${post.title}”?`)) return;
+    if (!window.confirm(`مقاله «${post.title}» حذف شود؟`)) return;
     await api(`/admin/posts/${post.id}`, { method: 'DELETE' });
     await load();
-    toast('Article deleted');
+    toast('مقاله حذف شد');
   };
 
   return (
     <>
       <div className="admin-head">
         <div>
-          <h1>Journal</h1>
-          <p>Editorial stories shown on the journal page.</p>
+          <h1>مقالات</h1>
+          <p>مقالات تحریریه‌ای که در صفحه مقالات نمایش داده می‌شوند.</p>
         </div>
       </div>
 
       <div className="admin-split">
         <div className="panel">
           <div className="panel__head">
-            <h3>{posts.length} articles</h3>
+            <h3>{posts.length} مقاله</h3>
           </div>
           <div className="table-wrap">
             <table className="data">
               <thead>
                 <tr>
-                  <th>Title</th>
-                  <th>Category</th>
-                  <th>Published</th>
-                  <th style={{ textAlign: 'right' }}>Actions</th>
+                  <th>عنوان</th>
+                  <th>دسته‌بندی</th>
+                  <th>تاریخ انتشار</th>
+                  <th style={{ textAlign: 'right' }}>عملیات</th>
                 </tr>
               </thead>
               <tbody>
@@ -96,10 +96,10 @@ export default function AdminPosts() {
                     <td>
                       <div className="table-actions">
                         <button type="button" className="mini-btn" onClick={() => edit(post)}>
-                          Edit
+                          ویرایش
                         </button>
                         <button type="button" className="mini-btn mini-btn--danger" onClick={() => remove(post)}>
-                          Delete
+                          حذف
                         </button>
                       </div>
                     </td>
@@ -112,16 +112,16 @@ export default function AdminPosts() {
 
         <form className="panel" onSubmit={submit}>
           <div className="panel__head">
-            <h3>{form.title ? 'Edit article' : 'New article'}</h3>
+            <h3>{form.title ? 'ویرایش مقاله' : 'مقاله جدید'}</h3>
             {form.title && (
               <button type="button" className="mini-btn" onClick={() => setForm(EMPTY)}>
-                Clear
+                پاک کردن
               </button>
             )}
           </div>
           <div className="panel__body stack-16">
             <div className="field">
-              <label htmlFor="post-title">Title</label>
+              <label htmlFor="post-title">عنوان</label>
               <input
                 id="post-title"
                 className="input"
@@ -132,7 +132,7 @@ export default function AdminPosts() {
             </div>
             <div className="form-grid">
               <div className="field">
-                <label htmlFor="post-cat">Category</label>
+                <label htmlFor="post-cat">دسته‌بندی</label>
                 <input
                   id="post-cat"
                   className="input"
@@ -141,7 +141,7 @@ export default function AdminPosts() {
                 />
               </div>
               <div className="field">
-                <label htmlFor="post-author">Author</label>
+                <label htmlFor="post-author">نویسنده</label>
                 <input
                   id="post-author"
                   className="input"
@@ -151,7 +151,7 @@ export default function AdminPosts() {
               </div>
             </div>
             <div className="field">
-              <label htmlFor="post-image">Image URL</label>
+              <label htmlFor="post-image">نشانی تصویر</label>
               <input
                 id="post-image"
                 className="input"
@@ -161,7 +161,7 @@ export default function AdminPosts() {
               />
             </div>
             <div className="field">
-              <label htmlFor="post-excerpt">Excerpt</label>
+              <label htmlFor="post-excerpt">خلاصه</label>
               <input
                 id="post-excerpt"
                 className="input"
@@ -170,18 +170,18 @@ export default function AdminPosts() {
               />
             </div>
             <div className="field">
-              <label htmlFor="post-body">Body</label>
+              <label htmlFor="post-body">متن</label>
               <textarea
                 id="post-body"
                 className="input"
                 style={{ minHeight: 220 }}
                 value={form.body}
                 onChange={(event) => setForm({ ...form, body: event.target.value })}
-                placeholder="Separate paragraphs with a blank line."
+                placeholder="پاراگراف‌ها را با یک خط خالی از هم جدا کنید."
               />
             </div>
             <button type="submit" className="btn btn--primary" disabled={busy}>
-              {busy ? <span className="spinner" /> : 'Save article'}
+              {busy ? <span className="spinner" /> : 'ذخیره مقاله'}
             </button>
           </div>
         </form>

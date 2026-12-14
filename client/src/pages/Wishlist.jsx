@@ -6,7 +6,7 @@ import { useDocumentTitle } from '../lib/useDocumentTitle.js';
 import { Icon } from '../components/icons.jsx';
 
 export default function Wishlist() {
-  useDocumentTitle('Wishlist');
+  useDocumentTitle('علاقه‌مندی‌ها');
   const { items, toggle, moveToCart } = useWishlist();
   const toast = useToast();
 
@@ -16,14 +16,14 @@ export default function Wishlist() {
         <div className="page-head__inner">
           <div>
             <div className="breadcrumbs">
-              <Link to="/">Home</Link>
+              <Link to="/">خانه</Link>
               <span>/</span>
-              <span>Wishlist</span>
+              <span>علاقه‌مندی‌ها</span>
             </div>
-            <h1>Your wishlist</h1>
+            <h1>علاقه‌مندی‌های شما</h1>
           </div>
           <p className="lede" style={{ maxWidth: '34ch' }}>
-            Pieces you are considering. They stay here until you are ready.
+            قطعاتی که در نظر دارید. تا زمانی که تصمیم بگیرید، همین‌جا می‌مانند.
           </p>
         </div>
       </div>
@@ -31,12 +31,12 @@ export default function Wishlist() {
       {items.length === 0 ? (
         <div className="empty-state">
           <Icon.Heart style={{ width: 28, height: 28 }} />
-          <h3>Nothing saved yet</h3>
+          <h3>هنوز چیزی ذخیره نشده</h3>
           <p className="lede" style={{ maxWidth: '42ch' }}>
-            Tap the heart on any piece to keep it here while you decide.
+            روی قلب هر قطعه بزنید تا زمانی که تصمیم بگیرید همین‌جا بماند.
           </p>
           <Link to="/shop" className="btn btn--primary">
-            Browse the collection <Icon.ArrowRight />
+            مشاهده کلکسیون <Icon.ArrowRight />
           </Link>
         </div>
       ) : (
@@ -50,7 +50,7 @@ export default function Wishlist() {
                 <button
                   type="button"
                   className="product-card__heart is-saved"
-                  aria-label={`Remove ${item.name} from wishlist`}
+                  aria-label={`حذف ${item.name} از علاقه‌مندی‌ها`}
                   onClick={() => toggle(item.id).catch((error) => toast(error.message))}
                 >
                   <Icon.Heart filled />
@@ -62,7 +62,7 @@ export default function Wishlist() {
                     disabled={item.stock < 1}
                     onClick={() => moveToCart(item.id).catch((error) => toast(error.message))}
                   >
-                    {item.stock < 1 ? 'Sold out' : 'Move to cart'}
+                    {item.stock < 1 ? 'ناموجود' : 'انتقال به سبد خرید'}
                   </button>
                 </div>
               </div>

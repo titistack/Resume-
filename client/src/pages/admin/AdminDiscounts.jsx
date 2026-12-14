@@ -4,7 +4,7 @@ import { useDocumentTitle } from '../../lib/useDocumentTitle.js';
 import { useToast } from '../../context/ToastContext.jsx';
 
 export default function AdminDiscounts() {
-  useDocumentTitle('Discounts · Studio');
+  useDocumentTitle('کدهای تخفیف · استودیو');
   const toast = useToast();
   const [discounts, setDiscounts] = useState([]);
   const [form, setForm] = useState({ code: '', percent: 10, description: '' });
@@ -27,7 +27,7 @@ export default function AdminDiscounts() {
       await api('/admin/discounts', { method: 'POST', body: { ...form, active: true } });
       setForm({ code: '', percent: 10, description: '' });
       await load();
-      toast('Discount saved', 'success');
+      toast('کد تخفیف ذخیره شد', 'success');
     } catch (error) {
       toast(error.message);
     } finally {
@@ -43,7 +43,7 @@ export default function AdminDiscounts() {
   };
 
   const remove = async (discount) => {
-    if (!window.confirm(`Delete code ${discount.code}?`)) return;
+    if (!window.confirm(`کد «${discount.code}» حذف شود؟`)) return;
     await api(`/admin/discounts/${discount.id}`, { method: 'DELETE' });
     await load();
   };
@@ -52,32 +52,32 @@ export default function AdminDiscounts() {
     <>
       <div className="admin-head">
         <div>
-          <h1>Discounts</h1>
-          <p>Codes applied at checkout. Each one is a percentage off the subtotal.</p>
+          <h1>کدهای تخفیف</h1>
+          <p>کدهایی که هنگام پرداخت اعمال می‌شوند؛ هر کد درصدی از مبلغ خرید را تخفیف می‌دهد.</p>
         </div>
       </div>
 
       <div className="admin-split">
         <div className="panel">
           <div className="panel__head">
-            <h3>{discounts.length} codes</h3>
+            <h3>{discounts.length} کد</h3>
           </div>
           <div className="table-wrap">
             <table className="data">
               <thead>
                 <tr>
-                  <th>Code</th>
-                  <th>Discount</th>
-                  <th>Description</th>
-                  <th>Status</th>
-                  <th style={{ textAlign: 'right' }}>Actions</th>
+                  <th>کد</th>
+                  <th>تخفیف</th>
+                  <th>توضیح</th>
+                  <th>وضعیت</th>
+                  <th style={{ textAlign: 'right' }}>عملیات</th>
                 </tr>
               </thead>
               <tbody>
                 {discounts.length === 0 && (
                   <tr>
                     <td colSpan={5} className="small muted">
-                      No codes yet.
+                      هنوز کدی ایجاد نشده است.
                     </td>
                   </tr>
                 )}
@@ -86,20 +86,20 @@ export default function AdminDiscounts() {
                     <td>
                       <strong>{discount.code}</strong>
                     </td>
-                    <td>{discount.percent}%</td>
+                    <td>{discount.percent}٪</td>
                     <td className="small">{discount.description}</td>
                     <td>
                       <span className={`status-pill ${discount.active ? 'status-pill--delivered' : 'status-pill--cancelled'}`}>
-                        {discount.active ? 'active' : 'paused'}
+                        {discount.active ? 'فعال' : 'غیرفعال'}
                       </span>
                     </td>
                     <td>
                       <div className="table-actions">
                         <button type="button" className="mini-btn" onClick={() => toggle(discount)}>
-                          {discount.active ? 'Pause' : 'Activate'}
+                          {discount.active ? 'توقف' : 'فعال‌سازی'}
                         </button>
                         <button type="button" className="mini-btn mini-btn--danger" onClick={() => remove(discount)}>
-                          Delete
+                          حذف
                         </button>
                       </div>
                     </td>
@@ -112,11 +112,11 @@ export default function AdminDiscounts() {
 
         <form className="panel" onSubmit={submit}>
           <div className="panel__head">
-            <h3>New code</h3>
+            <h3>کد جدید</h3>
           </div>
           <div className="panel__body stack-16">
             <div className="field">
-              <label htmlFor="code">Code</label>
+              <label htmlFor="code">کد</label>
               <input
                 id="code"
                 className="input"
@@ -127,7 +127,7 @@ export default function AdminDiscounts() {
               />
             </div>
             <div className="field">
-              <label htmlFor="percent">Percentage off</label>
+              <label htmlFor="percent">درصد تخفیف</label>
               <input
                 id="percent"
                 type="number"
@@ -140,17 +140,17 @@ export default function AdminDiscounts() {
               />
             </div>
             <div className="field">
-              <label htmlFor="desc">Description</label>
+              <label htmlFor="desc">توضیح</label>
               <input
                 id="desc"
                 className="input"
                 value={form.description}
                 onChange={(event) => setForm({ ...form, description: event.target.value })}
-                placeholder="Spring edit"
+                placeholder="کمپین بهار"
               />
             </div>
             <button type="submit" className="btn btn--primary" disabled={busy}>
-              {busy ? <span className="spinner" /> : 'Create code'}
+              {busy ? <span className="spinner" /> : 'ایجاد کد'}
             </button>
           </div>
         </form>

@@ -4,7 +4,7 @@ import { api } from '../lib/api.js';
 import { useDocumentTitle } from '../lib/useDocumentTitle.js';
 
 export default function ForgotPassword() {
-  useDocumentTitle('Reset your password');
+  useDocumentTitle('بازیابی رمز عبور');
   const [email, setEmail] = useState('');
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
@@ -28,20 +28,20 @@ export default function ForgotPassword() {
     <div className="container">
       <div className="auth">
         <div className="auth__media">
-          <img src="/images/lifestyle/minimal-living.jpg" alt="A minimal AURA interior" />
+          <img src="/images/lifestyle/minimal-living.jpg" alt="فضای داخلی مینیمال AURA" />
           <div className="auth__media-copy">
-            <strong>Back to your account</strong>
-            <p>We will send a secure link so you can choose a new password.</p>
+            <strong>بازگشت به حساب کاربری</strong>
+            <p>یک پیوند امن برایتان می‌فرستیم تا رمز عبور تازه‌ای انتخاب کنید.</p>
           </div>
         </div>
         <div className="auth__panel">
           <form className="auth__form" onSubmit={submit}>
-            <span className="eyebrow">Account</span>
-            <h1>Forgot your password?</h1>
-            <p className="small muted">Enter the email you signed up with.</p>
+            <span className="eyebrow">حساب کاربری</span>
+            <h1>رمز عبور را فراموش کرده‌اید؟</h1>
+            <p className="small muted">ایمیلی را وارد کنید که با آن ثبت‌نام کرده‌اید.</p>
 
             <div className="field">
-              <label htmlFor="email">Email</label>
+              <label htmlFor="email">ایمیل</label>
               <input
                 id="email"
                 type="email"
@@ -59,7 +59,7 @@ export default function ForgotPassword() {
                   <span>{result.message}</span>
                   {result.resetToken && (
                     <Link to={`/reset-password?token=${result.resetToken}`} style={{ textDecoration: 'underline' }}>
-                      Open your reset link
+                      باز کردن پیوند بازیابی
                     </Link>
                   )}
                 </div>
@@ -67,11 +67,11 @@ export default function ForgotPassword() {
             )}
 
             <button type="submit" className="btn btn--primary btn--block" disabled={busy}>
-              {busy ? <span className="spinner" /> : 'Send reset link'}
+              {busy ? <span className="spinner" /> : 'ارسال پیوند بازیابی'}
             </button>
 
             <p className="auth__alt">
-              Remembered it? <Link to="/login">Back to sign in</Link>
+              به یادش آوردید؟ <Link to="/login">بازگشت به صفحه ورود</Link>
             </p>
           </form>
         </div>

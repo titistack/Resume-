@@ -2,10 +2,38 @@ import { query } from './db.js';
 import { hashPassword } from './auth.js';
 
 const CATEGORIES = [
-  { slug: 'sofas', name: 'Sofas', subtitle: 'Deep seats, soft lines', image: '/images/products/nordic-sofa.jpg', accent: 'sand', sort: 1 },
-  { slug: 'chairs', name: 'Chairs', subtitle: 'Sculpted comfort', image: '/images/products/aura-chair.jpg', accent: 'blue', sort: 2 },
-  { slug: 'poufs', name: 'Poufs', subtitle: 'Playful volume', image: '/images/products/soft-pouf.jpg', accent: 'lavender', sort: 3 },
-  { slug: 'decor', name: 'Decor', subtitle: 'Quiet finishing touches', image: '/images/products/terra-vase.jpg', accent: 'sage', sort: 4 },
+  {
+    slug: 'sofas',
+    name: 'مبل',
+    subtitle: 'نشیمن‌های عمیق، خطوط نرم',
+    image: '/images/products/nordic-sofa.jpg',
+    accent: 'sand',
+    sort: 1,
+  },
+  {
+    slug: 'chairs',
+    name: 'صندلی',
+    subtitle: 'آسایش مجسمه‌وار',
+    image: '/images/products/aura-chair.jpg',
+    accent: 'blue',
+    sort: 2,
+  },
+  {
+    slug: 'poufs',
+    name: 'پاف',
+    subtitle: 'حجم‌های بازیگوش',
+    image: '/images/products/soft-pouf.jpg',
+    accent: 'lavender',
+    sort: 3,
+  },
+  {
+    slug: 'decor',
+    name: 'دکور',
+    subtitle: 'جزئیات آرام و پایانی',
+    image: '/images/products/terra-vase.jpg',
+    accent: 'sage',
+    sort: 4,
+  },
 ];
 
 const COLOR = {
@@ -35,314 +63,314 @@ const MATERIAL = {
 const PRODUCTS = [
   {
     slug: 'cloud-chair',
-    name: 'Cloud Chair',
+    name: 'صندلی ابری',
     category: 'chairs',
     price: 240,
     comparePrice: 290,
-    shortDescription: 'A rounded bouclé lounge chair that seems to float above its base.',
+    shortDescription: 'صندلی راحتی بوکله با فرم گرد که انگار بالای پایه‌اش شناور است.',
     description:
-      'The Cloud Chair is our softest silhouette. Hand-upholstered in a dense Italian bouclé, its rounded shell wraps around you while the recessed base lets the form float. It is the piece that turns a corner of a room into a place to stay.',
+      'صندلی ابری نرم‌ترین سیلوئت مجموعه ماست. رویه آن با پارچه بوکله ایتالیایی متراکم و دست‌دوز پوشیده شده و پوسته گردش طوری دور بدن می‌پیچد که ساعات طولانی نشستن هم خسته‌کننده نباشد. پایه فرورفته، فرم را از زمین جدا می‌کند تا گوشه‌ای از اتاق به جای ماندن تبدیل شود.',
     image: '/images/products/cloud-chair.jpg',
     images: ['/images/products/cloud-chair.jpg', '/images/lifestyle/editorial-living.jpg', MATERIAL.boucle],
-    colors: [swatch('Lilac', 'lilac'), swatch('Cream', 'cream'), swatch('Sage', 'sage')],
+    colors: [swatch('یاسی', 'lilac'), swatch('کرم', 'cream'), swatch('مریم‌گلی', 'sage')],
     stock: 12,
-    badge: 'Bestseller',
+    badge: 'پرفروش',
     isNew: false,
     isBestseller: true,
     popularity: 98,
-    dimensions: 'W 86 × D 82 × H 72 cm · Seat height 42 cm',
-    materials: 'Italian bouclé (72% wool, 28% polyamide), beech frame, high-resilience foam',
+    dimensions: 'عرض ۸۶ × عمق ۸۲ × ارتفاع ۷۲ سانتی‌متر · ارتفاع نشیمن ۴۲ سانتی‌متر',
+    materials: 'پارچه بوکله ایتالیایی (۷۲٪ پشم، ۲۸٪ پلی‌آمید)، بدنه راش، فوم با برگشت‌پذیری بالا',
     specs: [
-      ['Frame', 'FSC-certified beech and plywood'],
-      ['Filling', 'High-resilience foam, feather-blend top layer'],
-      ['Upholstery', 'Removable bouclé cover, dry clean'],
-      ['Origin', 'Made in Portugal'],
+      ['بدنه', 'راش و تخته چندلایه با گواهی FSC'],
+      ['پرکردنی', 'فوم با برگشت‌پذیری بالا و لایه رویی آمیخته با پر'],
+      ['رویه', 'قابل جداشدن، مناسب خشک‌شویی'],
+      ['ساخت', 'ساخت پرتغال'],
     ],
   },
   {
     slug: 'nordic-sofa',
-    name: 'Nordic Sofa',
+    name: 'مبل نوردیک',
     category: 'sofas',
     price: 540,
     comparePrice: null,
-    shortDescription: 'A low three-seat sofa in washed linen with a slim oak frame.',
+    shortDescription: 'مبل سه‌نفره کوتاه با پارچه کتان شسته و بدنه باریک بلوط.',
     description:
-      'Built for long afternoons, the Nordic Sofa keeps its proportions low and generous. The washed linen cover softens with every year, and the slim oak legs lift the whole volume off the floor so light can pass underneath.',
+      'برای عصرهای طولانی ساخته شده است. مبل نوردیک تناسباتش را کوتاه و سخاوتمندانه نگه می‌دارد؛ پارچه کتان شسته هر سال نرم‌تر می‌شود و پایه‌های باریک بلوط کل حجم را از زمین بلند می‌کنند تا نور از زیر آن عبور کند.',
     image: '/images/products/nordic-sofa.jpg',
     images: ['/images/products/nordic-sofa.jpg', '/images/lifestyle/beige-sofa.jpg', MATERIAL.oak],
-    colors: [swatch('Sand', 'sand'), swatch('Fog', 'fog'), swatch('Clay', 'clay')],
+    colors: [swatch('شنی', 'sand'), swatch('مه‌آلود', 'fog'), swatch('خاکی', 'clay')],
     stock: 6,
-    badge: 'Bestseller',
+    badge: 'پرفروش',
     isNew: false,
     isBestseller: true,
     popularity: 95,
-    dimensions: 'W 214 × D 92 × H 74 cm · Seat height 40 cm',
-    materials: 'Washed linen (100% European flax), solid oak legs, cold-cured foam',
+    dimensions: 'عرض ۲۱۴ × عمق ۹۲ × ارتفاع ۷۴ سانتی‌متر · ارتفاع نشیمن ۴۰ سانتی‌متر',
+    materials: 'کتان شسته (۱۰۰٪ کتان اروپایی)، پایه بلوط توپر، فوم سرد‌عمل‌آمده',
     specs: [
-      ['Seats', 'Three, with removable covers'],
-      ['Frame', 'Kiln-dried hardwood, corner-blocked'],
-      ['Cushions', 'Feather and foam blend, reversible'],
-      ['Origin', 'Made in Lithuania'],
+      ['نشیمن', 'سه نفره، با رویه قابل جداشدن'],
+      ['بدنه', 'چوب سخت خشک‌شده در کوره، اتصال گوشه‌ای'],
+      ['کوسن', 'آمیخته پر و فوم، برگشت‌پذیر'],
+      ['ساخت', 'ساخت لیتوانی'],
     ],
   },
   {
     slug: 'soft-pouf',
-    name: 'Soft Pouf',
+    name: 'پاف نرم',
     category: 'poufs',
     price: 180,
     comparePrice: 210,
-    shortDescription: 'A velvet drum pouf that works as seat, side table or footrest.',
+    shortDescription: 'پاف استوانه‌ای مخمل که هم صندلی است، هم میز کنار و هم زیرپایی.',
     description:
-      'A single seam, a perfect drum. The Soft Pouf is dense enough to sit on and soft enough to rest your feet on. We finish it in a short-pile velvet that catches light like a watercolour wash.',
+      'یک درز، یک استوانه کامل. پاف نرم به اندازه‌ای متراکم است که روی آن بنشینید و به اندازه‌ای لطیف که پاهایتان را رویش بگذارید. رویه آن مخمل کوتاه‌پرزی است که نور را مثل لایه‌ای آبرنگ بازمی‌تاباند.',
     image: '/images/products/soft-pouf.jpg',
     images: ['/images/products/soft-pouf.jpg', '/images/lifestyle/bright-living.jpg', MATERIAL.boucle],
-    colors: [swatch('Lilac', 'lilac'), swatch('Sand', 'sand'), swatch('Blush', 'blush')],
+    colors: [swatch('یاسی', 'lilac'), swatch('شنی', 'sand'), swatch('صورتی محو', 'blush')],
     stock: 24,
     badge: null,
     isNew: false,
     isBestseller: true,
     popularity: 92,
-    dimensions: 'Ø 52 × H 38 cm',
-    materials: 'Cotton-blend velvet, moulded foam core',
+    dimensions: 'قطر ۵۲ × ارتفاع ۳۸ سانتی‌متر',
+    materials: 'مخمل آمیخته با پنبه، هسته فوم قالبی',
     specs: [
-      ['Filling', 'Single moulded foam core'],
-      ['Cover', 'Short-pile velvet, hidden zip'],
-      ['Weight', '6.4 kg'],
-      ['Origin', 'Made in Portugal'],
+      ['پرکردنی', 'یک هسته فوم قالبی'],
+      ['رویه', 'مخمل کوتاه‌پرز با زیپ پنهان'],
+      ['وزن', '۶٫۴ کیلوگرم'],
+      ['ساخت', 'ساخت پرتغال'],
     ],
   },
   {
     slug: 'aura-chair',
-    name: 'Aura Chair',
+    name: 'صندلی آورا',
     category: 'chairs',
     price: 310,
     comparePrice: null,
-    shortDescription: 'A moulded shell chair with a quiet, powder-blue finish.',
+    shortDescription: 'صندلی با پوسته قالب‌گیری‌شده و پرداخت آرام آبی پودری.',
     description:
-      'The Aura Chair is a study in one continuous line. The shell is pressed in a single mould, then finished in a soft matte powder blue. Thin tubular legs keep the profile almost weightless.',
+      'صندلی آورا مطالعه‌ای در یک خط پیوسته است. پوسته در یک قالب واحد پرس می‌شود و سپس با لعاب مات آبی پودری پرداخت می‌شود. پایه‌های لوله‌ای باریک، فرم را تقریباً بی‌وزن نشان می‌دهند.',
     image: '/images/products/aura-chair.jpg',
     images: ['/images/products/aura-chair.jpg', '/images/lifestyle/minimal-living.jpg', MATERIAL.oak],
-    colors: [swatch('Powder Blue', 'blue'), swatch('Ivory', 'ivory')],
+    colors: [swatch('آبی پودری', 'blue'), swatch('استخوانی', 'ivory')],
     stock: 9,
-    badge: 'Bestseller',
+    badge: 'پرفروش',
     isNew: false,
     isBestseller: true,
     popularity: 90,
-    dimensions: 'W 48 × D 52 × H 80 cm · Seat height 45 cm',
-    materials: 'Pressed ash veneer shell, powder-coated steel legs',
+    dimensions: 'عرض ۴۸ × عمق ۵۲ × ارتفاع ۸۰ سانتی‌متر · ارتفاع نشیمن ۴۵ سانتی‌متر',
+    materials: 'پوسته روکش زبان‌گنجشک پرس‌شده، پایه فولادی رنگ‌پودری',
     specs: [
-      ['Shell', 'Pressed ash veneer, matte lacquer'],
-      ['Legs', 'Powder-coated steel, felt glides'],
-      ['Stacking', 'Stacks up to four'],
-      ['Origin', 'Made in Denmark'],
+      ['پوسته', 'روکش زبان‌گنجشک پرس‌شده با لاک مات'],
+      ['پایه', 'فولاد رنگ‌پودری با محافظ نمدی'],
+      ['روی هم‌چینی', 'تا چهار عدد روی هم'],
+      ['ساخت', 'ساخت دانمارک'],
     ],
   },
   {
     slug: 'lumen-armchair',
-    name: 'Lumen Armchair',
+    name: 'صندلی راحتی لومن',
     category: 'chairs',
     price: 460,
     comparePrice: null,
-    shortDescription: 'A cream bouclé armchair with a curved back and oak feet.',
+    shortDescription: 'صندلی راحتی بوکله کرم با پشتی منحنی و پایه‌های بلوط.',
     description:
-      'Lumen is the chair for reading. The back curves a little further than you expect, the seat is a little deeper, and the whole form is covered in a cream bouclé that keeps the room warm even in winter light.',
+      'لومن صندلی کتاب‌خواندن است. پشتی کمی بیشتر از انتظار شما منحنی می‌شود، نشیمن کمی عمیق‌تر است و کل فرم با بوکله کرم پوشیده شده تا اتاق حتی در نور زمستان هم گرم بماند.',
     image: '/images/products/lumen-armchair.jpg',
     images: ['/images/products/lumen-armchair.jpg', '/images/lifestyle/japandi.jpg', MATERIAL.boucle],
-    colors: [swatch('Cream', 'cream'), swatch('Sand', 'sand')],
+    colors: [swatch('کرم', 'cream'), swatch('شنی', 'sand')],
     stock: 5,
     badge: null,
     isNew: false,
     isBestseller: false,
     popularity: 84,
-    dimensions: 'W 78 × D 80 × H 74 cm · Seat height 43 cm',
-    materials: 'Bouclé (68% wool, 32% recycled polyester), solid oak base',
+    dimensions: 'عرض ۷۸ × عمق ۸۰ × ارتفاع ۷۴ سانتی‌متر · ارتفاع نشیمن ۴۳ سانتی‌متر',
+    materials: 'بوکله (۶۸٪ پشم، ۳۲٪ پلی‌استر بازیافتی)، پایه بلوط توپر',
     specs: [
-      ['Frame', 'Solid oak, hand-finished'],
-      ['Filling', 'Pocket springs and foam'],
-      ['Upholstery', 'Removable cover'],
-      ['Origin', 'Made in Portugal'],
+      ['بدنه', 'بلوط توپر با پرداخت دستی'],
+      ['پرکردنی', 'فنر جیبی و فوم'],
+      ['رویه', 'قابل جداشدن'],
+      ['ساخت', 'ساخت پرتغال'],
     ],
   },
   {
     slug: 'vela-lounge-chair',
-    name: 'Vela Lounge Chair',
+    name: 'صندلی لمسی ولا',
     category: 'chairs',
     price: 520,
     comparePrice: 590,
-    shortDescription: 'A sage-green lounge chair with a wide, sculptural shell.',
+    shortDescription: 'صندلی راحتی سبز مریم‌گلی با پوسته پهن و مجسمه‌وار.',
     description:
-      'Vela takes its name from the sail-like sweep of its back. Upholstered in a tight sage weave on a light oak base, it is generous enough for two to share a conversation across.',
+      'ولا نامش را از قوس بادبانی‌شکل پشتی‌اش گرفته است. رویه بافت متراکم مریم‌گلی روی پایه بلوط روشن، آن‌قدر جادار است که دو نفر روبه‌روی هم گفت‌وگو کنند.',
     image: '/images/products/vela-lounge-chair.jpg',
     images: ['/images/products/vela-lounge-chair.jpg', '/images/lifestyle/scandi-sunlit.jpg', MATERIAL.oak],
-    colors: [swatch('Sage', 'sage'), swatch('Cream', 'cream')],
+    colors: [swatch('مریم‌گلی', 'sage'), swatch('کرم', 'cream')],
     stock: 4,
-    badge: 'New',
+    badge: 'جدید',
     isNew: true,
     isBestseller: false,
     popularity: 80,
-    dimensions: 'W 92 × D 88 × H 76 cm · Seat height 41 cm',
-    materials: 'Wool-blend weave, solid oak base',
+    dimensions: 'عرض ۹۲ × عمق ۸۸ × ارتفاع ۷۶ سانتی‌متر · ارتفاع نشیمن ۴۱ سانتی‌متر',
+    materials: 'بافت آمیخته پشم، پایه بلوط توپر',
     specs: [
-      ['Frame', 'Solid oak and steel reinforcement'],
-      ['Filling', 'High-resilience foam'],
-      ['Upholstery', 'Wool-blend weave, 40,000 Martindale'],
-      ['Origin', 'Made in Spain'],
+      ['بدنه', 'بلوط توپر با تقویت فولادی'],
+      ['پرکردنی', 'فوم با برگشت‌پذیری بالا'],
+      ['رویه', 'بافت آمیخته پشم، مقاومت ۴۰٬۰۰۰ مارتیندیل'],
+      ['ساخت', 'ساخت اسپانیا'],
     ],
   },
   {
     slug: 'cove-ottoman',
-    name: 'Cove Ottoman',
+    name: 'عثمانی کاو',
     category: 'poufs',
     price: 220,
     comparePrice: null,
-    shortDescription: 'A cream bouclé ottoman on a low oak base.',
+    shortDescription: 'عثمانی بوکله کرم روی پایه کوتاه بلوط.',
     description:
-      'Cove is the quiet centre of a seating group. Its drum shape is upholstered in the same bouclé as our Cloud Chair, so pieces from different rooms still feel related.',
+      'کاو مرکز آرام یک چیدمان نشیمن است. فرم استوانه‌ای آن با همان بوکله صندلی ابری پوشیده شده تا قطعات اتاق‌های مختلف هم به هم مربوط بمانند.',
     image: '/images/products/cove-ottoman.jpg',
     images: ['/images/products/cove-ottoman.jpg', '/images/lifestyle/beige-room.jpg', MATERIAL.boucle],
-    colors: [swatch('Cream', 'cream'), swatch('Clay', 'clay')],
+    colors: [swatch('کرم', 'cream'), swatch('خاکی', 'clay')],
     stock: 15,
-    badge: 'New',
+    badge: 'جدید',
     isNew: true,
     isBestseller: false,
     popularity: 70,
-    dimensions: 'Ø 68 × H 36 cm',
-    materials: 'Bouclé upholstery, solid oak base ring',
+    dimensions: 'قطر ۶۸ × ارتفاع ۳۶ سانتی‌متر',
+    materials: 'رویه بوکله، حلقه پایه بلوط توپر',
     specs: [
-      ['Filling', 'Moulded foam, medium density'],
-      ['Base', 'Solid oak, felt glides'],
-      ['Weight', '11.2 kg'],
-      ['Origin', 'Made in Portugal'],
+      ['پرکردنی', 'فوم قالبی با چگالی متوسط'],
+      ['پایه', 'بلوط توپر با محافظ نمدی'],
+      ['وزن', '۱۱٫۲ کیلوگرم'],
+      ['ساخت', 'ساخت پرتغال'],
     ],
   },
   {
     slug: 'mellow-daybed',
-    name: 'Mellow Daybed',
+    name: 'تخت‌روز ملو',
     category: 'sofas',
     price: 780,
     comparePrice: null,
-    shortDescription: 'An off-white linen daybed for the room that does everything.',
+    shortDescription: 'تخت‌روز کتان سفید شکری برای اتاقی که همه‌کاره است.',
     description:
-      'Part sofa, part guest bed, entirely calm. Mellow is built on a slim frame with two loose cushions, so it reads as seating in the day and as a bed when the evening runs long.',
+      'نیمی مبل، نیمی تخت مهمان و کاملاً آرام. ملو روی بدنه‌ای باریک با دو کوسن جدا ساخته شده؛ روزها نشیمن است و شب‌هایی که مهمانی طول می‌کشد، تخت.',
     image: '/images/products/mellow-daybed.jpg',
     images: ['/images/products/mellow-daybed.jpg', '/images/lifestyle/bright-living.jpg', MATERIAL.oak],
-    colors: [swatch('Ivory', 'ivory'), swatch('Fog', 'fog')],
+    colors: [swatch('استخوانی', 'ivory'), swatch('مه‌آلود', 'fog')],
     stock: 3,
-    badge: 'New',
+    badge: 'جدید',
     isNew: true,
     isBestseller: false,
     popularity: 65,
-    dimensions: 'W 196 × D 86 × H 68 cm · Sleeps one',
-    materials: 'Washed linen, solid beech frame, feather-blend cushions',
+    dimensions: 'عرض ۱۹۶ × عمق ۸۶ × ارتفاع ۶۸ سانتی‌متر · یک نفره',
+    materials: 'کتان شسته، بدنه راش توپر، کوسن آمیخته پر',
     specs: [
-      ['Frame', 'Solid beech, tapered legs'],
-      ['Cushions', 'Two loose back cushions included'],
-      ['Cover', 'Removable, machine washable at 30°'],
-      ['Origin', 'Made in Lithuania'],
+      ['بدنه', 'راش توپر با پایه‌های مخروطی'],
+      ['کوسن', 'دو کوسن پشتی جداگانه همراه محصول'],
+      ['رویه', 'قابل جداشدن، قابل شست‌وشو با ماشین در ۳۰ درجه'],
+      ['ساخت', 'ساخت لیتوانی'],
     ],
   },
   {
     slug: 'orbit-side-table',
-    name: 'Orbit Side Table',
+    name: 'میز کنار مبل اوربیت',
     category: 'decor',
     price: 190,
     comparePrice: null,
-    shortDescription: 'A round oak side table on a sculptural pedestal base.',
+    shortDescription: 'میز کنار گرد بلوط روی پایه مجسمه‌وار.',
     description:
-      'Orbit is turned from a single block of oak. The pedestal narrows at the waist so the tabletop appears to hover — a small gesture that makes a room feel considered.',
+      'اوربیت از یک تکه بلوط تراشیده می‌شود. پایه در میانه باریک می‌شود تا صفحه میز معلق به نظر برسد؛ حرکتی کوچک که اتاق را حساب‌شده نشان می‌دهد.',
     image: '/images/products/orbit-table.jpg',
     images: ['/images/products/orbit-table.jpg', '/images/lifestyle/wooden-decor.jpg', MATERIAL.oak],
-    colors: [swatch('Oak', 'oak')],
+    colors: [swatch('بلوط', 'oak')],
     stock: 20,
-    badge: 'New',
+    badge: 'جدید',
     isNew: true,
     isBestseller: false,
     popularity: 60,
-    dimensions: 'Ø 42 × H 46 cm',
-    materials: 'Solid European oak, natural oil finish',
+    dimensions: 'قطر ۴۲ × ارتفاع ۴۶ سانتی‌متر',
+    materials: 'بلوط توپر اروپایی با پرداخت روغن طبیعی',
     specs: [
-      ['Material', 'Solid oak, FSC-certified'],
-      ['Finish', 'Hardwax oil, matte'],
-      ['Care', 'Wipe with a damp cloth'],
-      ['Origin', 'Made in Poland'],
+      ['متریال', 'بلوط توپر با گواهی FSC'],
+      ['پرداخت', 'روغن موم سخت، مات'],
+      ['نگهداری', 'با پارچه نمناک پاک شود'],
+      ['ساخت', 'ساخت لهستان'],
     ],
   },
   {
     slug: 'terra-vase',
-    name: 'Terra Vase',
+    name: 'گلدان ترا',
     category: 'decor',
     price: 85,
     comparePrice: 105,
-    shortDescription: 'A tall ivory ceramic vase with a soft, hand-thrown profile.',
+    shortDescription: 'گلدان سرامیکی بلند استخوانی با فرم چرخ‌کاری‌شده نرم.',
     description:
-      'Thrown by hand in small batches, each Terra Vase carries tiny variations in its glaze. Fill it with pampas, branches, or nothing at all.',
+      'ترا در دسته‌های کوچک با دست چرخ می‌خورد، پس هر گلدان تفاوت‌های ریز لعاب خودش را دارد. با پامپاس، شاخه یا حتی خالی پر کنید.',
     image: '/images/products/terra-vase.jpg',
     images: ['/images/products/terra-vase.jpg', '/images/lifestyle/table-plant.jpg', MATERIAL.oak],
-    colors: [swatch('Ivory', 'ivory'), swatch('Terracotta', 'terracotta')],
+    colors: [swatch('استخوانی', 'ivory'), swatch('تراکوتا', 'terracotta')],
     stock: 30,
     badge: null,
     isNew: false,
     isBestseller: false,
     popularity: 55,
-    dimensions: 'Ø 16 × H 34 cm',
-    materials: 'Hand-thrown stoneware, matte glaze',
+    dimensions: 'قطر ۱۶ × ارتفاع ۳۴ سانتی‌متر',
+    materials: 'سفال سنگی چرخ‌کاری‌شده، لعاب مات',
     specs: [
-      ['Material', 'Stoneware'],
-      ['Finish', 'Matte reactive glaze'],
-      ['Watertight', 'Yes, sealed interior'],
-      ['Origin', 'Made in Portugal'],
+      ['متریال', 'سفال سنگی'],
+      ['پرداخت', 'لعاب مات واکنشی'],
+      ['ضد نفوذ', 'بله، داخل آن آب‌بندی شده'],
+      ['ساخت', 'ساخت پرتغال'],
     ],
   },
   {
     slug: 'linen-cushion-set',
-    name: 'Linen Cushion Set',
+    name: 'ست کوسن کتان',
     category: 'decor',
     price: 65,
     comparePrice: null,
-    shortDescription: 'Three stonewashed linen cushions in oat, blush and sand.',
+    shortDescription: 'سه کوسن کتان سنگ‌شور در رنگ‌های جوی، صورتی محو و شنی.',
     description:
-      'The fastest way to change a sofa. Our cushion set layers three tones of the same stonewashed linen, with feather inners that keep their shape.',
+      'سریع‌ترین راه برای تغییر یک مبل. ست کوسن ما سه تن از همان کتان سنگ‌شور را لایه‌لایه می‌کند و آسترهای پر، فرمشان را نگه می‌دارند.',
     image: '/images/products/linen-cushions.jpg',
     images: ['/images/products/linen-cushions.jpg', '/images/lifestyle/beige-sofa.jpg', MATERIAL.boucle],
-    colors: [swatch('Oat', 'oat'), swatch('Blush', 'blush')],
+    colors: [swatch('جوی', 'oat'), swatch('صورتی محو', 'blush')],
     stock: 40,
-    badge: 'New',
+    badge: 'جدید',
     isNew: true,
     isBestseller: false,
     popularity: 50,
-    dimensions: '50 × 50 cm · Set of three',
-    materials: 'Stonewashed linen, feather inners',
+    dimensions: '۵۰ × ۵۰ سانتی‌متر · ست سه‌تایی',
+    materials: 'کتان سنگ‌شور، آستر پر',
     specs: [
-      ['Set', 'Three covers with inners'],
-      ['Cover', '100% linen, removable'],
-      ['Care', 'Machine wash at 30°, line dry'],
-      ['Origin', 'Made in Lithuania'],
+      ['ست', 'سه رویه با آستر'],
+      ['رویه', '۱۰۰٪ کتان، قابل جداشدن'],
+      ['نگهداری', 'شست‌وشو با ماشین در ۳۰ درجه، خشک‌کردن روی بند'],
+      ['ساخت', 'ساخت لیتوانی'],
     ],
   },
   {
     slug: 'halo-floor-lamp',
-    name: 'Halo Floor Lamp',
+    name: 'آباژور هالو',
     category: 'decor',
     price: 340,
     comparePrice: null,
-    shortDescription: 'A slim arc lamp with a linen shade and warm diffused light.',
+    shortDescription: 'آباژور قوسی باریک با حباب کتان و نور گرم و نرم.',
     description:
-      'Halo leans over a reading chair without taking floor space. The linen shade diffuses a warm 2700K light and the dimmer is set into the stem at hand height.',
+      'هالو روی صندلی کتاب‌خوانی خم می‌شود بی‌آنکه جای زمین بگیرد. حباب کتان نور گرم ۲۷۰۰ کلوین را پخش می‌کند و دیمر در ارتفاع دست روی ساقه قرار دارد.',
     image: '/images/products/halo-lamp.jpg',
     images: ['/images/products/halo-lamp.jpg', '/images/lifestyle/editorial-living.jpg', MATERIAL.oak],
-    colors: [swatch('Black', 'black'), swatch('Sand', 'sand')],
+    colors: [swatch('مشکی', 'black'), swatch('شنی', 'sand')],
     stock: 7,
     badge: null,
     isNew: false,
     isBestseller: false,
     popularity: 45,
-    dimensions: 'H 168 × Reach 92 cm · Shade Ø 40 cm',
-    materials: 'Powder-coated steel, linen shade, marble base',
+    dimensions: 'ارتفاع ۱۶۸ × بازه ۹۲ سانتی‌متر · قطر حباب ۴۰ سانتی‌متر',
+    materials: 'فولاد رنگ‌پودری، حباب کتان، پایه سنگ مرمر',
     specs: [
-      ['Light', 'E27, max 12W LED, 2700K included'],
-      ['Dimmer', 'Inline rotary dimmer'],
-      ['Cable', '2.4 m braided, fabric covered'],
-      ['Origin', 'Made in Italy'],
+      ['نور', 'سرپیچ E27، حداکثر ۱۲ وات LED، لامپ ۲۷۰۰K همراه محصول'],
+      ['دیمر', 'دیمر چرخشی روی سیم'],
+      ['کابل', '۲٫۴ متر، روکش پارچه‌ای'],
+      ['ساخت', 'ساخت ایتالیا'],
     ],
   },
 ];
@@ -350,150 +378,151 @@ const PRODUCTS = [
 const POSTS = [
   {
     slug: 'minimalist-living',
-    title: 'The quiet architecture of less',
-    category: 'Minimalist Living',
-    excerpt: 'Why removing furniture is the fastest way to make a room feel finished.',
+    title: 'معماری آرامِ کمتر',
+    category: 'زندگی مینیمال',
+    excerpt: 'چرا کم‌کردن مبلمان سریع‌ترین راه برای کامل‌شدن یک اتاق است.',
     image: '/images/lifestyle/minimal-living.jpg',
     publishedAt: '2026-11-18',
-    body: `Minimalism is often mistaken for emptiness. In practice it is a form of editing: keeping the pieces that do several jobs, and letting the space between them do the rest.
+    body: `مینیمالیسم را معمولاً با خالی‌بودن اشتباه می‌گیرند. در عمل، مینیمالیسم نوعی ویرایش است: نگه‌داشتن قطعاتی که چند کار را با هم انجام می‌دهند و سپردن بقیه فضا به فاصله میان آن‌ها.
 
-Start with the floor. A room with visible floor area reads as larger and calmer, which is why low, leggy furniture works so well in apartments with modest dimensions. The Nordic Sofa is built on this principle — a slim oak frame, a low seat, and nothing underneath to interrupt the line.
+از کف اتاق شروع کنید. اتاقی که سطح کف قابل‌دیدن دارد بزرگ‌تر و آرام‌تر خوانده می‌شود؛ به همین دلیل مبلمان کوتاه و پایه‌بلند در آپارتمان‌های کوچک این‌قدر خوب کار می‌کند. مبل نوردیک بر همین اصل ساخته شده است — بدنه‌ای باریک از بلوط، نشیمنی کوتاه و هیچ چیز اضافه‌ای که خط را قطع کند.
 
-Then look at surfaces. Every horizontal surface collects objects, so give yourself fewer of them. One generous side table beats three small ones, and a single vase on a long console will always read better than a cluster.
+بعد به سطوح نگاه کنید. هر سطح افقی اشیا را جمع می‌کند، پس تعدادشان را کم کنید. یک میز کنار بزرگ بهتر از سه میز کوچک است و یک گلدان روی یک کنسول بلند همیشه بهتر از یک دسته شیء خوانده می‌شود.
 
-Finally, decide what the room is for. A living room that is also an office, a dining room and a gym will never feel quiet. Minimalism is mostly a decision about priorities, made visible.`,
+در پایان تصمیم بگیرید اتاق برای چه کاری است. نشیمنی که هم‌زمان دفتر کار، غذاخوری و ورزشگاه است هرگز آرام نمی‌شود. مینیمالیسم بیشتر تصمیمی درباره اولویت‌هاست که قابل‌دیدن شده است.`,
   },
   {
     slug: 'scandinavian-furniture',
-    title: 'Why soft forms endure',
-    category: 'Scandinavian Furniture',
-    excerpt: 'The northern tradition of rounded, generous furniture — and why it still works.',
+    title: 'چرا فرم‌های نرم ماندگارند',
+    category: 'مبلمان اسکاندیناوی',
+    excerpt: 'سنت شمالی مبلمان گرد و سخاوتمند — و اینکه چرا هنوز کار می‌کند.',
     image: '/images/lifestyle/scandi-sunlit.jpg',
     publishedAt: '2026-11-04',
-    body: `Scandinavian furniture has always been shaped by light. In a place where daylight is scarce for half the year, furniture that reflects and softens light becomes a practical necessity, not a decorative choice.
+    body: `مبلمان اسکاندیناوی همیشه با نور شکل گرفته است. در سرزمینی که نیمی از سال نور روز کم است، مبلمانی که نور را بازمی‌تاباند و نرم می‌کند یک ضرورت عملی است، نه انتخاب تزئینی.
 
-That is why the silhouette is rounded. A curved back catches light along its edge; a sharp corner loses it. It is also why the palette stays pale: oak, wool, linen and bouclé all hold light rather than absorbing it.
+به همین دلیل سیلوئت گرد است. پشتی منحنی نور را در لبه خود می‌گیرد؛ گوشه تیز آن را از دست می‌دهد. رنگ‌بندی هم به همین دلیل روشن می‌ماند: بلوط، پشم، کتان و بوکله همه نور را نگه می‌دارند و آن را جذب نمی‌کنند.
 
-The other half of the tradition is honesty about materials. A chair should look like what it is made of. Our Cloud Chair shows its bouclé, its seams and its weight — nothing is hidden behind a veneer.
+نیمه دیگر این سنت، صداقت در متریال است. صندلی باید شبیه چیزی باشد که از آن ساخته شده. صندلی ابری ما بوکله، درزها و وزنش را نشان می‌دهد؛ چیزی پشت روکش پنهان نشده است.
 
-This is also why these pieces age well. Soft forms and natural materials do not date the way trends do; they simply gather a little more character each year.`,
+همین موضوع باعث می‌شود این قطعات خوب قدیمی شوند. فرم‌های نرم و متریال طبیعی مثل ترندها تاریخ انقضا ندارند؛ هر سال فقط کمی شخصیت بیشتری جمع می‌کنند.`,
   },
   {
     slug: 'interior-design-trends-2026',
-    title: 'The return of tactile calm',
-    category: 'Interior Design Trends',
-    excerpt: 'Five directions shaping interiors in 2026, from bouclé to low-saturation colour.',
+    title: 'بازگشت آرامش لمسی',
+    category: 'ترندهای طراحی داخلی',
+    excerpt: 'پنج مسیر که فضای داخلی ۲۰۲۶ را شکل می‌دهد، از بوکله تا رنگ‌های کم‌اشباع.',
     image: '/images/lifestyle/beige-room.jpg',
     publishedAt: '2026-10-22',
-    body: `After several seasons of maximalism, interiors are moving back towards quiet — but a tactile kind of quiet. Here is what we are seeing in the studio.
+    body: `پس از چند فصل پرکاری و شلوغی، فضاهای داخلی به سمت سکوت برمی‌گردند — اما سکوتی لمسی. این‌ها چیزهایی است که در استودیو می‌بینیم.
 
-**Texture over pattern.** Instead of printed motifs, rooms are being layered with bouclé, linen, wool and stone. The interest comes from surface, not from colour.
+**بافت به جای طرح.** به جای نقش‌های چاپی، اتاق‌ها با بوکله، کتان، پشم و سنگ لایه‌بندی می‌شوند. جذابیت از سطح می‌آید، نه از رنگ.
 
-**Low-saturation colour.** Lavender, sage, powder blue and warm sand are replacing pure white as the neutral base. They read as calm but keep a room from feeling clinical.
+**رنگ‌های کم‌اشباع.** یاسی، مریم‌گلی، آبی پودری و شنی گرم جای سفید خالص را به‌عنوان پایه خنثی می‌گیرند. آرام خوانده می‌شوند اما اتاق را بالینی نمی‌کنند.
 
-**Furniture that floats.** Recessed bases and slim legs keep floor area visible, which makes smaller rooms feel generous.
+**مبلمانی که شناورند.** پایه‌های فرورفته و ساقه‌های باریک سطح کف را قابل‌دیدن نگه می‌دارند و اتاق‌های کوچک‌تر را جادار نشان می‌دهند.
 
-**One statement object.** A single sculptural chair or lamp does more work than a room full of accents.
+**یک شیء شاخص.** یک صندلی یا آباژور مجسمه‌وار بیشتر از یک اتاق پر از جزئیات کار می‌کند.
 
-**Repair over replace.** Buyers are asking where things are made and whether covers can be replaced. Longevity has become a design feature.`,
+**تعمیر به جای تعویض.** خریداران می‌پرسند هر قطعه کجا ساخته شده و آیا رویه‌اش قابل تعویض است. ماندگاری خودش به یک ویژگی طراحی تبدیل شده است.`,
   },
   {
     slug: 'choosing-the-right-furniture',
-    title: 'A guide to scale, proportion and light',
-    category: 'Choosing the Right Furniture',
-    excerpt: 'How to measure a room properly before you fall in love with a chair.',
+    title: 'راهنمای اندازه، تناسب و نور',
+    category: 'انتخاب مبلمان مناسب',
+    excerpt: 'چطور قبل از عاشق‌شدن به یک صندلی، اتاق را درست اندازه بگیریم.',
     image: '/images/lifestyle/japandi.jpg',
     publishedAt: '2026-10-09',
-    body: `The most common furnishing mistake is not a matter of taste — it is a matter of scale. A beautiful chair in the wrong size will never feel right.
+    body: `رایج‌ترین اشتباه در چیدمان مبلمان مسئله سلیقه نیست؛ مسئله اندازه است. صندلی زیبا در اندازه اشتباه هرگز درست حس نمی‌شود.
 
-Measure the room, then measure the walkway. You want at least 80 cm of clear space between the sofa and the coffee table, and 90 cm for a main circulation route. Tape the footprint on the floor with painter's tape before you order; it is surprisingly clarifying.
+اول اتاق را اندازه بگیرید، بعد مسیر عبور را. بین مبل و میز جلو مبلی حداقل ۸۰ سانتی‌متر فضای خالی و برای مسیر اصلی رفت‌وآمد ۹۰ سانتی‌متر لازم است. قبل از سفارش، جای پایه‌ها را با نوار نقاشی روی زمین علامت بزنید؛ به‌طور غافلگیرکننده‌ای روشن‌کننده است.
 
-Next, look at height. A low sofa opens up a room, but it needs a lower coffee table to match. If your ceiling is under 2.4 m, avoid tall shelving and choose lamps that arc rather than stand.
+بعد به ارتفاع نگاه کنید. مبل کوتاه اتاق را باز می‌کند، اما به میز جلو مبلی کوتاه‌تری نیاز دارد. اگر سقف کمتر از ۲٫۴ متر است، از قفسه‌های بلند پرهیز کنید و آباژورهای قوسی را به ایستاده ترجیح دهید.
 
-Finally, follow the light. Place the largest piece where daylight lands, and keep the darker corners for storage. A room arranged around light will always feel more considered than one arranged around a wall.`,
+در پایان از نور پیروی کنید. بزرگ‌ترین قطعه را جایی بگذارید که نور روز می‌رسد و گوشه‌های تاریک‌تر را به ذخیره‌سازی اختصاص دهید. اتاقی که حول نور چیده شده باشد همیشه حساب‌شده‌تر از اتاقی است که حول دیوار چیده شده است.`,
   },
   {
     slug: 'creating-comfortable-spaces',
-    title: 'Layering texture without clutter',
-    category: 'Creating Comfortable Spaces',
-    excerpt: 'A simple three-layer method for rooms that feel warm but stay calm.',
+    title: 'لایه‌بندی بافت بدون شلوغی',
+    category: 'ساختن فضاهای راحت',
+    excerpt: 'یک روش سه‌لایه ساده برای اتاق‌هایی که گرم‌اند اما آرام می‌مانند.',
     image: '/images/lifestyle/bright-living.jpg',
     publishedAt: '2026-09-27',
-    body: `Comfort is mostly a matter of layers. We use a simple three-layer method in every project.
+    body: `راحتی بیشتر مسئله لایه‌هاست. ما در هر پروژه از یک روش سه‌لایه ساده استفاده می‌کنیم.
 
-The first layer is structure: the sofa, the chair, the table. Keep this layer minimal and generous — one strong piece rather than several small ones.
+لایه اول ساختار است: مبل، صندلی، میز. این لایه را کم و سخاوتمندانه نگه دارید — یک قطعه قوی به جای چند قطعه کوچک.
 
-The second layer is softness: cushions, a throw, a rug. This is where you can introduce colour, but keep it to two tones from the same family. A linen cushion set in oat and blush will do more than five mismatched pillows.
+لایه دوم نرمی است: کوسن، پتو، فرش. اینجا می‌توانید رنگ اضافه کنید، اما آن را به دو تن از یک خانواده محدود کنید. ست کوسن کتان در جوی و صورتی محو بیشتر از پنج بالش ناهماهنگ کار می‌کند.
 
-The third layer is life: books, a vase, a candle, the things you actually use. This layer should be allowed to change, because it is the layer that makes a room yours.
+لایه سوم زندگی است: کتاب، گلدان، شمع و چیزهایی که واقعاً استفاده می‌کنید. این لایه باید اجازه تغییر داشته باشد، چون همان لایه‌ای است که اتاق را مال شما می‌کند.
 
-If a room feels unfinished, it usually needs more of the second layer. If it feels busy, it has too much of the third.`,
+اگر اتاقی ناتمام حس می‌شود، معمولاً به لایه دوم بیشتری نیاز دارد. اگر شلوغ حس می‌شود، لایه سوم زیاد است.`,
   },
 ];
 
 const REVIEWS = {
   'cloud-chair': [
-    ['Mara L.', 5, 'Softer than expected and the lilac is exactly as photographed. It has become my reading chair.'],
-    ['Jonas R.', 4, 'Beautiful piece. Delivery took a little longer than estimated but the quality is excellent.'],
-    ['Priya S.', 5, 'The bouclé is dense and holds its shape. Guests always ask about it.'],
+    ['مریم ل.', 5, 'از آنچه فکر می‌کردم نرم‌تر است و رنگ یاسی دقیقاً مثل عکس است. حالا صندلی کتاب‌خوانی من شده.'],
+    ['یونس ر.', 4, 'قطعه زیبایی است. ارسال کمی بیشتر از زمان اعلام‌شده طول کشید اما کیفیت عالی است.'],
+    ['پریا س.', 5, 'بوکله متراکم است و فرمش را نگه می‌دارد. مهمان‌ها همیشه درباره‌اش می‌پرسند.'],
   ],
   'nordic-sofa': [
-    ['Elena M.', 5, 'Low, deep and very comfortable. Fits a small living room without dominating it.'],
-    ['Tom H.', 4, 'Linen creases a little, but that is part of the look. Very well built.'],
+    ['النا م.', 5, 'کوتاه، عمیق و بسیار راحت. در نشیمن کوچک جا می‌شود بدون اینکه فضا را اشغال کند.'],
+    ['توماس ه.', 4, 'کتان کمی چین می‌خورد، اما بخشی از ظاهر آن است. ساخت بسیار محکم است.'],
   ],
   'soft-pouf': [
-    ['Ana P.', 5, 'Perfect height as a footrest and sturdy enough to sit on.'],
-    ['Luca B.', 4, 'Colour is slightly deeper than the photos, still lovely.'],
+    ['آنا پ.', 5, 'ارتفاعش برای زیرپایی عالی است و آن‌قدر محکم که رویش بنشینی.'],
+    ['لوکا ب.', 4, 'رنگش کمی عمیق‌تر از عکس است، با این حال دوستش دارم.'],
   ],
   'aura-chair': [
-    ['Sofia K.', 5, 'Light, comfortable and the powder blue is beautiful against white walls.'],
-    ['Nadia F.', 5, 'Bought two for the dining table. They look far more expensive than they are.'],
+    ['سوفیا ک.', 5, 'سبک، راحت و آبی پودری‌اش کنار دیوارهای سفید بی‌نظیر است.'],
+    ['نادیا ف.', 5, 'دو عدد برای میز غذاخوری خریدم. گران‌تر از قیمتشان به نظر می‌رسند.'],
   ],
   'vela-lounge-chair': [
-    ['Chris D.', 5, 'The sage green is calm and the seat is very generous.'],
+    ['کریس د.', 5, 'سبز مریم‌گلی آرام است و نشیمنش بسیار جادار.'],
   ],
   'lumen-armchair': [
-    ['Ines V.', 5, 'Exactly the reading chair I wanted. The oak feet are lovely.'],
+    ['اینس و.', 5, 'دقیقاً همان صندلی کتاب‌خوانی که می‌خواستم. پایه‌های بلوطش زیباست.'],
   ],
   'orbit-side-table': [
-    ['Ravi N.', 4, 'Solid oak, beautiful grain. Slightly smaller than I imagined.'],
+    ['راوی ن.', 4, 'بلوط توپر با رگه‌های زیبا. کمی کوچک‌تر از آنچه تصور می‌کردم.'],
   ],
   'terra-vase': [
-    ['Claire O.', 5, 'The glaze has a subtle variation that makes it feel handmade.'],
+    ['کلر ا.', 5, 'لعابش تفاوت‌های ظریفی دارد که آن را دست‌ساز نشان می‌دهد.'],
   ],
 };
 
 export async function seedIfEmpty() {
-  const { rows } = await query('select count(*)::int as count from products');
-  if (rows[0].count > 0) return;
+  const { rows } = await query('select count(*) as count from products');
+  if (Number(rows[0].count) > 0) return;
 
   const adminHash = await hashPassword('AuraAdmin2026!');
   const demoHash = await hashPassword('demo1234');
 
   await query(
-    `insert into users (name, email, password_hash, role) values
-      ('AURA Studio', 'admin@aura.studio', $1, 'admin'),
-      ('Demo Customer', 'demo@aura.studio', $2, 'customer')
-     on conflict (email) do nothing`,
+    `insert ignore into users (name, email, password_hash, role) values
+      ('استودیو آورا', 'admin@aura.studio', ?, 'admin'),
+      ('مشتری نمونه', 'demo@aura.studio', ?, 'customer')`,
     [adminHash, demoHash]
   );
 
   const categoryIds = {};
   for (const category of CATEGORIES) {
-    const { rows: inserted } = await query(
+    await query(
       `insert into categories (slug, name, subtitle, image, accent, sort)
-       values ($1,$2,$3,$4,$5,$6) returning id`,
+       values (?,?,?,?,?,?)
+       on duplicate key update id = last_insert_id(id)`,
       [category.slug, category.name, category.subtitle, category.image, category.accent, category.sort]
     );
+    const { rows: inserted } = await query('select id from categories where slug = ?', [category.slug]);
     categoryIds[category.slug] = inserted[0].id;
   }
 
   for (const product of PRODUCTS) {
     await query(
-      `insert into products
+      `insert ignore into products
         (slug, name, category_id, price, compare_price, short_description, description, image, images,
          colors, stock, badge, is_new, is_bestseller, popularity, dimensions, materials, specs)
-       values ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10::jsonb,$11,$12,$13,$14,$15,$16,$17,$18::jsonb)`,
+       values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
       [
         product.slug,
         product.name,
@@ -519,17 +548,17 @@ export async function seedIfEmpty() {
 
   for (const post of POSTS) {
     await query(
-      `insert into posts (slug, title, category, excerpt, body, image, published_at)
-       values ($1,$2,$3,$4,$5,$6,$7)`,
+      `insert ignore into posts (slug, title, category, excerpt, body, image, published_at)
+       values (?,?,?,?,?,?,?)`,
       [post.slug, post.title, post.category, post.excerpt, post.body, post.image, post.publishedAt]
     );
   }
 
   for (const [slug, reviews] of Object.entries(REVIEWS)) {
-    const { rows: productRows } = await query('select id from products where slug = $1', [slug]);
+    const { rows: productRows } = await query('select id from products where slug = ?', [slug]);
     if (!productRows[0]) continue;
     for (const [author, rating, body] of reviews) {
-      await query('insert into reviews (product_id, author, rating, body) values ($1,$2,$3,$4)', [
+      await query('insert into reviews (product_id, author, rating, body) values (?,?,?,?)', [
         productRows[0].id,
         author,
         rating,
@@ -539,10 +568,9 @@ export async function seedIfEmpty() {
   }
 
   await query(
-    `insert into discount_codes (code, percent, description, active) values
-      ('AURA15', 15, 'Spring 2026 welcome offer', true),
-      ('WELCOME10', 10, 'First order for new clients', true)
-     on conflict (code) do nothing`
+    `insert ignore into discount_codes (code, percent, description, active) values
+      ('AURA15', 15, 'پیشنهاد خوش‌آمدگویی بهار ۱۴۰۵', 1),
+      ('WELCOME10', 10, 'اولین سفارش مشتریان تازه', 1)`
   );
 
   console.log('seeded AURA catalogue');

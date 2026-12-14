@@ -7,7 +7,7 @@ import { useToast } from '../../context/ToastContext.jsx';
 import { Icon } from '../../components/icons.jsx';
 
 export default function AdminProducts() {
-  useDocumentTitle('Products · Studio');
+  useDocumentTitle('محصولات · مدیریت');
   const toast = useToast();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -30,11 +30,11 @@ export default function AdminProducts() {
   );
 
   const remove = async (product) => {
-    if (!window.confirm(`Delete “${product.name}”? This cannot be undone.`)) return;
+    if (!window.confirm(`حذف «${product.name}»؟ این عمل قابل بازگشت نیست.`)) return;
     try {
       await api(`/admin/products/${product.id}`, { method: 'DELETE' });
       setProducts((current) => current.filter((item) => item.id !== product.id));
-      toast('Product deleted');
+      toast('محصول حذف شد');
     } catch (error) {
       toast(error.message);
     }
@@ -44,20 +44,20 @@ export default function AdminProducts() {
     <>
       <div className="admin-head">
         <div>
-          <h1>Products</h1>
-          <p>{products.length} pieces in the catalogue.</p>
+          <h1>محصولات</h1>
+          <p>{products.length} محصول در کاتالوگ.</p>
         </div>
         <div className="row-gap">
           <input
             className="input"
             style={{ minHeight: 40, width: 220 }}
-            placeholder="Search products"
+            placeholder="جستجوی محصولات"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            aria-label="Search products"
+            aria-label="جستجوی محصولات"
           />
           <Link to="/admin/products/new" className="btn btn--primary btn--sm">
-            <Icon.Plus /> New product
+            <Icon.Plus /> محصول جدید
           </Link>
         </div>
       </div>
@@ -67,26 +67,26 @@ export default function AdminProducts() {
           <table className="data">
             <thead>
               <tr>
-                <th>Product</th>
-                <th>Category</th>
-                <th>Price</th>
-                <th>Stock</th>
-                <th>Flags</th>
-                <th style={{ textAlign: 'right' }}>Actions</th>
+                <th>محصول</th>
+                <th>دسته‌بندی</th>
+                <th>قیمت</th>
+                <th>موجودی</th>
+                <th>نشانه‌ها</th>
+                <th style={{ textAlign: 'right' }}>عملیات</th>
               </tr>
             </thead>
             <tbody>
               {loading && (
                 <tr>
                   <td colSpan={6} className="small muted">
-                    Loading…
+                    در حال بارگذاری…
                   </td>
                 </tr>
               )}
               {!loading && filtered.length === 0 && (
                 <tr>
                   <td colSpan={6} className="small muted">
-                    No products match that search.
+                    محصولی با این جستجو پیدا نشد.
                   </td>
                 </tr>
               )}
@@ -110,22 +110,22 @@ export default function AdminProducts() {
                     {product.stock > 0 ? (
                       product.stock
                     ) : (
-                      <span className="status-pill status-pill--cancelled">Sold out</span>
+                      <span className="status-pill status-pill--cancelled">ناموجود</span>
                     )}
                   </td>
                   <td>
                     <div className="row-gap" style={{ gap: 6 }}>
-                      {product.isBestseller && <span className="badge badge--sage">Bestseller</span>}
-                      {product.isNew && <span className="badge badge--pink">New</span>}
+                      {product.isBestseller && <span className="badge badge--sage">پرفروش</span>}
+                      {product.isNew && <span className="badge badge--pink">جدید</span>}
                     </div>
                   </td>
                   <td>
                     <div className="table-actions">
                       <Link to={`/admin/products/${product.id}`} className="mini-btn">
-                        Edit
+                        ویرایش
                       </Link>
                       <button type="button" className="mini-btn mini-btn--danger" onClick={() => remove(product)}>
-                        Delete
+                        حذف
                       </button>
                     </div>
                   </td>

@@ -3,23 +3,23 @@ import { useDocumentTitle } from '../lib/useDocumentTitle.js';
 import { Icon } from '../components/icons.jsx';
 
 export default function NotFound() {
-  useDocumentTitle('Page not found');
+  useDocumentTitle('صفحه پیدا نشد');
 
   return (
     <div className="container">
       <div className="not-found">
         <span className="display">404</span>
-        <span className="eyebrow">Page not found</span>
-        <h1 className="h2">This room does not exist</h1>
+        <span className="eyebrow">صفحه پیدا نشد</span>
+        <h1 className="h2">این اتاق وجود ندارد</h1>
         <p className="lede" style={{ maxWidth: '42ch' }}>
-          The page you were looking for may have moved. The collection is only a click away.
+          صفحه‌ای که دنبالش بودید شاید جابه‌جا شده باشد. مجموعه فقط یک کلیک دورتر است.
         </p>
         <div className="row-gap" style={{ justifyContent: 'center' }}>
           <Link to="/" className="btn btn--primary">
-            Back home
+            بازگشت به خانه
           </Link>
           <Link to="/shop" className="btn btn--ghost">
-            Shop the collection <Icon.ArrowRight />
+            مشاهده مجموعه <Icon.ArrowRight />
           </Link>
         </div>
       </div>
