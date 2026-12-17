@@ -14,7 +14,6 @@ import { CHAPTERS } from './lib/nav';
 import './App.css';
 
 export default function App() {
-  const [soundOn, setSoundOn] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const activeChapter = useActiveChapter(CHAPTERS);
 
@@ -33,8 +32,6 @@ export default function App() {
     });
   }, []);
 
-  const toggleSound = useCallback(() => setSoundOn((value) => !value), []);
-
   return (
     <>
       <a
@@ -49,25 +46,17 @@ export default function App() {
       </a>
 
       <Header
-        soundOn={soundOn}
-        onToggleSound={toggleSound}
         menuOpen={menuOpen}
         onOpenMenu={() => setMenuOpen((open) => !open)}
         onNavigate={navigate}
       />
 
-      <MenuOverlay
-        open={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        onNavigate={navigate}
-        soundOn={soundOn}
-        onToggleSound={toggleSound}
-      />
+      <MenuOverlay open={menuOpen} onClose={() => setMenuOpen(false)} onNavigate={navigate} />
 
       <SectionRail active={activeChapter} onNavigate={navigate} />
 
       <main>
-        <HeroSection soundOn={soundOn} activeChapter={activeChapter} onNavigate={navigate} />
+        <HeroSection />
         <ScrollExperience onNavigate={navigate} />
         <SpecificationsSection />
         <GallerySection />

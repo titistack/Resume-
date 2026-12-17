@@ -3,7 +3,7 @@ import { NAV_LINKS } from '../lib/nav';
 import useActiveChapter from '../hooks/useActiveChapter';
 import './Header.css';
 
-export default function Header({ soundOn, onToggleSound, menuOpen, onOpenMenu, onNavigate }) {
+export default function Header({ menuOpen, onOpenMenu, onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
   const barRef = useRef(null);
   const navSections = useMemo(() => NAV_LINKS.map((link) => ({ id: link.target, target: link.target })), []);
@@ -71,22 +71,6 @@ export default function Header({ soundOn, onToggleSound, menuOpen, onOpenMenu, o
         </nav>
 
         <div className="header__actions">
-          <button
-            type="button"
-            className={`sound${soundOn ? ' is-on' : ''}`}
-            aria-pressed={soundOn}
-            aria-label={soundOn ? 'قطع صدا' : 'روشن کردن صدا'}
-            onClick={onToggleSound}
-          >
-            <span className="sound__bars" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className="sound__label">صدا {soundOn ? 'روشن' : 'خاموش'}</span>
-          </button>
-
           <button
             type="button"
             className={`burger${menuOpen ? ' is-open' : ''}`}

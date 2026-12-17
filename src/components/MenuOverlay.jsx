@@ -3,7 +3,7 @@ import { NAV_LINKS } from '../lib/nav';
 import { Close } from './icons';
 import './MenuOverlay.css';
 
-export default function MenuOverlay({ open, onClose, onNavigate, soundOn, onToggleSound }) {
+export default function MenuOverlay({ open, onClose, onNavigate }) {
   useEffect(() => {
     if (!open) return;
     const onKey = (event) => {
@@ -54,9 +54,6 @@ export default function MenuOverlay({ open, onClose, onNavigate, soundOn, onTogg
 
         <div className="menu__foot">
           <p>تجربهٔ قدرت.</p>
-          <button type="button" className="menu__sound" onClick={onToggleSound} aria-pressed={soundOn}>
-            صدا {soundOn ? 'روشن' : 'خاموش'}
-          </button>
         </div>
       </div>
     </div>

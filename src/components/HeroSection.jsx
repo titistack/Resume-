@@ -1,136 +1,119 @@
 import { useEffect, useRef } from 'react';
-import { CHAPTERS } from '../lib/nav';
-import { ArrowRight } from './icons';
+import { createVideoScrubber } from '../lib/videoScrubber';
+import useReducedMotion from '../hooks/useReducedMotion';
 import './HeroSection.css';
 
-export default function HeroSection({ soundOn, activeChapter, onNavigate }) {
+const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+/**
+ * The hero is the uploaded film, nothing else: the section is taller than the
+ * screen and the stage stays pinned while scroll progress seeks the footage,
+ * so scrolling moves the shot instead of a text block.
+ */
+export default function HeroSection() {
+  const sectionRef = useRef(null);
   const videoRef = useRef(null);
-  const contentRef = useRef(null);
-  const bottomRef = useRef(null);
+  const barRef = useRef(null);
+  const reducedMotion = useReducedMotion();
 
-  const activeIndex = Math.max(
-    CHAPTERS.findIndex((chapter) => chapter.id === activeChapter) + 1,
-    1,
-  );
-
-  // Sound follows the header toggle; the video is muted for autoplay otherwise.
   useEffect(() => {
+    const section = sectionRef.current;
     const video = videoRef.current;
-    if (!video) return;
-    video.muted = !soundOn;
-    if (soundOn) video.play().catch(() => {});
-  }, [soundOn]);
+    if (!section || !video) return;
 
-  // Pause the ambient loop while the hero is off screen.
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
+    video.pause();
+
+    // Reduced motion: hold the opening frame, no scroll scrubbing.
+    if (reducedMotion) return;
+
+    const scrubber = createVideoScrubber(video);
+    let raf = 0;
+    let visible = true;
+    let last = -1;
+
+    const tick = () => {
+      raf = 0;
+      if (!visible) return;
+
+      const distance = section.offsetHeight - window.innerHeight;
+      const progress = distance > 0 ? clamp(-section.getBoundingClientRect().top / distance, 0, 1) : 0;
+
+      // Offer the latest progress every frame: a seek that lands while the
+      // scroll is still moving is picked up on the next frame, not dropped.
+      scrubber.setTarget(progress);
+      scrubber.update();
+
+      if (progress !== last) {
+        last = progress;
+        if (barRef.current) barRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
+      }
+
+      raf = requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
+        visible = entry.isIntersecting;
+        if (visible) start();
+        else if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
         }
       },
-      { threshold: 0.05 },
+      { rootMargin: '10% 0px 10% 0px' },
     );
-    io.observe(video);
-    return () => io.disconnect();
-  }, []);
 
-  // The footage itself never moves or scales — only the copy recedes.
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let raf = 0;
+    io.observe(section);
+    start();
 
-    const update = () => {
-      raf = 0;
-      const y = window.scrollY;
-      const vh = window.innerHeight;
-      if (y > vh * 1.2) return;
-      if (contentRef.current) {
-        const fade = Math.max(0, 1 - y / (vh * 0.62));
-        contentRef.current.style.opacity = fade.toFixed(3);
-        contentRef.current.style.transform = `translate3d(0, ${(-y * 0.05).toFixed(1)}px, 0)`;
-      }
-      if (bottomRef.current) bottomRef.current.style.opacity = Math.max(0, 1 - y / (vh * 0.35)).toFixed(3);
-    };
-
-    const request = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-
-    window.addEventListener('scroll', request, { passive: true });
     return () => {
+      io.disconnect();
       if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', request);
+      scrubber.destroy();
     };
-  }, []);
+  }, [reducedMotion]);
 
   return (
-    <section id="home" className="hero" aria-label="REDLINE — فراتر از محدودیت">
-      <div className="hero__media">
-        <div className="hero__footage">
-          <video
-            ref={videoRef}
-            className="hero__video"
-            src="/media/hero.mp4"
-            poster="/media/hero-poster.jpg"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            tabIndex={-1}
-            aria-hidden="true"
-          />
-        </div>
+    <section
+      id="home"
+      ref={sectionRef}
+      className={`hero${reducedMotion ? ' hero--static' : ''}`}
+      aria-label="REDLINE — فیلم"
+    >
+      <h1 className="sr-only">REDLINE — فراتر از محدودیت</h1>
+
+      <div className="hero__stage">
+        <video
+          ref={videoRef}
+          className="hero__video"
+          src="/media/hero.mp4"
+          poster="/media/hero-poster.jpg"
+          muted
+          playsInline
+          preload="auto"
+          disablePictureInPicture
+          tabIndex={-1}
+          aria-hidden="true"
+        />
+
         <div className="hero__scrim" aria-hidden="true" />
-      </div>
 
-      <div className="hero__content shell" ref={contentRef}>
-        <p className="hero__eyebrow">
-          <span className="hero__eyebrow-dot" aria-hidden="true" />
-          تجربهٔ قدرت
-        </p>
+        <div className="hero__rail">
+          <p className="hero__hint">
+            <span className="hero__hint-line" aria-hidden="true">
+              <i />
+            </span>
+            <span>برای حرکت فیلم اسکرول کنید</span>
+          </p>
 
-        <h1 className="hero__title">
-          <span className="hero__line">فراتر از</span>
-          <span className="hero__line hero__line--offset">
-            <em>محدودیت</em>
-          </span>
-        </h1>
-
-        <p className="hero__sub">قدرت، طراحی و مهندسی؛ در اوج هیجان.</p>
-
-        <div className="hero__actions">
-          <button type="button" className="btn btn--primary" onClick={() => onNavigate('experience')}>
-            کشف تجربه REDLINE
-            <ArrowRight />
-          </button>
-        </div>
-      </div>
-
-      <div className="hero__bottom shell" ref={bottomRef}>
-        <button type="button" className="hero__scroll" onClick={() => onNavigate('experience')}>
-          <span className="hero__scroll-line" aria-hidden="true">
-            <i />
-          </span>
-          <span>برای کاوش اسکرول کنید</span>
-        </button>
-
-        <div className="hero__progress" aria-hidden="true">
-          <span className="hero__count" dir="ltr">
-            <b>{String(activeIndex).padStart(2, '0')}</b>
-            <span>/ {String(CHAPTERS.length).padStart(2, '0')}</span>
-          </span>
-          <span className="hero__bar">
-            <i style={{ transform: `scaleX(${activeIndex / CHAPTERS.length})` }} />
+          <span className="hero__bar" aria-hidden="true">
+            <i ref={barRef} />
           </span>
         </div>
-
-        <p className="hero__stamp">Redline — MMXXVI</p>
       </div>
     </section>
   );
