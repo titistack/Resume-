@@ -1,3 +1,4 @@
+import { forwardRef } from 'react';
 import { cn } from '../../lib/cn';
 
 export function Field({ label, error, hint, required, htmlFor, children, className }) {
@@ -19,10 +20,10 @@ export function Field({ label, error, hint, required, htmlFor, children, classNa
   );
 }
 
-export function Input({ className, invalid, ...props }) {
-  return <input className={cn('field', invalid && 'border-danger', className)} {...props} />;
-}
+export const Input = forwardRef(function Input({ className, invalid, ...props }, ref) {
+  return <input ref={ref} className={cn('field', invalid && 'border-danger', className)} {...props} />;
+});
 
-export function Textarea({ className, invalid, ...props }) {
-  return <textarea className={cn('field field-area', invalid && 'border-danger', className)} {...props} />;
-}
+export const Textarea = forwardRef(function Textarea({ className, invalid, ...props }, ref) {
+  return <textarea ref={ref} className={cn('field field-area', invalid && 'border-danger', className)} {...props} />;
+});
