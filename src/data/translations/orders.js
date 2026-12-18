@@ -1,0 +1,36 @@
+import { b } from '../../lib/bilingual';
+
+export default {
+  title: b('سفارش‌ها', 'Orders'),
+  description: b(
+    'سفارش‌های ثبت‌شده را دنبال کنید، وضعیت پرداخت و تحویل را به‌روز نگه دارید و هر لحظه خروجی CSV بگیرید.',
+    'Track every recorded order, keep payment and fulfilment status up to date, and export the filtered list to CSV at any time.'
+  ),
+  statTotal: b('کل سفارش‌ها', 'Total orders'),
+  statTotalComparison: b('{count} سفارش پرداخت‌شده', '{count} paid orders'),
+  statRevenue: b('درآمد پرداخت‌شده', 'Paid revenue'),
+  statRevenueComparison: b('مجموع سفارش‌های تسویه‌شده', 'From settled orders'),
+  statPending: b('پرداخت‌های در انتظار', 'Pending payments'),
+  statPendingComparison: b('نیازمند پیگیری و تسویه', 'Awaiting settlement'),
+  statAverage: b('میانگین ارزش سفارش', 'Average order value'),
+  statAverageComparison: b('از {count} سفارش ثبت‌شده', 'across {count} orders'),
+  tableTitle: b('فهرست سفارش‌ها', 'All orders'),
+  tableDescription: b('با جستجو و فیلتر، همه سفارش‌های ثبت‌شده را مرور کنید', 'Browse every recorded order with search and filters'),
+  orderId: b('شناسه سفارش', 'Order ID'),
+  filterPayment: b('وضعیت پرداخت', 'Payment status'),
+  filterOrderStatus: b('وضعیت سفارش', 'Order status'),
+  columnCustomer: b('مشتری', 'Customer'),
+  columnProduct: b('محصول / خدمات', 'Product / Service'),
+  columnPayment: b('پرداخت', 'Payment'),
+  columnOrderStatus: b('وضعیت سفارش', 'Order status'),
+  detailsTitle: b('جزئیات سفارش', 'Order details'),
+  detailsDescription: b('اطلاعات سفارش، مشتری و به‌روزرسانی وضعیت‌ها', 'Order information, customer and status updates'),
+  contactDetails: b('اطلاعات مشتری', 'Customer information'),
+  orderItems: b('اقلام سفارش', 'Order items'),
+  quantity: b('تعداد', 'Quantity'),
+  unitPrice: b('قیمت واحد', 'Unit price'),
+  orderTotal: b('مبلغ کل سفارش', 'Order total'),
+  paymentUpdated: b('وضعیت پرداخت سفارش {id} به‌روزرسانی شد', 'Payment status for order {id} was updated'),
+  orderStatusUpdated: b('وضعیت سفارش {id} به‌روزرسانی شد', 'Order status for {id} was updated'),
+  exported: b('فهرست سفارش‌های فیلترشده به‌صورت CSV دانلود شد', 'The filtered order list was downloaded as CSV'),
+};

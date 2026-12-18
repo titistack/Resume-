@@ -1,0 +1,38 @@
+import { b } from '../../lib/bilingual';
+
+export default {
+  title: b('مشتریان', 'Customers'),
+  description: b(
+    'مشتریان خود را مدیریت کنید، اطلاعات را به‌روز نگه دارید و سابقه خرید هر نفر را ببینید.',
+    'Manage your customers, keep details up to date and follow each person’s purchase history.'
+  ),
+  addCustomer: b('افزودن مشتری', 'Add customer'),
+  kpiTotal: b('کل مشتریان', 'Total customers'),
+  kpiActive: b('مشتریان فعال', 'Active customers'),
+  kpiNew: b('مشتریان جدید', 'New customers'),
+  kpiLifetime: b('ارزش کل مشتریان', 'Lifetime value'),
+  shareOfTotal: b('از کل مشتریان', 'of all customers'),
+  last30Days: b('در ۳۰ روز گذشته', 'in the last 30 days'),
+  avgPerCustomer: b('میانگین به‌ازای هر مشتری', 'average per customer'),
+  cardTitle: b('فهرست مشتریان', 'Customer list'),
+  cardDesc: b('جستجو، فیلتر و مدیریت مشتریان', 'Search, filter and manage customers'),
+  city: b('شهر', 'City'),
+  orders: b('سفارش‌ها', 'Orders'),
+  spent: b('مجموع خرید', 'Total spent'),
+  formAddTitle: b('افزودن مشتری', 'Add customer'),
+  formAddDesc: b('مشتری جدیدی به پایگاه مشتریان اضافه کنید.', 'Add a new customer to your customer base.'),
+  formEditTitle: b('ویرایش مشتری', 'Edit customer'),
+  formEditDesc: b('اطلاعات این مشتری را به‌روزرسانی کنید.', 'Update this customer’s information.'),
+  formName: b('نام و نام خانوادگی', 'Full name'),
+  namePlaceholder: b('مثلاً سارا محمدی', 'e.g. Sara Mohammadi'),
+  emailPlaceholder: b('name@example.com', 'name@example.com'),
+  phonePlaceholder: b('+98 912 345 6789', '+98 912 345 6789'),
+  cityPlaceholder: b('مثلاً تهران', 'e.g. Tehran'),
+  detailsTitle: b('پروفایل مشتری', 'Customer profile'),
+  detailsDesc: b('اطلاعات، آمار خرید و سفارش‌های اخیر مشتری', 'Customer details, purchase stats and recent orders'),
+  recentOrders: b('سفارش‌های اخیر', 'Recent orders'),
+  noOrders: b('این مشتری هنوز سفارشی ثبت نکرده است.', 'This customer has no orders yet.'),
+  toastCreatedDesc: b('مشتری {name} با موفقیت اضافه شد.', 'Customer {name} was added.'),
+  toastUpdatedDesc: b('اطلاعات {name} به‌روزرسانی شد.', '{name} was updated.'),
+  toastDeletedDesc: b('مشتری {name} حذف شد.', 'Customer {name} was deleted.'),
+};

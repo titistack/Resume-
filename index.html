@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-accent="blue">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B0D14" />
+    <meta
+      name="description"
+      content="ORBIT — a premium, bilingual admin dashboard for modern businesses."
+    />
+    <title>ORBIT — Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Apply saved preferences before first paint to avoid a theme/language flash.
+      try {
+        var root = document.documentElement;
+        var theme = localStorage.getItem('orbit.theme');
+        var lang = localStorage.getItem('orbit.lang');
+        var accent = localStorage.getItem('orbit.accent');
+        if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+        if (lang === 'fa' || lang === 'en') {
+          root.lang = lang;
+          root.dir = lang === 'fa' ? 'rtl' : 'ltr';
+        }
+        if (accent) root.dataset.accent = accent;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

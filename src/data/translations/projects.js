@@ -1,0 +1,38 @@
+import { b } from '../../lib/bilingual';
+
+export default {
+  title: b('پروژه‌ها', 'Projects'),
+  subtitle: b(
+    'پروژه‌های در جریان، تیم هر پروژه و میزان پیشرفت را در یک نگاه دنبال کنید.',
+    'Track ongoing projects, their teams and progress at a glance.'
+  ),
+  addProject: b('افزودن پروژه', 'Add project'),
+  statTotal: b('کل پروژه‌ها', 'Total projects'),
+  statInProgress: b('در حال انجام', 'In progress'),
+  statCompleted: b('تکمیل‌شده', 'Completed'),
+  statAvgProgress: b('میانگین پیشرفت', 'Average progress'),
+  cardsView: b('کارت', 'Cards'),
+  tableView: b('جدول', 'Table'),
+  allProjects: b('فهرست پروژه‌ها', 'All projects'),
+  allProjectsDesc: b('پروژه‌های گردش کار شما', 'Projects in your workspace'),
+  projectColumn: b('پروژه', 'Project'),
+  progress: b('پیشرفت', 'Progress'),
+  team: b('تیم', 'Team'),
+  deadline: b('مهلت', 'Deadline'),
+  startDate: b('تاریخ شروع', 'Start date'),
+  members: b('اعضای پروژه', 'Project members'),
+  selectMembers: b('برای اختصاص، اعضا را انتخاب کنید', 'Select members to assign'),
+  noMembers: b('عضوی اختصاص نیافته است', 'No members assigned yet'),
+  createTitle: b('پروژه جدید', 'New project'),
+  createDescription: b('اطلاعات پروژه جدید را وارد کنید.', 'Enter the details of your new project.'),
+  editTitle: b('ویرایش پروژه', 'Edit project'),
+  editDescription: b('اطلاعات پروژه را به‌روزرسانی کنید.', 'Update the details of this project.'),
+  projectName: b('نام پروژه', 'Project name'),
+  projectNamePlaceholder: b('مثلاً بازطراحی فروشگاه آنلاین', 'e.g. E-commerce redesign'),
+  descriptionPlaceholder: b('هدف و شرح کوتاه پروژه…', 'A short summary of the goal and scope…'),
+  createdToast: b('پروژه جدید با موفقیت ایجاد شد.', 'The new project was created successfully.'),
+  updatedToast: b('پروژه با موفقیت به‌روزرسانی شد.', 'The project was updated successfully.'),
+  deletedToast: b('پروژه با موفقیت حذف شد.', 'The project was deleted successfully.'),
+  emptyTitle: b('پروژه‌ای یافت نشد', 'No projects found'),
+  emptyDescription: b('جستجو را تغییر دهید یا پروژه جدیدی بسازید.', 'Adjust your filters or create a new project.'),
+};

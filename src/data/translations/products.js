@@ -1,0 +1,38 @@
+import { b } from '../../lib/bilingual';
+
+export default {
+  title: b('محصولات و خدمات', 'Products & Services'),
+  description: b(
+    'کاتالوگ محصولات و خدمات خود را مدیریت کنید؛ قیمت، موجودی و وضعیت هر آیتم را کنترل کنید.',
+    'Manage your catalogue — control pricing, stock and the status of every item.'
+  ),
+  addProduct: b('افزودن محصول', 'Add product'),
+  kpiTotal: b('کل آیتم‌ها', 'Total items'),
+  kpiActive: b('آیتم‌های فعال', 'Active items'),
+  kpiLowStock: b('کم‌موجود و ناموجود', 'Low or out of stock'),
+  kpiSold: b('مجموع فروش', 'Units sold'),
+  inCatalog: b('در کاتالوگ شما', 'in your catalogue'),
+  shareOfTotal: b('از کل آیتم‌ها', 'of all items'),
+  lowStockHint: b('محصولات با موجودی ۱۰ یا کمتر', 'Products with 10 or fewer in stock'),
+  soldHint: b('در کل دوره فعالیت', 'all time'),
+  cardTitle: b('کاتالوگ', 'Catalogue'),
+  cardDesc: b('مدیریت محصولات و خدمات', 'Manage your products and services'),
+  viewGrid: b('کارتی', 'Grid'),
+  viewTable: b('جدول', 'Table'),
+  item: b('محصول / خدمات', 'Product / Service'),
+  typeProduct: b('محصول', 'Product'),
+  typeService: b('خدمات', 'Service'),
+  sold: b('فروش', 'Sold'),
+  formAddTitle: b('افزودن محصول', 'Add product'),
+  formAddDesc: b('آیتم جدیدی به کاتالوگ اضافه کنید.', 'Add a new item to your catalogue.'),
+  formEditTitle: b('ویرایش آیتم', 'Edit item'),
+  formEditDesc: b('اطلاعات این آیتم را به‌روزرسانی کنید.', 'Update this item’s information.'),
+  namePlaceholder: b('مثلاً هدفون بی‌سیم استودیو', 'e.g. Studio Wireless Headphones'),
+  pricePlaceholder: b('مثلاً ۲۴۹', 'e.g. 249'),
+  stockPlaceholder: b('مثلاً ۴۲', 'e.g. 42'),
+  descriptionPlaceholder: b('توضیح کوتاه درباره این آیتم…', 'A short description of this item…'),
+  stockInvalid: b('موجودی نمی‌تواند منفی باشد', 'Stock cannot be negative'),
+  toastCreatedDesc: b('«{name}» به کاتالوگ اضافه شد.', '“{name}” was added to your catalogue.'),
+  toastUpdatedDesc: b('«{name}» به‌روزرسانی شد.', '“{name}” was updated.'),
+  toastDeletedDesc: b('«{name}» از کاتالوگ حذف شد.', '“{name}” was removed from your catalogue.'),
+};
