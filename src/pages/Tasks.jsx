@@ -163,7 +163,7 @@ export default function Tasks() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <PageHeader
         title={t('tasks.title')}
         description={t('tasks.subtitle')}
@@ -174,7 +174,7 @@ export default function Tasks() {
         }
       />
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           title={t('tasks.statTotal')}
           value={formatNumber(totalTasks)}
@@ -269,7 +269,7 @@ export default function Tasks() {
         <div className="grid gap-4 lg:grid-cols-3">
           {['todo', 'in_progress', 'done'].map((status) => (
             <div key={status} className="rounded-2xl border border-line bg-surface/50 p-3">
-              <div className="h-56 animate-pulse rounded-xl bg-elevated" />
+              <div className="h-56 animate-pulse rounded-xl bg-bg" />
             </div>
           ))}
         </div>

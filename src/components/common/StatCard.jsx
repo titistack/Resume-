@@ -16,27 +16,27 @@ export default function StatCard({ title, value, delta, comparison, icon: Icon, 
   const positive = Number(delta) >= 0;
 
   return (
-    <div className="card p-5">
+    <div className="card flex h-full flex-col p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-[13px] text-ink-2">{title}</p>
-          <p className="mt-2 text-[26px] font-semibold leading-none tracking-tight text-ink tnum">
-            {loading ? <span className="inline-block h-6 w-24 animate-pulse rounded-md bg-elevated" /> : value}
+          <p className="truncate text-[13px] font-medium text-ink-2">{title}</p>
+          <p className="mt-3 text-[27px] font-bold leading-none tracking-tight text-ink tnum">
+            {loading ? <span className="inline-block h-7 w-24 animate-pulse rounded-md bg-bg" /> : value}
           </p>
         </div>
         {Icon ? (
-          <span className={cn('inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl', `tint-${accent}`)}>
-            <Icon size={18} strokeWidth={1.9} />
+          <span className={cn('inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px]', `tint-${accent}`)}>
+            <Icon size={19} strokeWidth={1.9} />
           </span>
         ) : null}
       </div>
 
-      <div className="mt-4 flex items-end justify-between gap-3">
-        <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-[11px]">
+      <div className="mt-auto flex items-end justify-between gap-3 pt-4">
+        <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-[11.5px]">
           {delta !== undefined && delta !== null ? (
             <span
               className={cn(
-                'inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 font-semibold tnum',
+                'inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 font-semibold tnum',
                 positive ? 'tint-success' : 'tint-danger'
               )}
             >

@@ -17,7 +17,7 @@ export default function ProfileMenu() {
       trigger={
         <button
           type="button"
-          className="flex h-9 items-center gap-2 rounded-xl p-0.5 pe-1 transition-colors hover:bg-elevated"
+          className="flex h-9 items-center gap-2 rounded-xl p-0.5 pe-1 transition-colors hover:bg-bg"
           aria-label={t('common.profile')}
         >
           <Avatar name={loc(profile.name)} tone={profile.tone} size="sm" />

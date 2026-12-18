@@ -56,7 +56,7 @@ export default function KanbanBoard({ tasks, onEdit, onDelete, onMove }) {
             <header className="flex items-center gap-2 px-1 pb-3">
               <span className={cn('h-2 w-2 shrink-0 rounded-full', column.dot)} />
               <h3 className="text-[13px] font-semibold tracking-tight text-ink">{t(`status.${column.status}`)}</h3>
-              <span className="ms-auto rounded-full bg-elevated px-2 py-0.5 text-[11px] font-semibold text-ink-2 tnum">
+              <span className="ms-auto rounded-full bg-bg px-2 py-0.5 text-[11px] font-semibold text-ink-2 tnum">
                 {formatNumber(columnTasks.length)}
               </span>
             </header>

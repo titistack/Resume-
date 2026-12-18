@@ -3,9 +3,41 @@
 @tailwind utilities;
 
 /* ---------------------------------------------------------------- *
- * ORBIT design tokens
+ * ORBIT design tokens — light is the default surface, dark is a
+ * first-class alternative. Every component reads these variables.
  * ---------------------------------------------------------------- */
-:root,
+:root {
+  /* Light (default) */
+  --bg: #f4f6fa;
+  --bg-2: #ffffff;
+  --card: #ffffff;
+  --elevated: #ffffff;
+  --border: #e8eaf0;
+  --border-strong: #dbe0ea;
+  --text: #171b2a;
+  --text-2: #5a6172;
+  --muted: #8a91a3;
+  --blue: #74b9ff;
+  --purple: #a29bfe;
+  --pink: #fd79a8;
+  --success: #159b78;
+  --warning: #c28a25;
+  --danger: #dd5178;
+  --accent: #4c86e0;
+  --accent-2: #8b7cf6;
+  --shadow-card: 0 1px 2px rgba(23, 27, 42, 0.04), 0 12px 32px -26px rgba(23, 27, 42, 0.4);
+  --shadow-pop: 0 18px 44px -24px rgba(23, 27, 42, 0.26), 0 2px 6px rgba(23, 27, 42, 0.05);
+  --grid-line: rgba(232, 234, 240, 0.9);
+  --scrollbar: #d7dbe8;
+  --input-bg: #f4f6fa;
+  --row-hover: rgba(23, 27, 42, 0.028);
+  --nav-active-bg: color-mix(in srgb, var(--success) 11%, transparent);
+  --nav-active-ink: #12805f;
+  --nav-active-bar: #159b78;
+  --header-bg: rgba(255, 255, 255, 0.88);
+  color-scheme: light;
+}
+
 [data-theme='dark'] {
   --bg: #0b0d14;
   --bg-2: #101320;
@@ -25,69 +57,52 @@
   --accent: #74b9ff;
   --accent-2: #a29bfe;
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 40px -30px rgba(0, 0, 0, 0.9);
+  --shadow-pop: 0 28px 60px -24px rgba(0, 0, 0, 0.65);
   --grid-line: rgba(36, 41, 56, 0.7);
   --scrollbar: #262b3c;
   --input-bg: #0b0d14;
+  --row-hover: color-mix(in srgb, var(--elevated) 60%, transparent);
+  --nav-active-bg: color-mix(in srgb, var(--accent) 14%, transparent);
+  --nav-active-ink: var(--accent);
+  --nav-active-bar: var(--accent);
+  --header-bg: color-mix(in srgb, var(--bg) 88%, transparent);
   color-scheme: dark;
 }
 
-[data-theme='light'] {
-  --bg: #f4f5fa;
-  --bg-2: #ffffff;
-  --card: #ffffff;
-  --elevated: #ffffff;
-  --border: #e6e8f1;
-  --border-strong: #d5d9e8;
-  --text: #141726;
-  --text-2: #4d5372;
-  --muted: #868ca6;
-  --blue: #3d8bff;
-  --purple: #7c6cf6;
-  --pink: #ef5b93;
-  --success: #12996b;
-  --warning: #b98112;
-  --danger: #e2497b;
-  --accent: #3d8bff;
-  --accent-2: #7c6cf6;
-  --shadow-card: 0 1px 2px rgba(20, 23, 38, 0.04), 0 18px 40px -32px rgba(20, 23, 38, 0.35);
-  --grid-line: rgba(230, 232, 241, 0.9);
-  --scrollbar: #d7dbe8;
-  --input-bg: #f7f8fc;
-  color-scheme: light;
+/* Accent presets — light (default surface) */
+:root[data-accent='blue'] {
+  --accent: #4c86e0;
+  --accent-2: #8b7cf6;
+}
+:root[data-accent='purple'] {
+  --accent: #7c6cf6;
+  --accent-2: #e8699b;
+}
+:root[data-accent='pink'] {
+  --accent: #e0568c;
+  --accent-2: #8b7cf6;
+}
+:root[data-accent='mint'] {
+  --accent: #12996b;
+  --accent-2: #4c86e0;
 }
 
-/* Accent presets (Appearance settings) */
-[data-accent='blue'] {
+/* Accent presets — dark surface */
+[data-theme='dark'][data-accent='blue'] {
   --accent: #74b9ff;
   --accent-2: #a29bfe;
 }
-[data-accent='purple'] {
+[data-theme='dark'][data-accent='purple'] {
   --accent: #a29bfe;
   --accent-2: #fd79a8;
 }
-[data-accent='pink'] {
+[data-theme='dark'][data-accent='pink'] {
   --accent: #fd79a8;
   --accent-2: #a29bfe;
 }
-[data-accent='mint'] {
+[data-theme='dark'][data-accent='mint'] {
   --accent: #5fd3a6;
   --accent-2: #74b9ff;
-}
-[data-theme='light'][data-accent='blue'] {
-  --accent: #3d8bff;
-  --accent-2: #7c6cf6;
-}
-[data-theme='light'][data-accent='purple'] {
-  --accent: #7c6cf6;
-  --accent-2: #ef5b93;
-}
-[data-theme='light'][data-accent='pink'] {
-  --accent: #ef5b93;
-  --accent-2: #7c6cf6;
-}
-[data-theme='light'][data-accent='mint'] {
-  --accent: #12996b;
-  --accent-2: #3d8bff;
 }
 
 @layer base {
@@ -125,23 +140,24 @@
     min-height: 100vh;
   }
 
+  /* Very soft ambient light — no heavy glow. */
   body::before {
     content: '';
     position: fixed;
     inset: 0;
     z-index: 0;
     pointer-events: none;
+    background: none;
+  }
+
+  [data-theme='dark'] body::before {
     background:
       radial-gradient(900px 480px at 12% -8%, color-mix(in srgb, var(--blue) 9%, transparent), transparent 70%),
       radial-gradient(760px 420px at 100% 0%, color-mix(in srgb, var(--purple) 7%, transparent), transparent 70%);
   }
 
-  [data-theme='light'] body::before {
-    opacity: 0.6;
-  }
-
   ::selection {
-    background: color-mix(in srgb, var(--accent) 30%, transparent);
+    background: color-mix(in srgb, var(--accent) 24%, transparent);
   }
 
   :focus-visible {
@@ -180,11 +196,12 @@
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-line bg-card shadow-card;
+    @apply rounded-[18px] border border-line bg-card shadow-card;
   }
 
+  /* Brand gradient is reserved for the primary action and brand marks. */
   .brand-gradient {
-    background-image: linear-gradient(120deg, var(--accent) 0%, var(--accent-2) 55%, var(--pink) 100%);
+    background-image: linear-gradient(120deg, var(--blue) 0%, var(--purple) 52%, var(--pink) 100%);
   }
 
   .brand-text {
@@ -201,7 +218,7 @@
   .th-label {
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--muted);
   }
@@ -209,67 +226,70 @@
     letter-spacing: 0;
     text-transform: none;
     font-size: 12px;
+    font-weight: 500;
   }
 
   .field {
-    @apply h-10 w-full rounded-xl border border-line bg-bg px-3 text-sm text-ink transition-colors placeholder:text-muted;
+    @apply h-11 w-full rounded-[14px] border border-line px-3.5 text-sm text-ink transition-colors placeholder:text-muted;
+    background: var(--input-bg);
   }
   .field:focus {
     outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+    background: var(--card);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
   }
   .field-area {
     @apply h-auto py-2.5 leading-relaxed;
   }
   .field-sm {
-    @apply h-9 text-[13px];
+    @apply h-10 text-[13px];
   }
 
   .icon-btn {
-    @apply inline-flex h-9 w-9 items-center justify-center rounded-xl text-ink-2 transition-colors duration-200 hover:bg-elevated hover:text-ink;
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-xl text-ink-2 transition-colors duration-200 hover:bg-bg hover:text-ink;
+  }
+  [data-theme='dark'] .icon-btn:hover {
+    background: var(--elevated);
   }
 
   .row-hover {
     transition: background-color 0.15s ease;
   }
   .row-hover:hover {
-    background: color-mix(in srgb, var(--elevated) 60%, transparent);
+    background: var(--row-hover);
   }
 
   .tint-accent {
-    background: color-mix(in srgb, var(--accent) 13%, transparent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
     color: var(--accent);
   }
   .tint-blue {
-    background: color-mix(in srgb, var(--blue) 13%, transparent);
-    color: var(--blue);
+    background: color-mix(in srgb, var(--blue) 18%, transparent);
+    color: color-mix(in srgb, var(--blue) 78%, #171b2a);
   }
   .tint-info {
-    background: color-mix(in srgb, var(--blue) 13%, transparent);
-    color: var(--blue);
-  }
-  .header-surface {
-    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    background: color-mix(in srgb, var(--blue) 18%, transparent);
+    color: color-mix(in srgb, var(--blue) 78%, #171b2a);
   }
   .tint-purple {
-    background: color-mix(in srgb, var(--purple) 14%, transparent);
-    color: var(--purple);
+    background: color-mix(in srgb, var(--purple) 20%, transparent);
+    color: color-mix(in srgb, var(--purple) 72%, #171b2a);
   }
   .tint-pink {
-    background: color-mix(in srgb, var(--pink) 13%, transparent);
-    color: var(--pink);
+    background: color-mix(in srgb, var(--pink) 18%, transparent);
+    color: color-mix(in srgb, var(--pink) 72%, #171b2a);
   }
   .tint-success {
-    background: color-mix(in srgb, var(--success) 13%, transparent);
+    background: color-mix(in srgb, var(--success) 12%, transparent);
     color: var(--success);
   }
   .tint-warning {
-    background: color-mix(in srgb, var(--warning) 15%, transparent);
+    background: color-mix(in srgb, var(--warning) 14%, transparent);
     color: var(--warning);
   }
   .tint-danger {
-    background: color-mix(in srgb, var(--danger) 13%, transparent);
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
     color: var(--danger);
   }
   .tint-neutral {
@@ -277,30 +297,50 @@
     color: var(--ink-2);
   }
 
+  /* Dark keeps the pastel tints legible on its own surface. */
+  [data-theme='dark'] .tint-blue,
+  [data-theme='dark'] .tint-info {
+    background: color-mix(in srgb, var(--blue) 13%, transparent);
+    color: var(--blue);
+  }
+  [data-theme='dark'] .tint-purple {
+    background: color-mix(in srgb, var(--purple) 14%, transparent);
+    color: var(--purple);
+  }
+  [data-theme='dark'] .tint-pink {
+    background: color-mix(in srgb, var(--pink) 13%, transparent);
+    color: var(--pink);
+  }
+
   .badge-success {
-    background: color-mix(in srgb, var(--success) 12%, transparent);
+    background: color-mix(in srgb, var(--success) 11%, transparent);
     color: var(--success);
-    border-color: color-mix(in srgb, var(--success) 26%, transparent);
+    border-color: color-mix(in srgb, var(--success) 22%, transparent);
   }
   .badge-warning {
     background: color-mix(in srgb, var(--warning) 13%, transparent);
     color: var(--warning);
-    border-color: color-mix(in srgb, var(--warning) 28%, transparent);
+    border-color: color-mix(in srgb, var(--warning) 24%, transparent);
   }
   .badge-danger {
-    background: color-mix(in srgb, var(--danger) 12%, transparent);
+    background: color-mix(in srgb, var(--danger) 11%, transparent);
     color: var(--danger);
-    border-color: color-mix(in srgb, var(--danger) 26%, transparent);
+    border-color: color-mix(in srgb, var(--danger) 22%, transparent);
   }
   .badge-info {
-    background: color-mix(in srgb, var(--blue) 12%, transparent);
-    color: var(--blue);
+    background: color-mix(in srgb, var(--blue) 16%, transparent);
+    color: color-mix(in srgb, var(--blue) 78%, #171b2a);
     border-color: color-mix(in srgb, var(--blue) 26%, transparent);
   }
   .badge-neutral {
     background: color-mix(in srgb, var(--muted) 12%, transparent);
     color: var(--ink-2);
-    border-color: color-mix(in srgb, var(--muted) 24%, transparent);
+    border-color: color-mix(in srgb, var(--muted) 22%, transparent);
+  }
+
+  [data-theme='dark'] .badge-info {
+    background: color-mix(in srgb, var(--blue) 12%, transparent);
+    color: var(--blue);
   }
 
   .hover-danger:hover {
@@ -309,8 +349,12 @@
   }
 
   .nav-active {
-    background: color-mix(in srgb, var(--accent) 11%, transparent);
-    color: var(--text);
+    background: var(--nav-active-bg);
+    color: var(--nav-active-ink);
+  }
+
+  .header-surface {
+    background: var(--header-bg);
   }
 
   .no-scrollbar::-webkit-scrollbar {

@@ -11,7 +11,7 @@ export default function LanguageSwitcher() {
       trigger={
         <button
           type="button"
-          className="inline-flex h-9 items-center gap-1.5 rounded-xl px-2 text-xs font-medium text-ink-2 transition-colors hover:bg-elevated hover:text-ink"
+          className="inline-flex h-9 items-center gap-1.5 rounded-xl px-2 text-xs font-medium text-ink-2 transition-colors hover:bg-bg hover:text-ink"
           aria-label={t('common.language')}
         >
           <Globe size={16} strokeWidth={1.9} />

@@ -162,7 +162,7 @@ export default function Settings() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <PageHeader title={t('settings.title')} description={t('settings.description')} />
 
       <div className="grid gap-4 lg:grid-cols-[230px_1fr] lg:gap-6">
@@ -179,7 +179,7 @@ export default function Settings() {
                   aria-current={active ? 'page' : undefined}
                   className={cn(
                     'flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-colors',
-                    active ? 'nav-active' : 'text-ink-2 hover:bg-elevated hover:text-ink'
+                    active ? 'nav-active' : 'text-ink-2 hover:bg-bg hover:text-ink'
                   )}
                 >
                   <Icon size={16} className={active ? 'text-accent' : 'text-muted'} />

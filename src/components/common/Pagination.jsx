@@ -25,7 +25,7 @@ export default function Pagination({ page, pageCount, total, pageSize, onChange 
           type="button"
           onClick={() => onChange(page - 1)}
           disabled={page <= 1}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line text-ink-2 transition-colors hover:bg-elevated disabled:pointer-events-none disabled:opacity-40"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line text-ink-2 transition-colors hover:bg-bg disabled:pointer-events-none disabled:opacity-40"
           aria-label={t('common.previous')}
         >
           <PrevIcon size={15} />
@@ -44,8 +44,8 @@ export default function Pagination({ page, pageCount, total, pageSize, onChange 
               className={cn(
                 'inline-flex h-8 min-w-8 items-center justify-center rounded-lg border px-2 text-xs font-medium transition-colors',
                 item === page
-                  ? 'border-transparent bg-elevated text-ink shadow-sm'
-                  : 'border-transparent text-ink-2 hover:bg-elevated hover:text-ink'
+                  ? 'border-transparent bg-bg font-semibold text-ink'
+                  : 'border-transparent text-ink-2 hover:bg-bg hover:text-ink'
               )}
             >
               {formatNumber(item)}
@@ -56,7 +56,7 @@ export default function Pagination({ page, pageCount, total, pageSize, onChange 
           type="button"
           onClick={() => onChange(page + 1)}
           disabled={page >= pageCount}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line text-ink-2 transition-colors hover:bg-elevated disabled:pointer-events-none disabled:opacity-40"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line text-ink-2 transition-colors hover:bg-bg disabled:pointer-events-none disabled:opacity-40"
           aria-label={t('common.next')}
         >
           <NextIcon size={15} />

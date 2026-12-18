@@ -105,7 +105,7 @@ export default function Reports() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <PageHeader
         title={t('reports.title')}
         description={t('reports.description')}
@@ -125,7 +125,7 @@ export default function Reports() {
         }
       />
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           title={t('reports.kpiRevenue')}
           value={formatCurrency(totals.current)}

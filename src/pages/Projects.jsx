@@ -129,7 +129,7 @@ export default function Projects() {
       sortable: true,
       render: (row) => (
         <div className="flex min-w-[110px] items-center gap-2">
-          <div className="h-1.5 w-full max-w-[96px] overflow-hidden rounded-full bg-elevated">
+          <div className="h-1.5 w-full max-w-[96px] overflow-hidden rounded-full bg-bg">
             <div
               className="brand-gradient h-full rounded-full"
               style={{ width: `${Math.min(100, Math.max(0, row.progress ?? 0))}%` }}
@@ -215,7 +215,7 @@ export default function Projects() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <PageHeader
         title={t('projects.title')}
         description={t('projects.subtitle')}
@@ -226,7 +226,7 @@ export default function Projects() {
         }
       />
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           title={t('projects.statTotal')}
           value={formatNumber(totalProjects)}
@@ -303,7 +303,7 @@ export default function Projects() {
             {isLoading ? (
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {Array.from({ length: 6 }).map((_, index) => (
-                  <div key={index} className="h-56 animate-pulse rounded-2xl bg-elevated" />
+                  <div key={index} className="h-56 animate-pulse rounded-2xl bg-bg" />
                 ))}
               </div>
             ) : table.rows.length === 0 ? (

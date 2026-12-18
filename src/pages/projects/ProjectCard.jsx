@@ -66,7 +66,7 @@ export default function ProjectCard({ project, onEdit, onDelete }) {
           <span>{t('projects.progress')}</span>
           <span className="tnum">{formatPercent(project.progress ?? 0)}</span>
         </div>
-        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-elevated">
+        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-bg">
           <div
             className="brand-gradient h-full rounded-full transition-[width] duration-300"
             style={{ width: `${Math.min(100, Math.max(0, project.progress ?? 0))}%` }}

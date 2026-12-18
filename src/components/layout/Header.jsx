@@ -15,7 +15,7 @@ export default function Header({ onOpenSidebar, onOpenSearch }) {
 
   return (
     <header className="header-surface sticky top-0 z-30 border-b border-line backdrop-blur-xl">
-      <div className="flex h-16 items-center gap-2 px-4 sm:px-6 lg:px-8">
+      <div className="flex h-[72px] items-center gap-2 px-5 sm:px-7 lg:px-9 xl:px-10">
         <button type="button" onClick={onOpenSidebar} className="icon-btn lg:hidden" aria-label={t('common.openMenu')}>
           <Menu size={20} />
         </button>
@@ -31,11 +31,13 @@ export default function Header({ onOpenSidebar, onOpenSearch }) {
           <button
             type="button"
             onClick={onOpenSearch}
-            className="hidden h-9 w-52 items-center gap-2 rounded-xl border border-line bg-bg px-3 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink-2 md:flex xl:w-64"
+            className="hidden h-10 w-52 items-center gap-2 rounded-[14px] border border-line bg-bg px-3 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink-2 md:flex xl:w-72"
           >
             <Search size={15} />
             <span className="flex-1 truncate text-start">{t('common.searchEverywhere')}</span>
-            <kbd className="rounded-md border border-line bg-elevated px-1.5 py-0.5 text-[10px] text-muted">⌘K</kbd>
+            <kbd className="rounded-md border border-line bg-card px-1.5 py-0.5 text-[10px] font-medium text-muted">
+              Ctrl K
+            </kbd>
           </button>
           <button type="button" onClick={onOpenSearch} className="icon-btn md:hidden" aria-label={t('common.search')}>
             <Search size={18} />

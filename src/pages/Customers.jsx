@@ -188,7 +188,7 @@ export default function Customers() {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <PageHeader
         title={t('customers.title')}
         description={t('customers.description')}
@@ -199,7 +199,7 @@ export default function Customers() {
         }
       />
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           title={t('customers.kpiTotal')}
           value={formatNumber(totalCount)}

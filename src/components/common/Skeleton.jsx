@@ -1,7 +1,7 @@
 import { cn } from '../../lib/cn';
 
 export default function Skeleton({ className, width, height }) {
-  return <div className={cn('animate-pulse rounded-lg bg-elevated', className)} style={{ width, height }} />;
+  return <div className={cn('animate-pulse rounded-lg bg-bg', className)} style={{ width, height }} />;
 }
 
 export function SkeletonCard({ className }) {

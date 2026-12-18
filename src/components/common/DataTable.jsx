@@ -9,14 +9,14 @@ export default function DataTable({ columns, rows, sort, onSort, empty, onRowCli
     <div className="w-full overflow-x-auto">
       <table className="w-full min-w-[680px] border-collapse text-sm">
         <thead>
-          <tr className="border-b border-line">
+          <tr className="border-b border-line bg-card">
             {columns.map((column) => {
               const active = sort?.key === column.key;
               return (
                 <th
                   key={column.key}
                   scope="col"
-                  className={cn('whitespace-nowrap px-4 py-3 text-start align-middle', column.headerClassName)}
+                  className={cn('whitespace-nowrap px-4 py-3.5 text-start align-middle font-medium', column.headerClassName)}
                 >
                   {column.sortable && onSort ? (
                     <button
@@ -52,7 +52,7 @@ export default function DataTable({ columns, rows, sort, onSort, empty, onRowCli
                 <tr key={`skeleton-${rowIndex}`}>
                   {columns.map((column) => (
                     <td key={column.key} className="px-4 py-4">
-                      <div className="h-3.5 animate-pulse rounded-md bg-elevated" style={{ width: `${55 + ((rowIndex * 13) % 35)}%` }} />
+                      <div className="h-3.5 animate-pulse rounded-md bg-bg" style={{ width: `${55 + ((rowIndex * 13) % 35)}%` }} />
                     </td>
                   ))}
                 </tr>
@@ -64,7 +64,7 @@ export default function DataTable({ columns, rows, sort, onSort, empty, onRowCli
                   onClick={onRowClick ? () => onRowClick(row) : undefined}
                 >
                   {columns.map((column) => (
-                    <td key={column.key} className={cn('px-4 py-3.5 align-middle text-ink-2', column.className)}>
+                    <td key={column.key} className={cn('h-16 px-4 py-3 align-middle text-[13px] text-ink-2', column.className)}>
                       {column.render ? column.render(row) : row[column.key]}
                     </td>
                   ))}

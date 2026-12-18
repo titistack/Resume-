@@ -195,7 +195,7 @@ export default function Team() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <PageHeader
         title={t('team.title')}
         description={t('team.description')}
@@ -206,7 +206,7 @@ export default function Team() {
         }
       />
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           title={t('team.statTotal')}
           value={formatNumber(stats.total)}
@@ -277,14 +277,14 @@ export default function Team() {
               {Array.from({ length: 8 }).map((_, index) => (
                 <div key={`skeleton-${index}`} className="card space-y-3 p-5">
                   <div className="flex items-center gap-3">
-                    <div className="h-11 w-11 animate-pulse rounded-full bg-elevated" />
+                    <div className="h-11 w-11 animate-pulse rounded-full bg-bg" />
                     <div className="flex-1 space-y-2">
-                      <div className="h-3.5 w-2/3 animate-pulse rounded-md bg-elevated" />
-                      <div className="h-3 w-1/3 animate-pulse rounded-md bg-elevated" />
+                      <div className="h-3.5 w-2/3 animate-pulse rounded-md bg-bg" />
+                      <div className="h-3 w-1/3 animate-pulse rounded-md bg-bg" />
                     </div>
                   </div>
-                  <div className="h-3 w-full animate-pulse rounded-md bg-elevated" />
-                  <div className="h-3 w-3/4 animate-pulse rounded-md bg-elevated" />
+                  <div className="h-3 w-full animate-pulse rounded-md bg-bg" />
+                  <div className="h-3 w-3/4 animate-pulse rounded-md bg-bg" />
                 </div>
               ))}
             </div>

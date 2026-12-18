@@ -203,8 +203,8 @@ export default function ProjectFormModal({ open, onClose, project, team, onSubmi
                   className={cn(
                     'inline-flex items-center gap-2 rounded-full border py-1 pe-3 ps-1.5 text-[12px] font-medium transition-colors',
                     selected
-                      ? 'border-accent bg-elevated text-ink'
-                      : 'border-line text-ink-2 hover:bg-elevated hover:text-ink'
+                      ? 'border-accent bg-bg text-ink'
+                      : 'border-line text-ink-2 hover:bg-bg hover:text-ink'
                   )}
                 >
                   <Avatar name={loc(member.name)} tone={member.tone} size="xs" />

@@ -2,8 +2,8 @@ import { cn } from '../../lib/cn';
 
 const VARIANTS = {
   primary:
-    'brand-gradient text-[#07101f] shadow-[0_12px_26px_-16px_rgba(116,185,255,0.95)] hover:brightness-[1.06]',
-  secondary: 'border border-line bg-elevated text-ink hover:border-line-strong hover:bg-card',
+    'brand-gradient text-[#171b2a] shadow-[0_10px_24px_-16px_rgba(23,27,42,0.45)] hover:brightness-[1.03]',
+  secondary: 'border border-line bg-card text-ink hover:border-line-strong hover:bg-bg',
   ghost: 'text-ink-2 hover:bg-elevated hover:text-ink',
   outline: 'border border-line text-ink hover:bg-elevated',
   soft: 'tint-accent hover:brightness-110',

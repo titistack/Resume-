@@ -179,7 +179,7 @@ export default function Help() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <PageHeader
         title={t('help.title')}
         description={t('help.description')}

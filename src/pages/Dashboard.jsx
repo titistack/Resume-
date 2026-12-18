@@ -210,14 +210,14 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <section className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0">
           <p className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
             <CalendarDays size={13} />
             {formatWeekday(new Date())}
           </p>
-          <h1 className="mt-1.5 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+          <h1 className="mt-1.5 text-[22px] font-bold leading-tight tracking-tight text-ink sm:text-2xl">
             {t(greetingKey, { name: loc(profile.name) })}
           </h1>
           <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-muted">{t('dashboard.welcomeMessage')}</p>
@@ -236,7 +236,7 @@ export default function Dashboard() {
         </div>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           title={t('dashboard.kpiRevenue')}
           value={formatCurrency(kpiTotals.current)}

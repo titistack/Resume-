@@ -10,7 +10,7 @@ export const ACCENTS = [
 ];
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => (localStorage.getItem('orbit.theme') === 'light' ? 'light' : 'dark'));
+  const [theme, setTheme] = useState(() => (localStorage.getItem('orbit.theme') === 'dark' ? 'dark' : 'light'));
   const [accent, setAccent] = useState(() => localStorage.getItem('orbit.accent') || 'blue');
 
   useEffect(() => {

@@ -159,7 +159,7 @@ export default function Transactions() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <PageHeader
         title={t('transactions.title')}
         description={t('transactions.description')}

@@ -32,7 +32,7 @@ export default {
       },
       boxShadow: {
         card: 'var(--shadow-card)',
-        pop: '0 28px 60px -24px rgba(0, 0, 0, 0.65)',
+        pop: 'var(--shadow-pop)',
       },
       keyframes: {
         'fade-in': {

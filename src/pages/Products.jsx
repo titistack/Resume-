@@ -193,7 +193,7 @@ export default function Products() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <PageHeader
         title={t('products.title')}
         description={t('products.description')}
@@ -204,7 +204,7 @@ export default function Products() {
         }
       />
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           title={t('products.kpiTotal')}
           value={formatNumber(totalCount)}
@@ -280,11 +280,11 @@ export default function Products() {
             <div className="grid gap-4 p-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
               {Array.from({ length: 8 }).map((_, index) => (
                 <div key={index} className="card overflow-hidden">
-                  <div className="h-32 animate-pulse bg-elevated sm:h-36" />
+                  <div className="h-32 animate-pulse bg-bg sm:h-36" />
                   <div className="space-y-3 p-4">
-                    <div className="h-3.5 w-2/3 animate-pulse rounded-md bg-elevated" />
-                    <div className="h-3 w-1/3 animate-pulse rounded-md bg-elevated" />
-                    <div className="h-3 w-full animate-pulse rounded-md bg-elevated" />
+                    <div className="h-3.5 w-2/3 animate-pulse rounded-md bg-bg" />
+                    <div className="h-3 w-1/3 animate-pulse rounded-md bg-bg" />
+                    <div className="h-3 w-full animate-pulse rounded-md bg-bg" />
                   </div>
                 </div>
               ))}
