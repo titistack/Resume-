@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   Download,
   Eye,
+  MoreHorizontal,
   Wallet,
 } from 'lucide-react';
 import { cn } from '../lib/cn';
@@ -23,6 +24,7 @@ import StatCard from '../components/common/StatCard';
 import StatusBadge from '../components/common/StatusBadge';
 import DataTable from '../components/common/DataTable';
 import Pagination from '../components/common/Pagination';
+import Menu, { MenuItem } from '../components/common/Menu';
 import TransactionDetailsModal from './transactions/TransactionDetailsModal';
 
 const DAY = 86400000;
@@ -106,12 +108,12 @@ export default function Transactions() {
       sortable: true,
       render: (row) =>
         row.type === 'income' ? (
-          <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium tint-success">
+          <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-medium badge-success">
             <IncomeIcon size={12} />
             {t('transactions.income')}
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium tint-danger">
+          <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-medium badge-danger">
             <ExpenseIcon size={12} />
             {t('transactions.expense')}
           </span>
@@ -121,11 +123,13 @@ export default function Transactions() {
       key: 'amount',
       header: t('common.amount'),
       sortable: true,
+      headerClassName: 'text-end',
+      className: 'text-end',
       render: (row) => (
         <span
           className={cn(
-            'whitespace-nowrap rounded-full px-2 py-0.5 text-[13px] font-semibold tnum',
-            row.type === 'income' ? 'tint-success' : 'tint-danger'
+            'whitespace-nowrap font-semibold tnum',
+            row.type === 'income' ? 'text-success' : 'text-danger'
           )}
         >
           {row.type === 'income' ? '+' : '-'}
@@ -143,17 +147,28 @@ export default function Transactions() {
       key: 'actions',
       header: '',
       render: (row) => (
-        <button
-          type="button"
-          onClick={(event) => {
-            event.stopPropagation();
-            setSelectedId(row.id);
-          }}
-          className="icon-btn h-8 w-8"
-          aria-label={t('common.viewDetails')}
-        >
-          <Eye size={16} />
-        </button>
+        <div onClick={(event) => event.stopPropagation()}>
+          <Menu
+            trigger={
+              <button type="button" className="icon-btn h-9 w-9" aria-label={t('common.actions')}>
+                <MoreHorizontal size={16} />
+              </button>
+            }
+            width="w-44"
+          >
+            {(close) => (
+              <MenuItem
+                icon={Eye}
+                onClick={() => {
+                  close();
+                  setSelectedId(row.id);
+                }}
+              >
+                {t('common.viewDetails')}
+              </MenuItem>
+            )}
+          </Menu>
+        </div>
       ),
     },
   ];
@@ -252,6 +267,7 @@ export default function Transactions() {
           rows={table.rows}
           sort={table.sort}
           onSort={table.toggleSort}
+          onRowClick={(row) => setSelectedId(row.id)}
           loading={isLoading}
           skeletonRows={8}
         />

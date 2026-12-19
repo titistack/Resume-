@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Clock, Download, Eye, ShoppingBag, TrendingUp, Wallet } from 'lucide-react';
+import { Clock, Download, Eye, MoreHorizontal, ShoppingBag, TrendingUp, Wallet } from 'lucide-react';
 import { downloadCSV } from '../lib/table';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useData } from '../contexts/DataContext';
@@ -15,6 +15,7 @@ import StatusBadge from '../components/common/StatusBadge';
 import Avatar from '../components/common/Avatar';
 import DataTable from '../components/common/DataTable';
 import Pagination from '../components/common/Pagination';
+import Menu, { MenuItem } from '../components/common/Menu';
 import OrderDetailsModal from './orders/OrderDetailsModal';
 
 export default function Orders() {
@@ -111,6 +112,8 @@ export default function Orders() {
       key: 'amount',
       header: t('common.amount'),
       sortable: true,
+      headerClassName: 'text-end',
+      className: 'text-end',
       render: (row) => <span className="whitespace-nowrap font-medium text-ink tnum">{formatCurrency(row.amount)}</span>,
     },
     {
@@ -129,17 +132,28 @@ export default function Orders() {
       key: 'actions',
       header: '',
       render: (row) => (
-        <button
-          type="button"
-          onClick={(event) => {
-            event.stopPropagation();
-            setSelectedId(row.id);
-          }}
-          className="icon-btn h-8 w-8"
-          aria-label={t('common.viewDetails')}
-        >
-          <Eye size={16} />
-        </button>
+        <div onClick={(event) => event.stopPropagation()}>
+          <Menu
+            trigger={
+              <button type="button" className="icon-btn h-9 w-9" aria-label={t('common.actions')}>
+                <MoreHorizontal size={16} />
+              </button>
+            }
+            width="w-44"
+          >
+            {(close) => (
+              <MenuItem
+                icon={Eye}
+                onClick={() => {
+                  close();
+                  setSelectedId(row.id);
+                }}
+              >
+                {t('common.viewDetails')}
+              </MenuItem>
+            )}
+          </Menu>
+        </div>
       ),
     },
   ];
@@ -238,6 +252,7 @@ export default function Orders() {
           rows={table.rows}
           sort={table.sort}
           onSort={table.toggleSort}
+          onRowClick={(row) => setSelectedId(row.id)}
           loading={isLoading}
           skeletonRows={8}
         />
